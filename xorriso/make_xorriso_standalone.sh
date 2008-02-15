@@ -1,14 +1,19 @@
 #!/bin/sh
 
-#
+# make_xorriso_standalone.sh
 # Copyright 2008 Thomas Schmitt, scdbackup@gmx.net, GPL
+#
+# Not intended for general use in production installations !
+# 
+# This is a development tool which expects a special setup of directories.
+# It is to be executed in a common parent of the directories 
+#   nglibisofs-develop libburn-develop libisoburn-develop
 #
 # Creates a standalone tree for building xorriso
 # from the contents of a unified libburnia development tree.
+#
 # The ./bootstrap script gets applied and a source tarball
 # is made.
-#
-# To be executed in the parent of the *-develop directories.
 #
 # From that tree can be build a binary xorriso/xorriso
 # which at runtime depends only on libc and libpthread.
@@ -20,10 +25,11 @@
 current_dir=$(pwd)
 lone_dir="$current_dir"/"xorriso-standalone"
 
-xorriso_rev=0.0.1
-xorriso_pl=""
+xorriso_rev=0.1.0
+# For unstable uploads:
+# xorriso_pl=""
 # For stable releases:
-# xorriso_pl=".pl00"
+xorriso_pl=".pl00"
 
 with_bootstrap_tarball=1
 
@@ -73,6 +79,9 @@ create_dir "$lone_dir"
 copy_files \
  AUTHORS \
  CONTRIBUTORS \
+ COPYRIGHT \
+ COPYING \
+ INSTALL \
  acinclude.m4 \
  aclocal.m4 \
  bootstrap \
@@ -98,7 +107,7 @@ copy_files xorriso/xorriso_pc_in.txt        "$lone_dir"/xorriso.pc.in
 
 copy_files xorriso/README                   "$lone_dir"/README
 
-echo "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
+# echo "See end of xorriso/changelog.txt" >"$lone_dir"/TODO
 
 
 # libisoburn
@@ -125,9 +134,6 @@ create_dir "$lone_dir"/test
 copy_files \
  test/compare_file.c \
  "$lone_dir"/test/compare_file.c
-
-
-# >>> create compile_xorriso.sh for standalone
 
 
 # nglibisofs
@@ -177,7 +183,6 @@ create_dir "$lone_dir"/libburn
 goto_dir   "$current_dir"/libburn-develop
 copy_files libburn/*.[ch] "$lone_dir"/libburn
 
-copy_files COPYING        "$lone_dir"/COPYING
 
 # To get a common version.h 
 cat version.h.in >> "$lone_dir"/version.h.in

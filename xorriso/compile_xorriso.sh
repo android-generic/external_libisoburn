@@ -1,9 +1,14 @@
 #!/bin/sh
 
-# compile_xorriso.sh  
-# Copyright 2005 - 2007 Thomas Schmitt, scdbackup@gmx.net, GPL
-# to be executed in a common parent of the directories given with
-# $isofs $isoburn $burn
+# compile_xorriso.sh
+# Copyright 2005 - 2008 Thomas Schmitt, scdbackup@gmx.net, GPL
+#
+# Not intended for general use in production installations !
+# Rather use:  ./bootstrap ; ./configure ; make
+#
+# This is a development tool which expects a special setup of directories.
+# It is to be executed in a common parent of the directories given with
+#   $isofs $isoburn $burn $xorr
 
 isofs=./nglibisofs-develop/libisofs
 burn=./libburn-develop/libburn

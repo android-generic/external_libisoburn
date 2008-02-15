@@ -53,12 +53,17 @@ as well as
     /usr/lib/libburn/libburn.h
 
 
+                              xorriso
+
 libisoburn includes a command line and dialog application named xorriso,
 which offers a substantial part of libisoburn features to shell scripts and
-users.
-After installation its documentation is available via
-    man xorriso
+users. Its file xorriso/README describes a standlone tarball as first
+preference for xorriso installation.
+The installation described here produces a dynamically linked xorriso binary
+as described in chapter "libisoburn" at the end of that text.
 
+After installation documentation is available via
+    man xorriso
 
 
                        Drives and Disk File Objects 

@@ -20,8 +20,8 @@ struct FindjoB;
 /* The minimum version of libisoburn to be used with this version of xorriso
 */
 #define xorriso_libisoburn_req_major  0
-#define xorriso_libisoburn_req_minor  0
-#define xorriso_libisoburn_req_micro  1
+#define xorriso_libisoburn_req_minor  1
+#define xorriso_libisoburn_req_micro  0
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
