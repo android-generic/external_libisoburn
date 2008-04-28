@@ -188,7 +188,7 @@ void isoburn_version(int *major, int *minor, int *micro);
 */
 #define isoburn_libisofs_req_major  0
 #define isoburn_libisofs_req_minor  6
-#define isoburn_libisofs_req_micro  3
+#define isoburn_libisofs_req_micro  4
 
 /** The minimum version of libburn to be used with this version of libisoburn
     at compile time.
@@ -232,7 +232,7 @@ int isoburn_libburn_req(int *major, int *minor, int *micro);
 */
 #define isoburn_header_version_major  0
 #define isoburn_header_version_minor  1
-#define isoburn_header_version_micro  3
+#define isoburn_header_version_micro  4
 /** Note:
     Above version numbers are also recorded in configure.ac because libtool
     wants them as parameters at build time.
