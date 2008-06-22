@@ -2748,7 +2748,7 @@ Documented changes and release timestamp
 * New options -osirrox and -cpx allow to extract single files from ISO image
 
 
-2008.06.02.141334  []
+2008.06.02.141334  [1826]
 configure.ac
 README
 libisoburn/libisoburn.h
@@ -2761,16 +2761,225 @@ xorriso/make_xorriso_standalone.sh
 xorriso/configure_ac.txt
 Version leap to 0.1.9
 
+2 Jun 2008  [1827]
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+2 Jun 2008  [1828]
+xorriso/xorriso.1
+Beautified documentation of -osirrox
+
+------------------------------------ cycle  - xorriso-0.1.9 - 2008.06.02.141334
+
+5 Jun 2008  [1834]
+xorriso/convert_man_to_html.sh
+Beautified HTML man page
+
+2008.06.05.165023  [1835]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New options -cpax, -cp_rx, -cp_rax to restore files and trees from ISO to disk
+
+2008.06.06.083432  [1839]
+xorriso/xorriso.c
+Bug fix: -chmod unintentionally performed o-x as first operation
+
+2008.06.06.103735  [1840]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Fine tuning of directory attribute copying with -cp_rx
+
+
+------------------------------------ cycle  - xorriso-0.1.9 - 
+* New options -cpax, -cp_rx, -cp_rax to restore files and trees from ISO to disk
+* Bug fix: -chmod unintentionally performed o-x as first operation
+
+
+2008.06.09.134432  [1841]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Allowing to restore from image with pending changes
+
+2008.06.09.165735  [1842]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Removed some outdated code parts
+
+2008.06.10.094304  [1844]
+libisoburn/isoburn.c
+libisoburn/burn_wrap.c
+Removed outdated code parts
+
+2008.06.10.100231  [1845]
+xorriso/xorrisoburn.c
+Removed outdated code parts
+
+2008.06.11.131607  [1846]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Proper handling of restore overwrite situations with directories and softlinks
+
+------------------------------------ cycle  - xorriso-0.1.9 - 2008.06.11.131607
+
+2008.06.12.112644  [1847]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Corrections about restoring of directories
+
+------------------------------------ cycle  - xorriso-0.1.9 - 2008.06.12.112644
+
+2008.06.13.151630  [1848]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -paste_in
+
+2008.06.14.104745  [1849]
+xorriso/xorriso.c
+xorriso/xorriso.1
+xorriso/xorriso_eng.html
+New options -extract and -extract_single
+
+14 Jun 2008  [1850]
+xorriso/convert_man_to_html.sh
+Beautification of HTML man page
+
+2008.06.14.140459  [1851]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Correction about -extract / /
+
+2008.06.14.184512  [1854]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorriso.1
+xorriso/convert_man_to_html.sh
+Gave up the unusual parameter sequences of -extract and -paste_in
+
+------------------------------------ cycle  - xorriso-0.1.9 - 2008.06.14.184512
+* New option -paste_in to copy ISO files into parts of disk files
+* New option -extract restores with arguments of -map or -update_r
+
+
+2008.06.17.121524  [1857]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorriso.1
+New options -map_l, -compare_l, -update_l, -extract_l
+
+2008.06.17.133914  [1858]
+xorriso/xorriso.c  
+Reacted on harmless compiler warning
+
+2008.06.17.170622  [1859]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Fixed a bug about -update_l
+
+2008.06.18.132057  [1860]
+libisoburn/isoburn.h
+libisoburn/burn_wrap.c
+Made -rom_toc_scan work on closed DVD-R in a DVD-ROM drive
+
+2008.06.18.161512  [1861]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/isofs_wrap.c
+libisoburn/burn_wrap.c
+libisoburn/data_source.c
+New API functions isoburn_preset_msgs_submit(), isoburn_set_msgs_submit()
+
+2008.06.18.161723  [1862]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Made use of isoburn_preset_msgs_submit()
+
+------------------------------------ cycle  - xorriso-0.1.9 - 2008.06.18.161723
+* New options -map_l, -compare_l, -update_l, -extract_l
+* New API functions isoburn_set_msgs_submit(), isoburn_drive_set_msgs_submit()
+
+
+2008.06.18.192913  [1863]
+libisoburn/burn_wrap.c
+Improved pacifier with -rom_toc_scan
+
+2008.06.19.090436  [1864]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+xorriso/xorrisoburn.c
+Renamed isoburn_*set_msgs_submit() and slightly changed meaning
+
+2008.06.19.092458  [1865]
+libisoburn/burn_wrap.c
+Corrected wrong size unit MB to kB in toc scan pacifier text
+
+2008.06.20.091647  [1866]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -osirrox option auto_chmod_on
+
+------------------------------------ cycle  - xorriso-0.1.9 - 2008.06.20.091647
+
+
+2008.06.20.164105  [1867]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Fixed several bugs with restore operations
+
+2008.06.21.180701  [1870]
+xorriso/xorriso.1
+Corrected mistake in xorriso man page
+
+------------------------------------ cycle  - xorriso-0.1.9 - 2008.06.21.180701
+
+2008.06.22.080000  [1872]
+xorriso/xorriso.c
+Removed duplicated help text snippet
+
+22 Jun 2008  [1783]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to 0.2.0
+
   []
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------- cycle  - xorriso-0.1.9 - 2008.06.02.141334
+---------------------------------- release  - xorriso-0.2.0 - 2008.06.22.090001
+* Bug fix: -chmod unintentionally performed o-x as first operation
+* New options -cpax, -cp_rx, -cp_rax to restore files and trees from ISO to disk
+* New option -extract restores with arguments of -map or -update_r
+* New option -paste_in to copy ISO files into parts of disk files
+* New options -map_l, -compare_l, -update_l, -extract_l
+* New API functions isoburn_set_msgs_submit(), isoburn_drive_set_msgs_submit()
 
 
 
------------------------------------- cycle  - xorriso-0.1.9 - 
------------------------------------- cycle  - xorriso-0.1.9 - 
+------------------------------------ cycle  - xorriso-0.2.1 - 
+------------------------------------ cycle  - xorriso-0.2.1 - 
 
 
 ===============================================================================
@@ -2783,11 +2992,9 @@ Documented changes and release timestamp
 
 ------------------------------------------------- development
 
+??? Clarify handling  of links in ISO and on disk during restore
+
 - mkisofs,cdrecord multi session
-
-- -restore
-??? -compare_l -update_l /disk_path_start iso_rr_path_start path[s] --
-
 
 > Relative addressing and pattern matching :
    iso_rr_pattern on
@@ -2798,6 +3005,8 @@ Documented changes and release timestamp
   the main thread cares for user and message queues.
 
 - Introduce an interrupt key for dialog
+
+- watch read latency and evaluate read quality indicator
 
 - regularly do valgrind check for memory leaks
 
@@ -2831,11 +3040,19 @@ Documented changes and release timestamp
 
 - Data files >= 4 GiB.
 
+- API: iso_image_update_sizes() to be run immediately before -commit
+
 - A repeatable shell command as origin ("disk_file")
   of a regular file in the ISO image.
 
+- API: iso_stream_get_dev_ino() to get the source side dev_t and ino_t
+
+- API: iso_cout_stream_get_params(stream, &path, &offset, &size)
+
 - Image checksum tag in the last data blocks of an image.
   A data file entry should point to that block.
+
+- creation of bootable images
 
 ------ extended attribute stunts: Not visible for mount but for libisofs
 
