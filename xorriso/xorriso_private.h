@@ -18,7 +18,7 @@
 #ifndef Xorriso_private_includeD
 #define Xorriso_private_includeD yes
 
-#define Xorriso_program_versioN "0.1.9"
+#define Xorriso_program_versioN "0.2.0"
 
 /** The source code release timestamp */
 #include "xorriso_timestamp.h"
