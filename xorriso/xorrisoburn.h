@@ -21,7 +21,7 @@ struct FindjoB;
 */
 #define xorriso_libisoburn_req_major  0
 #define xorriso_libisoburn_req_minor  2
-#define xorriso_libisoburn_req_micro  1
+#define xorriso_libisoburn_req_micro  2
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 
