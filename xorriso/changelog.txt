@@ -2993,14 +2993,332 @@ xorriso/make_xorriso_standalone.sh
 xorriso/configure_ac.txt
 Version leap to 0.2.1
 
-22 Jun 2008  []
+22 Jun 2008  [1877]
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------- cycle  - xorriso-0.2.1 - 
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.06.22.135202
 
------------------------------------- cycle  - xorriso-0.2.1 - 
------------------------------------- cycle  - xorriso-0.2.1 - 
+
+2008.06.27.124201  [1880]
+xorriso/xorrisoburn.c
+Bug fix: -as cdrecord -atip falsely announced overwriteable DVD-RW to sdvdbackup
+
+2008.06.27.130235  [1881]
+xorriso/xorriso.c
+Extended -as cdrecord blank= by blank type format_overwrite
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.06.27.130235
+
+
+2008.07.03.133023  [1882]
+xorriso/xorriso.c
+Flushing stdout after each result text to deconfuse stdout/stderr with SSH
+
+2008.07.04.070001  [1884]
+xorriso/xorriso.c
+Supporting option -as cdrecord -waiti
+
+2008.07.05.132528  [1885]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+libisoburn/isofs_wrap.c
+libisoburn/burn_wrap.c
+libisoburn/data_source.c
+New API function isoburn_prepare_blind_grow() for -as mkisofs -multi
+
+2008.07.05.133721  [1886]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -grow_blindly 
+
+2008.07.05.180241  [1887]
+libisoburn/isoburn.c
+Fixed a bug with -grow_blindly to overwriteable media
+
+2008.07.05.182424  [1888]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorriso.1
+New options -C and -M for -as mkisofs 
+
+2008.07.05.184434  [1889]
+xorriso/xorriso.c
+Cared for a peculiarity of growisofs when using mkisofs -C
+
+5 Jul 2008  [1890]
+xorriso/xorriso_eng.html
+Updated xorriso homepage
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.05.184434
+* New API function isoburn_prepare_blind_grow()
+* New option -grow_blindly
+* New options -C and -M for -as mkisofs emulation
+
+
+2008.07.06.110336  [1891]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Improved effective drive address with -as mkisofs -M
+
+2008.07.07.095531  [1892]
+xorriso/xorriso.c
+Fixed bug about -as mkisofs without -C
+
+2008.07.07.102941  [1893]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+Semi-permanent emulation by start names xorrisofs,genisofs,mkisofs,genioimage
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.07.102941
+
+2008.07.07.150241  [1894]
+xorriso/xorriso.c
+Correction about -as mkisofs -C if already an input device was set
+
+2008.07.07.150337  [1895]
+libisoburn/isoburn.c
+Correction about isoburn_igopt_get_effective_lba() with blind growing
+
+7 Jul 2008  [1896]
+xorriso/xorriso.1
+Clarification about -grow_blindly predicted_nwa
+
+2008.07.07.150337  [1897]
+xorriso/xorriso.c
+xorriso/xorriso.1
+Made leafname triggered emulation more similar to -as emulation
+
+2008.07.08.092732  [1898]
+Makefile.am
+README
+xorriso/xorriso_makefile_am.txt
+xorriso/README
+Installing softlinks xorrisofs and osirrox pointing to the xorriso binary
+
+2008.07.08.102622  [1899]
+xorriso/xorriso_private.h
+Header file forgotten with rev 1897
+
+2008.07.08.132054  [1900]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Avoided misleading message about emptied ISO image during -as mkisofs -C
+
+8 Jul 2008  [1901]
+xorriso/xorriso_eng.html
+Documented newest progress
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.08.132054
+* Can serve growisofs if started as xorrisofs, genisofs, mkisofs, genisoimage
+* make install creates xorriso aliases as symbolic links: osirrox, xorrisofs
+
+2008.07.09.055133  [1901]
+xorriso/xorriso.c
+Avoided to use MMC code with -as mkisofs -M by prepending stdio: to address
+
+2008.07.09.055133  [1902]
+xorriso/xorriso.h
+xorriso/xorriso.c
+Fixed bug with -as mkisofs -x and pattern expansion
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.09.055133
+
+
+2008.07.09.155540  [1903]
+Makefile.am
+xorriso/xorriso_private.h
++ xorriso/xorriso_buildstamp.h
++ xorriso/xorriso_buildstamp_none.h
+xorriso/xorriso_makefile_am.txt
+xorriso/make_xorriso_standalone.sh
+Opportunity to generate build timestamp via make buildstamped
+
+9 Jul 2008  [1904]
+xorriso/xorriso_makefile_am.txt
+Completed (unused) dist rule of standalone-xorriso
+
+2008.07.10.141731  [1905]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Enabled -multi and -msinfo with -as cdrecord
+
+2008.07.10.141913  [1906]
+libisoburn/libisoburn.h
+Small correction in API introduction text
+
+2008.07.10.144535  [1907]
+xorriso/xorriso_private.h
+Header file forgotten with rev 1903
+
+2008.07.10.162809  [1908]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorriso.1
+cdrecord emulation by start names xorrecord, cdrecord, wodim, cdrskin
+
+2008.07.10.164015  [1909]
+xorriso/xorriso.c
+Reacted on compiler warning
+
+2008.07.10.164412  [1910]
+Makefile.am
+README
+xorriso/xorriso_makefile_am.txt
+xorriso/README
+Installing softlink xorrecord pointing to the xorriso binary
+
+10 Jul 2008  [1911]
+xorriso/xorriso.1
+xorriso/xorriso_eng.html
+xorriso/convert_man_to_html.sh
+Some documentation updates
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.10.164412
+* New options -multi and -msinfo for -as cdrecord emulation
+* make install creates xorriso alias as symbolic link: xorrecord
+
+
+2008.07.12.181846  [1912]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+New info mode 2 with isoburn_read_iso_head()
+
+2008.07.12.184833  [1913]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New options --grow_overwriteable_iso and write_start_address= with -as cdrecord
+
+2008.07.14.114515  [1918]
+libisoburn/libisoburn.h
+Required libburn version is now 0.4.9
+
+2008.07.14.114613  [1919]
+configure.ac
+Did LT_CURRENT++, LT_AGE++ which was forgotten with revision 1885
+
+2008.07.14.120527  [1920]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+New flag options with isoburn_read_iso_head()
+
+2008.07.14.125133  [1921]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -isosize with -as cdrecord
+
+14 Jul 2008  [1923]
+xorriso/convert_man_to_html.sh
+Small correction with a sed expression
+
+2008.07.15.063040  [1924]
+xorriso/xorriso_makefile_am.txt
+Generating automatic build timestamp 
+
+2008.07.15.121754  [1925]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option tsize= with -as cdrecord
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.15.121754
+* New options --grow_overwriteable_iso and write_start_address= with -as cdrecord
+* New options -isosize and tsize= with -as cdrecord
+
+
+2008.07.16.130711  [1933]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -pacifier, more compatible pacifier with -as mkisofs
+
+2008.07.16.130758  [1934]
+xorriso/configure_ac.txt
+Updated xorriso standalone configure.ac version number BURN_*_VERSION
+
+2008.07.16.130841  [1935]
+libisoburn/libisoburn.h
+Required libburn version is now 0.5.0
+
+2008.07.16.131110  [1936]
+configure.ac
+Required libburn version is now 0.5.0
+
+2008.07.16.140043  [1937]
+xorriso/xorriso.c
+xorriso/xorriso.1
+Recognizing "b" as speed factor for BD media
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.16.140043
+* New option -pacifier, more compatible pacifier with -as mkisofs
+
+2008.07.17.110812  [1939]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+Ability to emulate a featured bug with mkisofs -C : read 16 block too early
+
+2008.07.17.111411  [1940]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Rectified usage of original xorriso options underneath growisofs
+
+2008.07.17.183024  [1941]
+libisoburn/burn_wrap.c
+Recognizing growisofs follow-up sessions on xorriso overwriteables
+
+2008.07.17.184520  [1942]
+libisoburn/burn_wrap.c
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Removed MULTI construction site remarks
+
+------------------------------------ cycle  - xorriso-0.2.1 - 2008.07.17.184520
+
+2008.07.18.120001  [1944]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to 0.2.2
+
+18 Jul 2008  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+---------------------------------- release  - xorriso-0.2.2 - 2008.07.18.120001
+* New API function isoburn_prepare_blind_grow()
+* New option -grow_blindly
+* Options -C and -M for -as mkisofs emulation
+* Can serve growisofs if started as xorrisofs, genisofs, mkisofs, genisoimage
+* make install creates aliases as symbolic links: osirrox, xorrisofs, xorrecord
+* Options for -as cdrecord emulation: -multi, -msinfo, -isosize, tsize,
+  --grow_overwriteable_iso, write_start_address,
+* New option -pacifier, more compatible pacifier with -as mkisofs
+
+
+------------------------------------ cycle  - xorriso-0.2.3 - 
+------------------------------------ cycle  - xorriso-0.2.3 - 
 
 
 ===============================================================================
@@ -3011,11 +3329,10 @@ Documented changes and release timestamp
 
 ------------------------------------------------- important
 
+
 ------------------------------------------------- development
 
 ??? Clarify handling  of links in ISO and on disk during restore
-
-- mkisofs,cdrecord multi session
 
 > Relative addressing and pattern matching :
    iso_rr_pattern on
@@ -3054,8 +3371,21 @@ Documented changes and release timestamp
 
 - Error code for libisoburn data source read errors.
 
+- Proper reaction on severity of errors issued by data_source
+  (currently even a FATAL gets converted to ISO_FILE_READ_ERROR 
+   in iso_stream_read())
+
 - #define ISO_ERR_PRIO(e)     ((e & 0x00700000) << 8)
   (rather than 0x00F00000, see ticket 135)
+
+- the error handling system should be comprehensively documented
+  and eventually rectified where needed.
+
+- With softlink /X/YZ and Joliet enabled:
+    libisofs: HINT : Can't add YZ to Joliet tree. This kind of files can only be added to a Rock Ridget tree. Skipping.
+  HINT is not a suitable severity for this. Better: WARNING, SORRY, MISHAP
+  One should at least give the full path of /X/YZ or the type of the file.
+
 
 ------ feature enhancements :
 
