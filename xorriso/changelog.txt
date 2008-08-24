@@ -3301,11 +3301,6 @@ xorriso/xorrisoburn.h
 xorriso/xorriso_eng.html
 xorriso/make_xorriso_standalone.sh
 xorriso/configure_ac.txt
-Version leap to 0.2.2
-
-18 Jul 2008  [1945]
-xorriso/changelog.txt
-Documented changes and release timestamp
 
 18 Jul 2008  [1946]
 README
@@ -3324,7 +3319,7 @@ Corrected outdated statement about minimum library requirements
 * New option -pacifier, more compatible pacifier with -as mkisofs
 
 
-  []
+2008.07.18.135540  [1947]
 configure.ac
 README
 libisoburn/libisoburn.h
@@ -3338,9 +3333,228 @@ xorriso/configure_ac.txt
 xorriso/changelog.txt
 Version leap to 0.2.3
 
+------------------------------------ cycle  - xorriso-0.2.3 - 2008.07.18.135540
+
+
+2008.07.19.113048  [1949]
+Makefile.am
+xorriso/compile_xorriso.sh
+Introduced automatic buildstamp generation for dynamic library version
+
+2008.07.21.155324  [1950]
+Makefile.am
+xorriso/xorriso_makefile_am.txt
+Reacting on ticket 138 by stick, revoked buildstamp due to ugly make install
+
+2008.07.21.161826  [1951]
+Makefile.am
+xorriso/xorriso_makefile_am.txt
+Used quotation marks as does ./bootstrap when generating Makefile.in
+
+------------------------------------ cycle  - xorriso-0.2.3 - 2008.07.21.161826
+* Bug fix: Variable DESTDIR was not properly respected during make install
+
+
+2008.07.23.080001 [xorriso-0.2.2.pl01]
+Makefile.in
+xorriso/xorriso_timestamp.h
+xorriso/changelog.txt
+* Bug fix: external make variable DESTDIR was not used by xorriso link creation
+
+------------------------------- patch  - xorriso-0.2.2.pl01 - 2008.07.23.080001
+* Bug fix: Variable DESTDIR was not properly respected during make install
+
+
+2008.07.26.075027  [1953]
+libisoburn/burn_wrap.c
+Producing on overwriteables a partial TOC up to first damaged superblock
+
+2008.08.01.101355  [1955]
+xorriso/xorrisoburn.c
+Better finish time estimation with -pacifier mkisofs
+
+2008.08.01.141210  [1956]
+xorriso/xorrisoburn.c
+Better finish time estimation with -pacifier mkisofs
+
+2008.08.06.143825  [1967]
+xorriso/xorriso_private.h
+Removed obsolete type definition
+
+2008.08.06.143922  [1968]
+xorriso/xorrisoburn.c
+Removed obsolete function
+
+2008.08.07.112529  [1972]
+xorriso/xorriso.c
+Minor changes around display of time and byte counts
+
+2008.08.09.160515  [1977]
+configure.ac
+libisoburn/libisoburn.h
+Demanding libburn-0.5.1 now
+
+2008.08.09.160947  [1978]
+libisoburn/burn_wrap.c
+Create emulated toc entry for simple ISO session on overwriteable media
+
+2008.08.09.161311  [1979]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Evaluating readability of media
+
+2008.08.11.201604  [1980]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Adapted media evaluation to CD peculiarities
+
+2008.08.13.185434  [1981]
+libisoburn/libisoburn.h
+Corrected documentation of isoburn_disc_get_msc1()
+
+2008.08.13.190704  [1982]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+New capability to redirect program output used for toc in sector map file
+
+2008.08.14.220520  [1983]
+libisoburn/burn_wrap.c
+Changed wrong update message from MB to kB
+
+2008.08.14.221412  [1984]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -check_media
+
+2008.08.15.102849  [1985]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+Allowed independent redirecton of result and info channel
+
+2008.08.15.155421  [1986]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Enabled printing of sector bitmaps by use=sector_map
+
+15 Aug 2008  [1987]
+xorriso/xorriso_eng.html
+Mentioned progress of development version
+
+2008.08.17.220043  [1988]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+-find tests -damaged and -lba_range, new -find action report_damage
+
+2008.08.17.221350  [1989]
+xorriso/xorrisoburn.c
+xorriso/xorriso_eng.html
+Reacted on compiler warning
 
 ------------------------------------ cycle  - xorriso-0.2.3 - 
------------------------------------- cycle  - xorriso-0.2.3 - 
+* Included libburn has enhanced Linux drive access and listing code
+* New option -check_media
+* New -find test -damaged, new -find action "report_damage"
+
+
+2008.08.18.134140  [1990]
+xorriso/xorrisoburn.c
+xorriso/README
+xorriso/xorriso.1
+New -find action report_lba
+
+2008.08.20.101410  [2000]
+xorriso/configure_ac.txt
+Adopted to new libburn version 0.5.3
+
+2008.08.20.121008  [2002]
+libisoburn/libisoburn.h
+configure.ac
+Demanding libburn-0.5.2 now
+
+2008.08.20.181734  [2003]
+xorriso/xorrisoburn.c
+Made -check_media process first 32 blocks of a multi-session overwriteable
+
+2008.08.21.070602  [2004]
+xorriso/xorriso.c
+Synced -lsl display of major,minor numbers with /usr/include/sys/sysmacros.h
+
+2008.08.22.231051  [2005]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -check_media option -patch_lba0=
+
+2008.08.24.100552  [2007]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+xorriso/xorriso_eng.html
+New -error_behavior behavior occasion "file_extraction"
+
+2008.08.24.124424  [2008]
+xorriso/xorrisoburn.c
+Fixed a bug with -check_media use=outdev
+
+2008.08.24.125257  [2009]
+xorriso/xorrisoburn.c
+Reacted on compiler warning
+
+
+------------------------------------ cycle  - xorriso-0.2.3 - 2008.08.24.125257
+* New -find action "report_lba"
+* New -error_behavior behavior occasion "file_extraction"
+
+2008.08.24.160001  []
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to 0.2.4
+
+  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+
+---------------------------------- release  - xorriso-0.2.4 - 2008.08.24.160001
+* Included libburn has enhanced Linux drive access and listing code
+* New option -check_media
+* New -find test -damaged, new -find actions "report_damage", "report_lba"
+* New -error_behavior occasion "file_extraction"
+
+------------------------------------ cycle  - xorriso-0.2.5 - 
+------------------------------------ cycle  - xorriso-0.2.5 - 
+
+  []
+libisoburn/burn_wrap.c
+Tested removal of drive address path conversion in isoburn_drive_aquire()
 
 
 ===============================================================================
@@ -3353,6 +3567,13 @@ Version leap to 0.2.3
 
 
 ------------------------------------------------- development
+
+- option -list_delimiter
+
+- change -check_media what=disc to libburn disc rather than libisoburn
+  (seems to need new API capabilities of libburn)
+
+- opportunity to retrieve file via burn_read_data() and libisofs provided lba
 
 ??? Clarify handling  of links in ISO and on disk during restore
 
@@ -3382,7 +3603,6 @@ Version leap to 0.2.3
 
 - memory curb for image model
 
-??? semicolon as alias of -- ?
 
 > Make transactional the tree deletions meant for replacing
 
@@ -3403,7 +3623,8 @@ Version leap to 0.2.3
 - the error handling system should be comprehensively documented
   and eventually rectified where needed.
 
-- With softlink /X/YZ and Joliet enabled:
+- ticket 137:
+  With softlink /X/YZ and Joliet enabled:
     libisofs: HINT : Can't add YZ to Joliet tree. This kind of files can only be added to a Rock Ridget tree. Skipping.
   HINT is not a suitable severity for this. Better: WARNING, SORRY, MISHAP
   One should at least give the full path of /X/YZ or the type of the file.
@@ -3426,14 +3647,16 @@ Version leap to 0.2.3
   A data file entry should point to that block.
 
 - creation of bootable images
+  >>> Vreixo points to demo/iso.c
+ 
 
 ------ extended attribute stunts: Not visible for mount but for libisofs
 
 - file checksums
 
-- ACLs
-
-- man attr(5) extended attributes
+- ticket 136:
+  ACLs
+  man attr(5) extended attributes
 
 
 ===============================================================================
