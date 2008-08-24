@@ -60,7 +60,7 @@ and to MMC-5 for DVD or BD).
 GPL software included:<BR>
 </H2>
 <DL>
-<DT>libburn-0.5.1</DT>
+<DT>libburn-0.5.3</DT>
 <DD>reads and writes data from and to CD, DVD, BD-RE.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 furthered since August 2006 by
@@ -68,7 +68,7 @@ Thomas Schmitt from team of libburnia-project.org)</DD>
 <DT>libisofs-0.6.6</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso and Mario Danic from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.2.2</DT>
+<DT>libisoburn-0.2.4</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -113,11 +113,9 @@ Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 <LI>
 Can restore single files and whole trees from ISO image to disk filesystem.
 </LI>
-<!--
 <LI>
 Can check media for damages and copy readable blocks to disk.
 </LI>
--->
 <LI>
 Scans for optical drives, blanks re-useable optical media, formats media.
 </LI>
@@ -334,8 +332,8 @@ are interested in using BD-R media.
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.2.2.pl01.tar.gz">xorriso-0.2.2.pl01.tar.gz</A>
-(1020 KB).
+<DD><A HREF="xorriso-0.2.4.pl00.tar.gz">xorriso-0.2.4.pl00.tar.gz</A>
+(1040 KB).
 </DD>
 </DL>
 </DD>
@@ -360,35 +358,28 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 
 <HR>
 <P>
-Bug fixes towards xorriso-0.2.0.pl00:
+Bug fixes towards xorriso-0.2.2.pl01:
 <UL>
 
-<LI>libburn could not access drives /dev/scdN without existing /dev/srN</LI>
-
-</UL>
-
-Bug fixes towards xorriso-0.2.2.pl00:
-<UL>
-
-<LI> Variable DESTDIR was not properly respected during make install </LI>
+<LI>- none -</LI>
 
 </UL>
 </P>
 <P>
-Enhancements towards previous stable version xorriso-0.2.0.pl00:
+Enhancements towards previous stable version xorriso-0.2.2.pl01:
 <UL>
 
-<LI>New option -grow_blindly</LI>
-<LI>Options -C and -M with -as mkisofs emulation</LI>
-<LI>Options with -as cdrecord emulation:<BR>
--multi , -msinfo , --grow_overwriteable_iso , write_start_address= ,
--isosize , tsize= 
-</LI>
-<LI>make install creates xorriso aliases as symbolic links:
-osirrox, xorrisofs, xorrecord
+<LI>
+Included libburn has enhanced Linux drive access and listing code
 </LI>
 <LI>
-Can serve growisofs if started as xorrisofs, genisofs, mkisofs, genisoimage
+New option -check_media
+</LI>
+<LI>
+New -find test -damaged, new -find actions "report_damage", "report_lba"
+</LI>
+<LI>
+New -error_behavior occasion "file_extraction"
 </LI>
 
 </UL>
@@ -398,28 +389,25 @@ Can serve growisofs if started as xorrisofs, genisofs, mkisofs, genisoimage
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 0.2.3 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.2.2.pl01:
+<DT><H3>Development snapshot, version 0.2.5 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.2.4.pl00:
 <UL>
 <LI>- none yet -</LI>
 <!-- 
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 0.2.2.pl01:
+<DD>Enhancements towards stable version 0.2.4.pl00:
 <UL>
-<LI>Included libburn has enhanced Linux drive access and listing code</LI>
-<LI>New option -check_media</LI>
-<LI>New -find test -damaged, new -find action "report_damage"</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.2.3</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.2.3 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.2.3)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.2.5</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.2.5 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.2.5)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -429,8 +417,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-0.2.3.tar.gz">xorriso-0.2.3.tar.gz</A>
-(1030 KB).
+<A HREF="xorriso-0.2.5.tar.gz">xorriso-0.2.5.tar.gz</A>
+(1040 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of

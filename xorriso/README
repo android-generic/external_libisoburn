@@ -4,7 +4,7 @@
 xorriso. By Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org but also published via:
 http://scdbackup.sourceforge.net/xorriso_eng.html
-http://scdbackup.sourceforge.net/xorriso-0.2.3.tar.gz
+http://scdbackup.sourceforge.net/xorriso-0.2.4.pl00.tar.gz
 Copyright (C) 2006-2008 Thomas Schmitt, provided under GPL version 2.
 ------------------------------------------------------------------------------
 
@@ -36,10 +36,10 @@ The tarball contains anything that is needed except libc and libpthread.
 libreadline and the readline-dev headers will make dialog mode more convenient,
 but are not mandatory.
 
-Obtain xorriso-0.2.3.tar.gz, take it to a directory of your choice and do:
+Obtain xorriso-0.2.4.pl00.tar.gz, take it to a directory of your choice and do:
 
-    tar xzf xorriso-0.2.3.tar.gz
-    cd xorriso-0.2.3
+    tar xzf xorriso-0.2.4.pl00.tar.gz
+    cd xorriso-0.2.4
 
 Within that directory execute:
 
@@ -163,7 +163,7 @@ After the info text there are two 4 byte signed integers, most significant
 byte first. The first one, N, gives the number of bits in the following bitmap
 and the second number S gives the number of 2 KiB blocks governed by a single
 bit in the map. Then come the bits in form of 8-bit bytes.
-Media block M is covered by bit B=M/S in the map, bit number B is stored in
+Data block M is covered by bit B=M/S in the map, bit number B is stored in
 byte B/8 as bit B%8. A valid readable data block has its bit set to 1.
 
 
@@ -186,8 +186,8 @@ and a matching dynamically linked xorriso binary.
 This binary is leaner but depends on properly installed libraries of suitable
 revision.
 
-Dynamic library and compile time header requirements for libisoburn-0.2.3 :
-- libburn.so.4  , version libburn-0.5.0 or higher
+Dynamic library and compile time header requirements for libisoburn-0.2.4 :
+- libburn.so.4  , version libburn-0.5.2 or higher
 - libisofs.so.6 , version libisofs-0.6.6 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time. So compile in the oldest possible installation
