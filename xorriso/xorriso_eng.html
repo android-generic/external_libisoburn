@@ -63,12 +63,12 @@ GPL software included:<BR>
 <DT>libburn-0.5.3</DT>
 <DD>reads and writes data from and to CD, DVD, BD-RE.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
-furthered since August 2006 by
+developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-0.6.7</DT>
+<DT>libisofs-0.6.8</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso and Mario Danic from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.2.4</DT>
+<DT>libisoburn-0.2.6</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -346,8 +346,8 @@ are interested in using BD-R media.
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.2.4.pl00.tar.gz">xorriso-0.2.4.pl00.tar.gz</A>
-(1040 KB).
+<DD><A HREF="xorriso-0.2.6.pl00.tar.gz">xorriso-0.2.6.pl00.tar.gz</A>
+(1050 KB).
 </DD>
 </DL>
 </DD>
@@ -372,29 +372,28 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 
 <HR>
 <P>
-Bug fixes towards xorriso-0.2.2.pl01:
+Bug fixes towards xorriso-0.2.4.pl00:
 <UL>
 
+<LI>-format full did not re-format already formatted DVD+RW</LI>
+
+<!--
 <LI>- none -</LI>
+-->
 
 </UL>
 </P>
 <P>
-Enhancements towards previous stable version xorriso-0.2.2.pl01:
+Enhancements towards previous stable version xorriso-0.2.4.pl00:
 <UL>
 
-<LI>
-Included libburn has enhanced Linux drive access and listing code
+<LI>Capability to insert and extract files far larger than 4 GB</LI>
+<LI>New option -file_size_limit, -as mkisofs now supports -iso-level 1 to 3
 </LI>
-<LI>
-New option -check_media
-</LI>
-<LI>
-New -find test -damaged, new -find actions "report_damage", "report_lba"
-</LI>
-<LI>
-New -error_behavior occasion "file_extraction"
-</LI>
+<LI>New option -extract_cut to retrieve data from oversized files</LI>
+<LI>New option -check_media_defaults</LI>
+<LI>New -error_behavior "file_extraction" behavior "best_effort"</LI>
+<LI>New option -list_delimiter</LI>
 
 </UL>
 </P>
@@ -403,32 +402,25 @@ New -error_behavior occasion "file_extraction"
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 0.2.5 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.2.4.pl00:
+<DT><H3>Development snapshot, version 0.2.7 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.2.6.pl00:
 <UL>
-<LI>-format full did not re-format already formatted DVD+RW</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 0.2.4.pl00:
+<DD>Enhancements towards stable version 0.2.6.pl00:
 <UL>
-<LI>Capability to insert and extract files far larger than 4 GB</LI>
-<LI>New option -file_size_limit, -as mkisofs now supports -iso-level 1 to 3
-</LI>
-<LI>New option -extract_cut to retrieve data from oversized files</LI>
-<LI>New option -check_media_defaults</LI>
-<LI>New option -list_delimiter</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.2.5</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.2.5 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.2.5)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.2.7</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.2.7 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.2.7)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -438,7 +430,7 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-0.2.5.tar.gz">xorriso-0.2.5.tar.gz</A>
+<A HREF="xorriso-0.2.7.tar.gz">xorriso-0.2.7.tar.gz</A>
 (1050 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
