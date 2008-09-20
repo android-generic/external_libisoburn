@@ -3566,14 +3566,209 @@ xorriso/make_xorriso_standalone.sh
 xorriso/configure_ac.txt
 Version leap to 0.2.5
 
-24 Aug 2008  []
+24 Aug 2008  [2015]
 xorriso/changelog.txt
 Documented changes and release timestamp
 
 ------------------------------------ cycle  - xorriso-0.2.5 - 2008.08.24.173217
 
------------------------------------- cycle  - xorriso-0.2.5 - 
------------------------------------- cycle  - xorriso-0.2.5 - 
+26 Aug 2008  [2017]
+xorriso/convert_man_to_html.sh
+Adjusted HTML generator to recent man page changes
+
+2008.08.26.163254  [2018]
+libisoburn/libisoburn.h
+libisoburn/data_source.c
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/configure_ac.txt
+Adopting next development step of libisofs
+
+26 Aug 2008  [2019]
+xorriso/xorriso.1
+Adjusted man page statements about file size limits
+
+2008.08.27.121211  [2020]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -file_size_limit, -as mkisofs now supports -iso-level 1 to 3
+
+2008.08.27.122127  [2021]
+xorriso/xorriso.c
+Reacted on compiler warning
+
+------------------------------------ cycle  - xorriso-0.2.5 - 2008.08.27.122127
+* Capability to insert and extract files far larger than 4 GB
+* New option -file_size_limit, -as mkisofs now supports -iso-level 1 to 3
+
+
+27 Aug 2008  [2022]
+xorriso/xorriso.1
+Corrected a typo in man page
+
+2008.09.02.164803  [2025]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -extract_cut
+
+2008.09.03.143218  [2026]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -error_behavior "file_extraction" behavior "best_effort" 
+
+2008.09.04.100158  [2027]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -check_media_defaults
+
+------------------------------------ cycle  - xorriso-0.2.5 - 2008.09.04.100158
+* New option -extract_cut
+* New -error_behavior "file_extraction" behavior "best_effort" 
+* New option -check_media_defaults
+
+
+2008.09.05.095344  [2028]
+xorriso/xorriso_private.h
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -list_delimiter
+
+5 Sep 2008  [2029]
+xorriso/xorriso_eng.html
+Updated development feature list
+
+2008.09.05.114936  [2030]
+xorriso/xorriso.c
+-commit_eject, -alter_date, -alter_date_r, -pacifier, -prog_help had wrong argument count prediction
+
+5 Sep 2008  [2031]
+xorriso/xorriso.1
+Documented forgotten option -publisher
+
+5 Sep 2008  [2032]
+xorriso/xorriso_eng.html
+xorriso/xorriso.1
+Minor documentation polishing
+
+------------------------------------ cycle  - xorriso-0.2.5 - 2008.09.05.114936
+* New option -list_delimiter
+
+
+6 Sep 2008  [2033]
+xorriso/xorriso_eng.html
+xorriso/xorriso.1
+Documentation polishing
+
+2008.09.07.144714  [2034]
+xorriso/xorrisoburn.c
+Removed outdated alternative code for support of libisofs-0.6.6
+
+2008.09.08.094748  [2035]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Made use of new libisofs call iso_image_update_sizes()
+
+2008.09.08.121548  [2036]
+xorriso/xorrisoburn.c
+Bug fix: -format full did not re-format already formatted DVD+RW
+
+2008.09.09.082406  [2037]
+xorriso/xorrisoburn.c
+Smoothened time estimation with pacifier mkisofs style
+
+9 Sep 2008  [2038]
+xorriso/xorriso_eng.html
+Updated web page
+
+------------------------------------ cycle  - xorriso-0.2.5 - 2008.09.09.082406
+* Bug fix: -format full did not re-format already formatted DVD+RW
+
+
+2008.09.11.114227  [2040]
+xorriso/xorrisoburn.c
+Issuing message at begin of image loading
+
+2008.09.13.204455  [2047]
+xorriso/xorrisoburn.c
+Correction about -check_media report and message about image loading
+
+2008.09.16.060427  [2053]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Corrected pacifier text (Ticket 141)
+
+2008.09.16.185206  [2054]
+xorriso/xorriso_private.h
+xorriso/xorriso.1
+Corrected falsely computed default setting of -file_size_limit
+
+2008.09.17.193824  [2056]
+xorriso/xorrisoburn.c
+Corrected message duplication about emulated sessions on overwriteable media
+
+2008.09.19.090619  [2057] [2058]
+xorriso/configure_ac.txt
+standalone version switch to libisofs-0.6.8
+
+19 Sep 2008  [2059]
+xorriso/xorriso.1
+Small change in man page
+
+2008.09.19.104424  [2060]
+configure.ac
+libisoburn/libisoburn.h
+Switched requirements to libisofs-0.6.8
+
+------------------------------------ cycle  - xorriso-0.2.5 - 2008.09.19.104424
+
+
+2008.09.19.122656  [2061]
+xorriso/xorrisoburn.c
+Changed WARNING about non-writeable media to NOTE severity of blank messages
+
+
+2008.09.19.180001  [2066]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to 0.2.6
+
+  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+---------------------------------- release  - xorriso-0.2.6 - 2008.09.19.180001
+* Capability to insert and extract files far larger than 4 GB
+* New option -file_size_limit, -as mkisofs now supports -iso-level 1 to 3
+* New option -extract_cut
+* New -error_behavior "file_extraction" behavior "best_effort" 
+* New option -check_media_defaults
+* New option -list_delimiter
+* Bug fix: -format full did not re-format already formatted DVD+RW
+
+
+------------------------------------ cycle  - xorriso-0.2.7 - 
+------------------------------------ cycle  - xorriso-0.2.7 - 
+
+
 
   []
 libisoburn/burn_wrap.c
@@ -3588,15 +3783,19 @@ Tested removal of drive address path conversion in isoburn_drive_aquire()
 
 ------------------------------------------------- important
 
-
 ------------------------------------------------- development
 
-- option -list_delimiter
+- creation of bootable images
+  >>> Vreixo points to demo/iso.c
+ 
+- option to disable toc emulation on overwriteables with -outdev
+
+- random access read and write option
+
+- option to patch the mount image size and location on overwriteables
 
 - change -check_media what=disc to libburn disc rather than libisoburn
   (seems to need new API capabilities of libburn)
-
-- opportunity to retrieve file via burn_read_data() and libisofs provided lba
 
 ??? Clarify handling  of links in ISO and on disk during restore
 
@@ -3609,6 +3808,7 @@ Tested removal of drive address path conversion in isoburn_drive_aquire()
   the main thread cares for user and message queues.
 
 - Introduce an interrupt key for dialog
+  >>> but how without disturbing readline ?
 
 - watch read latency and evaluate read quality indicator
 
@@ -3634,30 +3834,10 @@ Tested removal of drive address path conversion in isoburn_drive_aquire()
 
 ------ problem fixes :
 
-- Error code for libisoburn data source read errors.
-
-- Proper reaction on severity of errors issued by data_source
-  (currently even a FATAL gets converted to ISO_FILE_READ_ERROR 
-   in iso_stream_read())
-
-- #define ISO_ERR_PRIO(e)     ((e & 0x00700000) << 8)
-  (rather than 0x00F00000, see ticket 135)
-
 - the error handling system should be comprehensively documented
   and eventually rectified where needed.
 
-- ticket 137:
-  With softlink /X/YZ and Joliet enabled:
-    libisofs: HINT : Can't add YZ to Joliet tree. This kind of files can only be added to a Rock Ridget tree. Skipping.
-  HINT is not a suitable severity for this. Better: WARNING, SORRY, MISHAP
-  One should at least give the full path of /X/YZ or the type of the file.
-
-
 ------ feature enhancements :
-
-- Data files >= 4 GiB.
-
-- API: iso_image_update_sizes() to be run immediately before -commit
 
 - A repeatable shell command as origin ("disk_file")
   of a regular file in the ISO image.
@@ -3669,9 +3849,6 @@ Tested removal of drive address path conversion in isoburn_drive_aquire()
 - Image checksum tag in the last data blocks of an image.
   A data file entry should point to that block.
 
-- creation of bootable images
-  >>> Vreixo points to demo/iso.c
- 
 
 ------ extended attribute stunts: Not visible for mount but for libisofs
 
