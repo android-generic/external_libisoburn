@@ -4,7 +4,7 @@
 xorriso. By Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org but also published via:
 http://scdbackup.sourceforge.net/xorriso_eng.html
-http://scdbackup.sourceforge.net/xorriso-0.2.7.tar.gz
+http://scdbackup.sourceforge.net/xorriso-0.2.8.pl00.tar.gz
 Copyright (C) 2006-2008 Thomas Schmitt, provided under GPL version 2.
 ------------------------------------------------------------------------------
 
@@ -36,10 +36,10 @@ The tarball contains anything that is needed except libc and libpthread.
 libreadline and the readline-dev headers will make dialog mode more convenient,
 but are not mandatory.
 
-Obtain xorriso-0.2.7.tar.gz, take it to a directory of your choice and do:
+Obtain xorriso-0.2.8.pl00.tar.gz, take it to a directory of your choice and do:
 
-    tar xzf xorriso-0.2.7.tar.gz
-    cd xorriso-0.2.7
+    tar xzf xorriso-0.2.8.pl00.tar.gz
+    cd xorriso-0.2.8
 
 Within that directory execute:
 
@@ -192,9 +192,9 @@ and a matching dynamically linked xorriso binary.
 This binary is leaner but depends on properly installed libraries of suitable
 revision.
 
-Dynamic library and compile time header requirements for libisoburn-0.2.7 :
-- libburn.so.4  , version libburn-0.5.2 or higher
-- libisofs.so.6 , version libisofs-0.6.9 or higher
+Dynamic library and compile time header requirements for libisoburn-0.2.8 :
+- libburn.so.4  , version libburn-0.5.4 or higher
+- libisofs.so.6 , version libisofs-0.6.10 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time. So compile in the oldest possible installation
 setup unless you have reason to enforce a newer bug fix level.
