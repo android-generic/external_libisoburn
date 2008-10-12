@@ -3778,18 +3778,198 @@ xorriso/make_xorriso_standalone.sh
 xorriso/configure_ac.txt
 Version leap to 0.2.7
 
-20 Sep 2008  []
+20 Sep 2008  [2069]
 xorriso/changelog.txt
 Documented changes and release timestamp
 
 ------------------------------------ cycle  - xorriso-0.2.7 - 2008.09.20.093140
------------------------------------- cycle  - xorriso-0.2.7 - 
+
+2008.09.24.155424  [2077]
+xorriso/xorrisoburn.c
+Trying to get pacifiers of simultaneously running emulations into sync
+
+2008.09.26.120934  [2082]
+xorriso/xorriso.c
+Bug fix: -as mkisofs -iso-level was accused to be an unknown option
+
+2008.09.26.161331  [2083]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+A first attempt on making bootable ISO images
+
+2008.09.28.112850  [2084]
+xorriso/configure_ac.txt
+Standalone version switch to libisofs-0.6.9 (vreixoml 387) to avoid SIGSEGV
+
+2008.09.28.113256  [2085]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+xorriso/convert_man_to_html.sh
+xorriso/xorriso_eng.html
+Made -boot_image isolinux activation obey -overwrite setting
+
+2008.09.30.102243  [2088]
+libisoburn/libisoburn.h
+Requiring libisofs-0.6.9 because of bug fixes with El Torito
+
+2008.09.30.102753  [2089]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Adjustments about -boot_image after testing with various media types
+
+30 Sep 2008  [2090]
+xorriso/xorriso_eng.html
+Mentioned progress and bug fixes in 0.2.7
+
+------------------------------------ cycle  - xorriso-0.2.7 - 2008.09.30.102753
+* Bug fix: -as mkisofs -iso-level was accused to be an unknown option
+* Ability to write and maintain bootable ISO images based on ISOLINUX
 
 
+2008.09.30.174925  [2091]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Small adjustments about -boot_image
+
+2008.10.02.092354  [2092]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Small adjustments about -boot_image
+
+2008.10.02.092635  [2093]
+xorriso/xorriso.c
+Enabled -as cdrecord blank=as_needed
+
+2008.10.02.105442  [2094]
+xorriso/README
+xorriso/configure_ac.txt
+Introduced xorriso-standalone ./configure option --disable-libreadline
+
+2008.10.02.110828  [2095]
+README
+xorriso/README
+xorriso/configure_ac.txt
+Fine tuning about ./configure option --disable-libreadline
+
+------------------------------------ cycle  - xorriso-0.2.7 - 2008.10.02.110828
+* New ./configure option --disable-libreadline to make binary more portable
+
+
+4 Oct 2008  [2099]
+xorriso/convert_man_to_html.sh
+xorriso/xorriso.1
+Relocated the El Torito paragraph in man xorriso
+
+2008.10.05.075432  [2101]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+-rom_toc_scan nonrom_off disables toc emulation on overwriteables
+
+2008.10.05.093703  [2105]
+xorriso/xorrisoburn.c
+Bug fix: Random target filenames with looping symbolic links
+
+2008.10.05.125046  [2109]
+xorriso/configure_ac.txt
+Adapted standalone BURN_*_VERSION to libburn 0.5.5
+
+2008.10.05.125242  [2110]
+configure.ac
+libisoburn/libisoburn.h
+libisoburn now demands libburn-0.5.4 
+
+------------------------------------ cycle  - xorriso-0.2.7 - 2008.10.05.125242
+* Bug fix: -follow link attributed random target filenames to looping links
+
+
+2008.10.06.114114  [2113]
+xorriso/configure_ac.txt
+Adapted standalone LIBISOFS_*_VERSION to libisofs 0.6.10
+
+2008.10.06.114845  [2114]
+configure.ac
+libisoburn/libisoburn.h
+libisoburn now demands libisofs-0.6.10
+
+------------------------------------ cycle  - xorriso-0.2.7 - 2008.10.06.114845
+
+
+7 Oct 2008  [2115]
+xorriso/xorriso.1
+Polished man xorriso
+
+2008.10.08.135848  [2116]
+xorriso/xorriso.c
+xorriso/xorriso.1
+Changed newly introduced -rom_toc_scan nonrom_off to off:emul_off
+
+2008.10.09.145926  [2117]
+configure.ac
+README
+Introduced libburn ./configure option --disable-libreadline
+
+9 Oct 2008  [2118]
+xorriso/compile_xorriso.sh
+Introduced xorriso development compiler script option -no_libreadline
+
+------------------------------------ cycle  - xorriso-0.2.7 - 2008.10.09.145926
+
+
+2008.10.10.131102  [2119]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorriso.1
+Enabled dialog for multi-lines and newline characters in quotation marks
+
+2008.10.10.134020  [2120]
+xorriso/xorriso.c
+Polishing multi-line dialog
+
+2008.10.12.120001  [2122]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to 0.2.8
+
+12 Oct 2008  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+---------------------------------- release  - xorriso-0.2.8 - 2008.10.12.120001
+* Bug fix: -as mkisofs -iso-level was accused to be an unknown option
+* Bug fix: -follow link attributed random target filenames to looping links
+* Ability to write and maintain bootable ISO images based on ISOLINUX
+* New ./configure option --disable-libreadline to make binary more portable
+
+
+------------------------------------ cycle  - xorriso-0.2.9 - 
+------------------------------------ cycle  - xorriso-0.2.9 - 
 
   []
-libisoburn/burn_wrap.c
-Tested removal of drive address path conversion in isoburn_drive_aquire()
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorriso.1
+xorriso/xorrisoburn.c
+New option -quoted_path_list
+
+
+
 
 
 ===============================================================================
@@ -3803,10 +3983,13 @@ Tested removal of drive address path conversion in isoburn_drive_aquire()
 ------------------------------------------------- development
 
 - creation of bootable images
-  >>> Vreixo points to demo/iso.c
- 
-- option to disable toc emulation on overwriteables with -outdev
+  - ? declare change pending after -boot_image isolinux bootspec ?
+  - isohybrid option as soon as supported by libisofs
 
+- xorriso seems able to deal with newlines in file names.
+  Now a path_list format is needed which escapes newlines.
+  Dialog needs to be enabled for newlines.
+ 
 - random access read and write option
 
 - option to patch the mount image size and location on overwriteables
@@ -3826,8 +4009,6 @@ Tested removal of drive address path conversion in isoburn_drive_aquire()
 
 - Introduce an interrupt key for dialog
   >>> but how without disturbing readline ?
-
-- watch read latency and evaluate read quality indicator
 
 - regularly do valgrind check for memory leaks
 
@@ -3855,6 +4036,10 @@ Tested removal of drive address path conversion in isoburn_drive_aquire()
   and eventually rectified where needed.
 
 ------ feature enhancements :
+
+- Optional performing of ISO hybrid patch for USB and other pseudo hard disks
+   http://www.sfr-fresh.com/linux/misc/syslinux-3.72.tar.gz:a/syslinux-3.72/utils/isohybrid
+   http://syslinux.zytor.com/archives/2008-October/010869.html
 
 - A repeatable shell command as origin ("disk_file")
   of a regular file in the ISO image.
