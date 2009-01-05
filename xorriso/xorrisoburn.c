@@ -4,7 +4,7 @@
    a command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2008 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2009 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2.
 */
@@ -498,7 +498,7 @@ int Xorriso_assert_volid(struct XorrisO *xorriso, int msc1, int flag)
           "-assert_volid: Volume id does not match pattern: ");
    Text_shellsafe(xorriso->assert_volid, xorriso->info_text, 1);
    strcat(xorriso->info_text, " <> ");
-   Text_shellsafe(xorriso->loaded_volid, xorriso->info_text, 1);
+   Text_shellsafe(volid, xorriso->info_text, 1);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0,
                        xorriso->assert_volid_sev, 0);
    return(0);
