@@ -4629,7 +4629,7 @@ Version leap to 0.3.2
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------- cycle  - xorriso-0.3.2 - 
+------------------------------------ cycle  - xorriso-0.3.2 - 2009.01.05.123001
 * Bug fix: Options -extract and -extract_single were enabled with -osirrox off
 * New API function isoburn_get_mount_params()
 * New options -mount , -mount_cmd , -session_string
