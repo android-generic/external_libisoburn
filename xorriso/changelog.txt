@@ -4382,12 +4382,265 @@ xorriso/make_xorriso_standalone.sh
 xorriso/configure_ac.txt
 Version leap to 0.3.1
 
-1 Dec 2008  []
+1 Dec 2008  [2233]
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------- cycle  - xorriso-0.3.1 - 
------------------------------------- cycle  - xorriso-0.3.1 - 
+------------------------------------ cycle  - xorriso-0.3.1 - 2008.12.01.202911
+
+
+2 Dec 2008  [2234]
+Promoted libisoburn 0.3.0 from branch to tag
+
+2 Dec 2008  [2235] [2236] [2237] [2238]
+Deleted obsoleted branches
+
+2008.12.04.175459  [2240] [2241]
+xorriso/xorriso.c
+Bug fix: Options -extract and -extract_single were enabled with -osirrox off
+
+2008.12.05.171005  [2242]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+New API function isoburn_get_mount_params()
+
+2008.12.05.171700 [2243]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New options -mount and -mount_cmd
+
+2008.12.06.140828  [2244]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso_eng.html
+Using uname() rather than #ifdef __FreeBSD__
+
+2008.12.07.122439  [2245]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Got rid of call system() in Xorriso_mount(), new option -session_string
+
+Dec 7 2008  [2246] [2247]
+xorriso/xorriso_eng.html
+xorriso/xorriso.1
+Small documentation adjustments
+
+------------------------------------ cycle  - xorriso-0.3.1 - 2008.12.07.122439
+* Bug fix: Options -extract and -extract_single were enabled with -osirrox off
+* New API function isoburn_get_mount_params()
+* New options -mount , -mount_cmd , -session_string
+
+
+2008.12.08.120712  [2256]
+xorriso/configure_ac.txt
+Standalone version switch to libburn-0.5.9
+
+2008.12.08.121106  [2257]
+README
+configure.ac
+libisoburn/libisoburn.h
+xorriso/README
+Requiring at least libburn-0.5.8
+
+8 Dec 2008  [2258]
+xorriso/xorriso.1
+Small documentation adjustments
+
+2008.12.08.154521  [2259]
+Makefile.am
+xorriso/xorriso_private.h
+xorriso/compile_xorriso.sh
+xorriso/xorriso_makefile_am.txt
+Got rid of Xorriso_with_regeX
+
+2008.12.10.093424  [2272]
+xorriso/xorrisoburn.c
+Enabled formatting of BD-R media to SRM-POW default size
+
+10 Dec 2008  [2275]
+xorriso/xorriso.1
+Mentioned BD-R in man xorriso
+
+2008.12.11.072427  [2277]
+xorriso/xorrisoburn.c
+Proper message after failed or refused formatting
+
+2008.12.13.142726  [2281] [2282]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -format modes by_size_ and fast_by_size_
+
+2008.12.13.144622  [2283]
+configure.ac
+libisoburn/libisoburn.h
+Demanding libburn-0.5.9 now
+
+------------------------------------ cycle  - xorriso-0.3.1 - 2008.12.13.144622
+* By using libburn-0.5.9: support for BD-R media
+* New -format modes by_size_ and fast_by_size_
+
+
+2008.12.13.161650  [2285]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Revoked -format mode by_size for DVD-RW
+
+12 Dec 2008  [2286]
+xorriso/xorriso_eng.html
+Updated xorriso web page
+
+2008.12.14.093125  [2288]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -assert_volid
+
+2008.12.14.151550  [2291]
+xorriso/xorriso.c
+Removed outdated alternative code
+
+2008.12.14.231145  [2293]
+xorriso/xorriso.c
+xorriso/xorriso.1
+Options for -as mkisofs: -input-charset, -output-charset
+
+2008.12.16.130139  [2295]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -drive_class for safety management of pseudo-drive access
+
+16 Dec 2008  [2296]
+xorriso/README
+xorriso/xorriso_eng.html
+Updated xorriso documentation
+
+------------------------------------ cycle  - xorriso-0.3.1 - 2008.12.16.130139
+* New option -assert_volid
+* New option -drive_class for safety management of pseudo-drive access
+
+
+17 Dec 2008  [2299]
++ doc/comments
+Preparations for a more presentable online API documentation
+
+2008.12.17.102216  [2300]
+Makefile.am
+Delivering doxygen input for API documentation with releases
+
+17 Dec 2008  [2301]
+doc/comments
+Corrected list of authors in libisoburn API documentation
+
+2008.12.21.101705  [2317]
+xorriso/xorrisoburn.c
+Corrected message about non-matching volume id
+
+------------------------------------ cycle  - xorriso-0.3.1 - 2008.12.21.154636
+
+
+21 Dec 2008  [2318]
++ test/aaip_0_2.h
++ test/aaip_0_2.c
++ test/aaip_0_2_test.c
+A first implementation of AAIP 0.2 encoding and decoding
+
+23 Dec 2008  [2326]
+test/aaip_0_2.h
+test/aaip_0_2.c
+test/aaip_0_2_test.c
+Gave aaip_0_2 a ring buffer rather than a shifted fifo
+
+25 Dec 2008  [2336]
+test/aaip_0_2.h
+test/aaip_0_2.c
+test/aaip_0_2_test.c
+Encoder for ACL long text form
+
+26 Dec 2008  [2338]
+test/aaip_0_2.h
+test/aaip_0_2.c
+test/aaip_0_2_test.c
+Decoder for ACL to long text form
+
+1 Jan 2009  [2343]
+test/aaip_0_2.h
+test/aaip_0_2.c
+test/aaip_0_2_test.c
++ test/aaip-os-linux.c
++ test/aaip-os-freebsd.c
++ doc/susp_aaip_0_2.txt
+Introduced system adapters for getting and setting EA and ACL
+
+1 Jan 2009  [2344]
+test/aaip_0_2.c
+Corrected some bugs with attribute list decoding
+
+1 Jan 2009  [2345]
+test/aaip_0_2.c
+Corrected some more bug with attribute list decoding
+
+4 Jan 2009  [2355]
+xorriso/configure_ac.txt
+Standalone version switch to libburn-0.6.1
+
+5 Jan 2009  [2357]
+svn copy -m "Branching for libisoburn release 0.3.2
+    http://svn.libburnia-project.org/libisoburn/trunk
+    http://svn.libburnia-project.org/libisoburn/branches/ZeroThreeTwo
+
+2009.01.05.120643  [2358]
+COPYRIGHT
+libisoburn/burn_wrap.c
+libisoburn/data_source.c
+libisoburn/isoburn.c
+libisoburn/isofs_wrap.c
+xorriso/compile_xorriso.sh
+xorriso/xorrisoburn.c
+xorriso/xorriso.h
+Updated copyright marks to 2009
+
+2009.01.05.123001  [2359]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_timestamp.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+Version leap to 0.3.2
+
+5 Jan 2009  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+------------------------------------ cycle  - xorriso-0.3.2 - 
+* Bug fix: Options -extract and -extract_single were enabled with -osirrox off
+* New API function isoburn_get_mount_params()
+* New options -mount , -mount_cmd , -session_string
+* New -format modes by_size_ and fast_by_size_
+* New option -assert_volid
+* New option -drive_class for safety management of pseudo-drive access
+* By using libburn-0.6.0: support for BD-R media
+
+
+------------------------------------ cycle  - xorriso-0.3.3 - 
+------------------------------------ cycle  - xorriso-0.3.3 - 
 
 ===============================================================================
                                     TODO
@@ -4395,15 +4648,12 @@ Documented changes and release timestamp
 
 ------------------------------------------------- bugs
 
-
 ------------------------------------------------- important
 
 
 ------------------------------------------------- development
 
 - -load option to ignore existing images
-
-- mount helper which takes arguments like -load
 
 - image sort weight control:
     isoburn_igopt_set_sort_files iso_node_set_sort_weight
@@ -4435,8 +4685,6 @@ Documented changes and release timestamp
 - ??? http://scan.coverity.com/faq.html
 
 - ??? curb depth of tree traversal recursion
-
-- make xorrisoburn.c leaner
 
 - eject a not yet aquired device (e.g. after modifying commit)
 
@@ -4523,14 +4771,8 @@ ts A81125.6 0.6.12 : Described license situation of make_isohybrid_mbr.c
 
 ------ feature enhancements :
 
-- Optional performing of ISO hybrid patch for USB and other pseudo hard disks
-   http://www.sfr-fresh.com/linux/misc/syslinux-3.72.tar.gz:a/syslinux-3.72/utils/isohybrid
-   http://syslinux.zytor.com/archives/2008-October/010869.html
-   >>> this is completed if above image patching bug is fixed
-
-- Relax option to make the ECMA-119 9.1.5 timestamp reflect the mtime
-  of the source file rather than the creation time of the image.
-  mkisofs does it so and circumvents OS bugs.
+- A dummy option in IsoWriteOpts which causes iso_image_create_burn_source()
+  to end before actually data get written. (For -print_size)
 
 - A repeatable shell command as origin ("disk_file")
   of a regular file in the ISO image.
