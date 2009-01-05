@@ -4,8 +4,8 @@
 xorriso. By Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org but also published via:
 http://scdbackup.sourceforge.net/xorriso_eng.html
-http://scdbackup.sourceforge.net/xorriso-0.3.1.tar.gz
-Copyright (C) 2006-2008 Thomas Schmitt, provided under GPL version 2.
+http://scdbackup.sourceforge.net/xorriso-0.3.2.pl00.tar.gz
+Copyright (C) 2006-2009 Thomas Schmitt, provided under GPL version 2.
 ------------------------------------------------------------------------------
 
 
@@ -37,10 +37,10 @@ The tarball contains anything that is needed except libc and libpthread.
 libreadline and the readline-dev headers will make dialog mode more convenient,
 but are not mandatory.
 
-Obtain xorriso-0.3.1.tar.gz, take it to a directory of your choice and do:
+Obtain xorriso-0.3.2.pl00.tar.gz, take it to a directory of your choice and do:
 
-    tar xzf xorriso-0.3.1.tar.gz
-    cd xorriso-0.3.1
+    tar xzf xorriso-0.3.2.pl00.tar.gz
+    cd xorriso-0.3.2
 
 Within that directory execute:
 
@@ -200,8 +200,8 @@ and a matching dynamically linked xorriso binary.
 This binary is leaner but depends on properly installed libraries of suitable
 revision.
 
-Dynamic library and compile time header requirements for libisoburn-0.3.1 :
-- libburn.so.4  , version libburn-0.5.8 or higher
+Dynamic library and compile time header requirements for libisoburn-0.3.2 :
+- libburn.so.4  , version libburn-0.6.0 or higher
 - libisofs.so.6 , version libisofs-0.6.12 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time. So compile in the oldest possible installation
@@ -231,7 +231,7 @@ libburnia-project.org
 By Mario Danic           <mario.danic@gmail.com>,
    Vreixo Formoso        <metalpain2002@yahoo.es>
    Thomas Schmitt        <scdbackup@gmx.net>
-Copyright (C) 2006-2008 Mario Danic, Vreixo Formoso, Thomas Schmitt.
+Copyright (C) 2006-2009 Mario Danic, Vreixo Formoso, Thomas Schmitt.
 
 libburnia-project.org is inspired by and in other components still containing
 parts of old

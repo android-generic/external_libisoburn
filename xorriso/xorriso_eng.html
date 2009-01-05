@@ -62,15 +62,15 @@ and to MMC-5 for DVD or BD).
 GPL software included:<BR>
 </H2>
 <DL>
-<DT>libburn-0.5.7</DT>
-<DD>reads and writes data from and to CD, DVD, BD-RE.</DD>
+<DT>libburn-0.6.1</DT>
+<DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
 <DT>libisofs-0.6.12</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso and Mario Danic from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.3.0</DT>
+<DT>libisoburn-0.3.2</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -119,11 +119,9 @@ Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 <LI>
 Can restore single files and whole trees from ISO image to disk filesystem.
 </LI>
-<!--
 <LI>
 Can issue commands to mount older sessions on Linux or FreeBSD.
 </LI>
--->
 <LI>
 Can check media for damages and copy readable blocks to disk.
 </LI>
@@ -147,6 +145,7 @@ Provides navigation commands for interactive ISO image manipulation.
 <P>
 <H2>Command Examples:</H2>
 <DL>
+
 <DT>Get an overview of drives and their addresses</DT>
 <DD>#<KBD>&nbsp;xorriso -devices</KBD></DD>
 <DD><KBD>...</KBD></DD>
@@ -265,23 +264,51 @@ already been done by a previous -commit.</DT>
 <HR>
 </DT>
 
-<DT>The following command can be run on blank media to create a
-copy of the mentioned disk directory trees, and it can be run on appendable
-media to perform a minimal set of change operations which update the
-old ISO copies to match the new disk trees.
-Older states can be retrieved by help of mount option "session=" from CD-R[W],
-by help of "sbsector=" from other media.
-So this constitutes true incremental backup.
+<DT>The following command performs incremental backup.
+It can be run on blank media to create a copy of the mentioned disk
+directory trees, and it can be run on appendable media to perform a
+minimal set of change operations which update the old ISO copies
+to match the new disk trees.
+Older states can be retrieved by help of mount options like "sbsector="
+or by help of xorriso option -mount.
 <BR>
-The copies will be complete, except all file names ending
-with ".o" or ".swp" which are excluded by options -not_leaf.
+Only blank media or media with volume id "PROJECTS_MAIL_..." will be accepted.
+Files with names ending by ".o" or ".swp" are excluded by options -not_leaf.
 </DT>
-<DD>$<KBD>&nbsp;xorriso -dev /dev/sr0 \</KBD></DD>
+<DD>$<KBD>&nbsp;xorriso -assert_volid 'PROJECTS_MAIL_*' FATAL \ \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -dev /dev/sr0 \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -volid PROJECTS_MAIL_"$(date '+%Y_%m_%d_%H%M%S')" \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -not_leaf '*.o' -not_leaf '*.swp' \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -update_r /home/thomas/open_source_projects /open_source_projects \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -update_r /home/thomas/personal_mail /personal_mail \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -commit -toc -eject all</KBD></DD>
+
+<DT>
+<HR>
+</DT>
+
+<DT>
+Operating systems usually mount the most recent session on media.
+xorriso can issue the appropriate mount commands for older sessions.
+First get an overview of the sessions on disk:
+</DT>
+<DD>$<KBD>&nbsp;xorriso -outdev /dev/sr0 -toc</KBD></DD>
+<PRE>
+TOC layout   : Idx ,  sbsector ,       Size , Volume Id
+ISO session  :   1 ,         0 ,    104719s , PROJECTS_MAIL_2008_08_10_231435
+ISO session  :   2 ,    106928 ,      6785s , PROJECTS_MAIL_2008_08_14_184548
+...
+ISO session  :  76 ,    820384 ,     11035s , PROJECTS_MAIL_2009_01_04_191150
+</PRE>
+
+<DT>
+Then become superuser and let xorriso mount the session of August 14, 2008
+to directory /mnt:
+</DT>
+<DD>#<KBD>&nbsp;xorriso -mount /dev/sr0 volid '*_2008_08_14_*' /mnt </KBD></DD>
+<DT>
+To be later unmounted by: <KBD>umount /mnt</KBD>
+</DT>
 
 <DT>
 <HR>
@@ -304,13 +331,17 @@ from hard disk or USB stick.
 
 <DT>ISO images may not only be stored on optical media but also in
 regular disk files or block devices for full multi-session operation.
-The prefix &quot;stdio:&quot; indicates that normal file operations are
-desired rather than MMC drive commands:
 </DT>
-<DD>$<KBD>&nbsp;xorriso -dev stdio:/tmp/regular_file ...other.options...</DD>
+<DD>$<KBD>&nbsp;xorriso -dev /tmp/regular_file ...other.options...</DD>
+<DT>
+A default setting for safety reasons requires that files below /dev/
+need prefix &quot;stdio:&quot; if they do not lead to MMC burner devices.
+Be cautious not to overwrite your hard disk instead of your USB stick:
+</DT>
+<DD>$<KBD>&nbsp;xorriso -dev stdio:/dev/sdb ...other.options...</DD>
 
 <DT>Other file types are suitable only for writing but not for reading:</DT>
-<DD>$<KBD>&nbsp;xorriso -outdev stdio:/tmp/named_pipe ...other.options...</DD>
+<DD>$<KBD>&nbsp;xorriso -outdev /tmp/named_pipe ...other.options...</DD>
 
 <DT>In batch mode it is possible to operate xorriso in a pipeline
 with an external consumer of the generated ISO image. Any message
@@ -369,8 +400,8 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.3.0.pl00.tar.gz">xorriso-0.3.0.pl00.tar.gz</A>
-(1080 KB).
+<DD><A HREF="xorriso-0.3.2.pl00.tar.gz">xorriso-0.3.2.pl00.tar.gz</A>
+(1100 KB).
 </DD>
 </DL>
 </DD>
@@ -396,11 +427,9 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <HR>
 
 <P>
-Bug fixes towards xorriso-0.2.8.pl01:
+Bug fixes towards xorriso-0.3.0.pl00:
 <UL>
-<LI>Forgot exit value registration to -return_with. Thanks to Steve Dodd.</LI>
-<LI>-format "as_needed" did not recognize unformatted BD-RE</LI>
-<LI>disk patterns with relative addresses were not properly resolved</LI>
+<LI>Options -extract and -extract_single were not disabled with -osirrox off
 <!--
 <LI>- none -</LI>
 -->
@@ -410,16 +439,13 @@ Bug fixes towards xorriso-0.2.8.pl01:
 </P>
 
 <P>
-Enhancements towards previous stable version xorriso-0.2.8.pl01:
+Enhancements towards previous stable version xorriso-0.3.0.pl00:
 <UL>
-
-<LI>Suitable ISOLINUX boot images are made alternatively bootable via MBR</LI>
-<LI>New options -quoted_path_list, -quoted_not_list</LI>
-<LI>New option -backslash_codes for terminal safety with weird file names</LI>
-<LI>New options -charset, -in_charset, -out_charset </LI>
-<LI>New option -application_id</LI>
-<LI>New option -compliance</LI>
-
+<LI>New options -mount, -mount_cmd, -session_string</LI>
+<LI>By using libburn-0.6.1: support for BD-R media</LI>
+<LI>New -format modes by_size_ and fast_by_size_</LI>
+<LI>New option -assert_volid</LI>
+<LI>New option -drive_class for safety management of pseudo-drive access</LI>
 </UL>
 </P>
 
@@ -427,33 +453,27 @@ Enhancements towards previous stable version xorriso-0.2.8.pl01:
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 0.3.1 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.3.0.pl00:
+<DT><H3>Development snapshot, version 0.3.3 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.3.2.pl00:
 <UL>
 
-<LI>Options -extract and -extract_single were not disabled with -osirrox off
 </LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 0.3.0.pl00:
+<DD>Enhancements towards stable version 0.3.2.pl00:
 <UL>
-<LI>New options -mount, -mount_cmd, -session_string</LI>
-<LI>By using libburn-0.5.9: support for BD-R media</LI>
-<LI>New -format modes by_size_ and fast_by_size_</LI>
-<LI>New option -assert_volid</LI>
-<LI>New option -drive_class for safety management of pseudo-drive access</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.3.1</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.3.1 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.3.1)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.3.3</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.3.3 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.3.3)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -463,8 +483,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-0.3.1.tar.gz">xorriso-0.3.1.tar.gz</A>
-(1080 KB).
+<A HREF="xorriso-0.3.3.tar.gz">xorriso-0.3.3.tar.gz</A>
+(1100 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
