@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Feb 27, 2008"
+.TH XORRISO 1 "Mar 01, 2009"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3195,7 +3195,9 @@ First check which backup sessions are on the media:
 Then load the desired session and copy the file trees to disk.
 Avoid to eventually create /home/thomas/restored without rwx-permission.
 .br
-\fB$\fR xorriso -load volid 'PROJECTS_MAIL_2008_06_19*' \\
+\fB$\fR xorriso -acl on -xattr on \\
+.br
+ -load volid 'PROJECTS_MAIL_2008_06_19*' \\
 .br
  -indev /dev/sr0 \\
 .br
@@ -3207,7 +3209,7 @@ Avoid to eventually create /home/thomas/restored without rwx-permission.
 .br
           /home/thomas/restored/open_source_projects \\
 .br
- -extract /personal_mail /home/thomas/restored/personal_mail
+ -extract /personal_mail /home/thomas/restored/personal_mail \\
 .br
  -rollback_end
 .SS

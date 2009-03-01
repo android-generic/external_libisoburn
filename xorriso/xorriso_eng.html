@@ -50,11 +50,14 @@ and to MMC-5 for DVD or BD).
 <DD>With kernel 2.6 the drive should not be under ide-scsi.</DD>
 <DT>or FreeBSD (with libc, of course) :</DT>
 <DD>ATAPI/CAM support has to be enabled in the kernel, see atapicam(4).</DD>
+<DD>libcam has to be installed.</DD>
 <DD>libiconv has to be installed.</DD>
 <DT>libpthread</DT>
 <DD>is supposed to be a standard system component.</DD>
 <DT>libreadline and libreadline-dev</DT>
 <DD>are optional and eventually make dialog more convenient.</DD>
+<DT>libacl and libacl-devel</DT>
+<DD>are optional and eventually allow on Linux to get and set ACLs.</DD>
 </DL>
 </P>
 
@@ -63,15 +66,16 @@ and to MMC-5 for DVD or BD).
 GPL software included:<BR>
 </H2>
 <DL>
-<DT>libburn-0.6.1</DT>
+<DT>libburn-0.6.3</DT>
 <DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-0.6.12</DT>
+<DT>libisofs-0.6.15</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
-<DD>(By Vreixo Formoso and Mario Danic from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.3.2</DT>
+<DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
+from team of libburnia-project.org)</DD>
+<DT>libisoburn-0.3.4</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -120,13 +124,9 @@ Can perform multi-session tasks as emulation of mkisofs and cdrecord.
 <LI>
 Can restore single files and whole trees from ISO image to disk filesystem.
 </LI>
-
-<!--
 <LI>
-Can record and restore ACL of disk files.
+Can record and restore ACL and xattr of disk files.
 </LI>
--->
-
 <LI>
 Can issue commands to mount older sessions on Linux or FreeBSD.
 </LI>
@@ -280,10 +280,13 @@ to match the new disk trees.
 Older states can be retrieved by help of mount options like "sbsector="
 or by help of xorriso option -mount.
 <BR>
+Eventual ACL or xattr will be recorded. Data reading will be avoided by
+accelerator option -disk_dev_ino.
 Only blank media or media with volume id "PROJECTS_MAIL_..." will be accepted.
 Files with names ending by ".o" or ".swp" are excluded by options -not_leaf.
 </DT>
-<DD>$<KBD>&nbsp;xorriso -assert_volid 'PROJECTS_MAIL_*' FATAL \ \</KBD></DD>
+<DD>$<KBD>&nbsp;xorriso -acl on -xattr on -disk_dev_ino on \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -assert_volid 'PROJECTS_MAIL_*' FATAL \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -dev /dev/sr0 \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -volid PROJECTS_MAIL_"$(date '+%Y_%m_%d_%H%M%S')" \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -not_leaf '*.o' -not_leaf '*.swp' \</KBD></DD>
@@ -383,7 +386,8 @@ One may switch from mkisofs emulation to xorriso's own command mode:
 <DT>If for any reason the reading operating system mishandles the ISO image
 or some files in it, one may enable reverse operation of xorriso and copy
 files or trees to disk:
-<DD>$<KBD>&nbsp;xorriso -indev /dev/sr0 \</KBD></DD>
+<DD>$<KBD>&nbsp;xorriso -acl on -xattr on \</KBD></DD>
+<DD><KBD>&nbsp;&nbsp; -indev /dev/sr0 \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -osirrox on \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp; -cpx '/pictures/private/horses*/*buttercup*' \</KBD></DD>
 <DD><KBD>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /home/her/buttercup_dir -- \</KBD>
@@ -410,8 +414,8 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.3.2.pl01.tar.gz">xorriso-0.3.2.pl01.tar.gz</A>
-(1100 KB).
+<DD><A HREF="xorriso-0.3.4.pl00.tar.gz">xorriso-0.3.4.pl00.tar.gz</A>
+(1175 KB).
 </DD>
 </DL>
 </DD>
@@ -437,18 +441,6 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <HR>
 
 <P>
-Bug fixes towards xorriso-0.3.0.pl00:
-<UL>
-<LI>Options -extract and -extract_single were not disabled with -osirrox off
-<!--
-<LI>- none -</LI>
--->
-
-</UL>
-
-</P>
-
-<P>
 Bug fixes towards xorriso-0.3.2.pl00:
 <UL>
 <LI>BD-R were not correctly finalized</LI>
@@ -461,30 +453,7 @@ Bug fixes towards xorriso-0.3.2.pl00:
 </P>
 
 <P>
-Enhancements towards previous stable version xorriso-0.3.0.pl00:
-<UL>
-<LI>New options -mount, -mount_cmd, -session_string</LI>
-<LI>By using libburn-0.6.1: support for BD-R media</LI>
-<LI>New -format modes by_size_ and fast_by_size_</LI>
-<LI>New option -assert_volid</LI>
-<LI>New option -drive_class for safety management of pseudo-drive access</LI>
-</UL>
-</P>
-
-<HR>
-
-<P>
-<DL>
-<DT><H3>Development snapshot, version 0.3.3 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.3.2.pl00:
-<UL>
-<LI>BD-R were not correctly finalized</LI>
-<!-- 
-<LI>- none yet -</LI>
- -->
-</UL>
-</DD>
-<DD>Enhancements towards stable version 0.3.2.pl00:
+Enhancements towards previous stable version xorriso-0.3.2.pl00:
 <UL>
 <LI>New option -acl controls import and export of ACLs</LI>
 <LI>New options -getfacl, -getfacl_r, -setfacl , -setfacl_r , -setfacl_list</LI>
@@ -495,17 +464,35 @@ Enhancements towards previous stable version xorriso-0.3.0.pl00:
 </LI>
 <LI>New -find tests -has_xattr, -has_aaip, new -find actions getfattr, setfattr
 </LI>
+<LI>New -as mkisofs options --acl and --xattr</LI>
 <LI>New option -disk_dev_ino can substantially accelerate incremental backups
 </LI>
-<!-- 
+</UL>
+</P>
+
+<HR>
+
+<P>
+<DL>
+<DT><H3>Development snapshot, version 0.3.5 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.3.4.pl00:
+<UL>
 <LI>- none yet -</LI>
+<!-- 
+ -->
+</UL>
+</DD>
+<DD>Enhancements towards stable version 0.3.4.pl00:
+<UL>
+<LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.3.3</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.3.3 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.3.3)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.3.5</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.3.5 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.3.5)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -515,14 +502,7 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-On Linux the system-side ACL features of this development version depend
-on <B>libacl</B> and <B>libacl-devel</B>.
-On FreeBSD the system ACL features are part of libc.
-The availability of ACL features depends on the individual filesystems
-and on their mount options.
-</DD>
-<DD>
-<A HREF="xorriso-0.3.3.tar.gz">xorriso-0.3.3.tar.gz</A>
+<A HREF="xorriso-0.3.5.tar.gz">xorriso-0.3.5.tar.gz</A>
 (1160 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
