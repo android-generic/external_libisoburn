@@ -5116,7 +5116,7 @@ README
 xorriso/README
 Correction about libisofs.so version requirement
 
------------------------------------ release - xorriso-0.3.4 - 
+----------------------------------- release - xorriso-0.3.4 - 2009.03.01.103001
 * New option -acl enables ACL import and export
 * New options -getfacl, -getfacl_r, -setfacl, -setfacl_r, -setfacl_list
 * New find tests -has_acl, -has_no_acl , new find actions getfacl, setfacl
@@ -5141,9 +5141,122 @@ xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
 Version leap to 0.3.5
 
-1 Mar 2009  []
+1 Mar 2009  [2511]
 xorriso/changelog.txt
 Documented changes and release timestamp
+
+------------------------------------ cycle  - xorriso-0.3.5 - 2009.03.01.113444
+
+1 Mar 2009  [2512]
+svn move -m 'Promoted branch to tag' 
+    http://svn.libburnia-project.org/libisoburn/branches/ZeroThreeFour
+    http://svn.libburnia-project.org/libisoburn/tags/ZeroThreeFour
+
+2009.03.03.103421  [2517]
+libisoburn/libisoburn.h
+isoburn_igopt_get_data_start() @since 0.3.6 because not announced in 0.3.4
+
+2009.03.03.103706  [2518]
+xorriso/configure_ac.txt
+Making optional use of statvfs() in sg-dummy
+
+------------------------------------ cycle  - xorriso-0.3.5 - 2009.03.03.103706
+
+2009.03.05.121700  [2519]
+acinclude.m4
+Lifted the ban on operating systems other than Linux and FreeBSD
+
+------------------------------------ cycle  - xorriso-0.3.5 - 2009.03.05.121700
+* Dummy MMC adapter for compilation on systems other than Linux, FreeBSD
+
+
+2009.03.08.140002  [2521]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+test/compare_file.c
+Reacted on compiler warnings of SchilliX-0.6.7 (based on Solaris 5.11)
+
+
+2009.03.10.092227  [2523]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Made -compliance old_rr imply -compliance aaip_susp_1_10
+
+------------------------------------ cycle  - xorriso-0.3.5 - 2009.03.10.092227
+
+2009.03.11.170125  [2524]
+configure.ac
+libisoburn/libisoburn.h
+libisoburn/isoburn.c
+Requiring libisofs-0.6.16 now
+
+2009.03.11.170236  [2525]
+xorriso/configure_ac.txt
+Adapted xorriso-standalone to version leap libisofs-0.6.16
+
+11 Mar 2009  [2526]
+xorriso/xorriso_eng.html
+Mentioned bug fixes in libisofs
+
+11 Mar 2009  [2527]
+xorriso/xorriso.1
+Minor changes in xorriso man page
+
+------------------------------------ cycle  - xorriso-0.3.5 - 2009.03.11.170236
+
+
+2009.03.12.141647  [2528]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Made -compliance old_rr the default
+
+2009.03.13.150731  [2536]
+xorriso/xorrisoburn.c
+Defaulting -stream_recording "data" to "100m"
+
+2009.03.13.150838  [2537]
+xorriso/configure_ac.txt
+Adapted xorriso-standalone to version leap libburn-0.6.5
+
+2009.03.14.113811  [2539]
+xorriso/xorriso.c
+Fixed the inappropriate refusal on paths like /u/test/../..
+
+2009.03.14.115711  [2540]
+configure.ac
+libisoburn/libisoburn.h
+Requiring libburn-0.6.4 now
+
+------------------------------------ cycle  - xorriso-0.3.5 - 2009.03.14.115711
+* default of -compliance has been changed to "old_rr", new rule "new_rr"
+
+16 Mar 2009  [2541]
+svn copy -m "Branching for libisoburn release 0.3.6" \
+    http://svn.libburnia-project.org/libisoburn/trunk \
+    http://svn.libburnia-project.org/libisoburn/branches/ZeroThreeSix
+
+2009.03.16.090001  [2542]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+xorriso/xorriso_timestamp.h
+Version leap to libisoburn-0.3.6
+
+16 Mar 2009  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-0.3.6 - 2009.03.16.090001
+* Dummy MMC adapter for compilation on systems other than Linux, FreeBSD
+* Default of -compliance has been changed to "old_rr", new rule "new_rr"
+* New -stream_recording modes with start address or "data". "on" is now 32s.
+
 
 ------------------------------------ cycle  - xorriso-0.3.5 - 
 ------------------------------------ cycle  - xorriso-0.3.5 - 
@@ -5154,13 +5267,18 @@ Documented changes and release timestamp
 
 ------------------------------------------------- bugs
 
+- configure.ac
+  throw out options --enable-libacl , --enable-xattr which belong to libisofs
+
 ------------------------------------------------- important
+
 
 - Special pseudo ACL: "--remove-default"
 
-- stream_recording for data blocks but not for superblock and directory trees
-
 ------------------------------------------------- development
+
+- libisofs , libburn , own system adapter ? :
+  Needed is a system dependend facility: dev_t <-> major, minor
 
 - ??? -getfaclx , -getfattrx
 
@@ -5209,18 +5327,6 @@ Documented changes and release timestamp
 
 ------ problem fixes :
 
-- What to do about this ?
-libisofs/fs_image.c :
-     * TODO #00016 : handle non RR ER entries
-     *
-     * if several ER are present, we need to identify the position of
-     * what refers to RR, and then look for corresponding ES entry in
-     * each directory record. I have not implemented this (it's not used,
-     * no?), but if we finally need it, it can be easily implemented in
-     * the iterator, transparently for the rest of the code.
-
->>> make ISO_FILENAME_WRONG_CHARSET a warning rather than a HINT
-
 >>> Fix the potential bug with read_rr_PX() seeing length 36 in a IEEE_1282
 
 
@@ -5229,11 +5335,20 @@ libisofs/fs_image.c :
 
 ------ feature enhancements :
 
-- A dummy option in IsoWriteOpts which causes iso_image_create_burn_source()
-  to end before actually data get written. (For -print_size)
+- Clean up the character set handling.
+  Less often setting of the locale.
+  Attach an xattr "isofs.cs" with the name of
+  the output character set to root node.
+
+- File checksums as backpack and as xattr values.
+
+- Opportunity to compress and encrypt file data.
 
 - A repeatable shell command as origin ("disk_file")
   of a regular file in the ISO image.
+
+- A dummy option in IsoWriteOpts which causes iso_image_create_burn_source()
+  to end before actually data get written. (For -print_size)
 
 - API: iso_stream_get_dev_ino() to get the source side dev_t and ino_t
 
@@ -5245,16 +5360,6 @@ libisofs/fs_image.c :
 - Re-use unchanged sub trees in the previous image in order to
   reduce the session overhead.
 
-- Memorize the character set name for file names in the ISO image
-
-
------- extended attribute stunts: Not visible for mount but for libisofs
-
-- ticket 136 and http://libburnia-project.org/wiki/AAIP
-  ACLs
-  man attr(5) extended attributes
-
-- file checksums
 
 
 ===============================================================================
