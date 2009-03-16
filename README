@@ -4,7 +4,7 @@
 libisoburn. By Vreixo Formoso <metalpain2002@yahoo.es> 
             and Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org.
-http://files.libburnia-project.org/releases/libisoburn-0.3.4.pl00.tar.gz
+http://files.libburnia-project.org/releases/libisoburn-0.3.6.pl00.tar.gz
 Copyright (C) 2006-2009 Vreixo Formoso, Thomas Schmitt.
 Provided under GPL version 2.
 ------------------------------------------------------------------------------
@@ -18,8 +18,10 @@ The price for that is thorough specialization on data files in ISO-9660
 filesystem images. So libisoburn is not suitable for audio (CD-DA) or any
 other CD layout which does not entirely consist of ISO-9660 sessions.
 
-Currently it is supported on Linux with kernels >= 2.4 and on FreeBSD versions
-with ATAPI/CAM support enabled in the kernel, see atapicam(4).
+Currently it is fully supported on Linux with kernels >= 2.4 and on
+FreeBSD versions with ATAPI/CAM support enabled in the kernel, see atapicam(4).
+On other X/Open compliant systems libburn will only offer POSIX i/o with disk
+file objects, but no direct MMC operation on CD/DVD/BD drives.
 
 By using this software you agree to the disclaimer at the end of this text:
 "... without even the implied warranty ..."
@@ -27,18 +29,18 @@ By using this software you agree to the disclaimer at the end of this text:
 
                    Compilation, First Glimpse, Installation
 
-Dynamic library and compile time header requirements for libisoburn-0.3.4 :
-- libburn.so.4  , version libburn-0.6.0 or higher
-- libisofs.so.6 , version libisofs-0.6.14 or higher
+Dynamic library and compile time header requirements for libisoburn-0.3.6 :
+- libburn.so.4  , version libburn-0.6.4 or higher
+- libisofs.so.6 , version libisofs-0.6.16 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time. So compile in the oldest possible installation
-setup unless you have reason to enforce a newer bug fix level.
+setup unless you have reason to enforce a newer level of bug fixes or features.
 
-Obtain libisoburn-0.3.4.pl00.tar.gz, take it to a directory of your choice
+Obtain libisoburn-0.3.6.pl00.tar.gz, take it to a directory of your choice
 and do:
 
-    tar xzf libisoburn-0.3.4.pl00.tar.gz
-    cd libisoburn-0.3.4
+    tar xzf libisoburn-0.3.6.pl00.tar.gz
+    cd libisoburn-0.3.6
 
 Within that directory execute:
 
@@ -104,6 +106,9 @@ Besides true optical drives, libisoburn can also address disk files as input or
 output drives. The addresses of the disk files have to be preceded by "stdio:".
 Like:
     "stdio:/tmp/pseudo_drive"
+
+Note: xorriso by default prefixes "stdio:" to addresses outside the /dev tree
+      if they do not lead to an optical drive device file.
 
 
                               Testing
