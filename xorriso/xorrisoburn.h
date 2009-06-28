@@ -18,8 +18,8 @@
 /* The minimum version of libisoburn to be used with this version of xorriso
 */
 #define xorriso_libisoburn_req_major  0
-#define xorriso_libisoburn_req_minor  3
-#define xorriso_libisoburn_req_micro  9
+#define xorriso_libisoburn_req_minor  4
+#define xorriso_libisoburn_req_micro  0
 
 int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
 

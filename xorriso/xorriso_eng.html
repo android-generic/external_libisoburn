@@ -91,14 +91,16 @@ ISO 9660 formatter and burner for CD, DVD, BD are fixely integrated.
 Operates on an existing ISO image or creates a new one.
 </LI>
 <LI>
-Copies files from filesystem into the ISO image and vice versa,
-with ACL and xattr.
+Copies files from filesystem into the ISO image and vice versa.
 </LI>
 <LI>
 Changes file properties, renames or deletes file objects in the ISO image.
 </LI>
 <LI>
 Updates ISO subtrees incrementally to match given disk subtrees.
+</LI>
+<LI>
+Can record and restore hard link relations, ACL, and xattr.
 </LI>
 <LI>
 File content may get zisofs or gzip compressed or filtered by external
@@ -109,7 +111,7 @@ Writes result as completely new image or as add-on session
 to optical media or filesystem objects.
 </LI>
 <LI>
-Can activate ISOLINUX boot images by El Torito boot record and by MBR.
+Can activate ISOLINUX boot images by El Torito boot record.
 </LI>
 <LI>
 Can perform multi-session tasks as emulation of mkisofs and cdrecord.
@@ -418,10 +420,10 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.3.8.pl00.tar.gz">xorriso-0.3.8.pl00.tar.gz</A>
-(1220 KB).
+<DD><A HREF="xorriso-0.4.0.pl00.tar.gz">xorriso-0.4.0.pl00.tar.gz</A>
+(1260 KB).
 </DD>
-<DD>(Released 19 Apr 2009)</DD>
+<DD>(Released 28 Jun 2009)</DD>
 </DL>
 </DD>
 </DL>
@@ -446,10 +448,12 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <HR>
 
 <P>
-Bug fixes towards xorriso-0.3.6.pl00:
+Bug fixes towards xorriso-0.3.8.pl00:
 <UL>
-<LI>- none -</LI>
+<LI>SIGSEGV by dereferencing NULL with option -status and no search string</LI>
+<LI>-load volid did not perform pattern search</LI>
 <!--
+<LI>- none -</LI>
 -->
 
 </UL>
@@ -457,26 +461,22 @@ Bug fixes towards xorriso-0.3.6.pl00:
 </P>
 
 <P>
-Enhancements towards previous stable version xorriso-0.3.6.pl00:
+Enhancements towards previous stable version xorriso-0.3.8.pl00:
 <UL>
-<LI>
-New options -set_filter , -set_filter_r, -find -exec set_filter
+<LI>New option -hardlinks for recording and restoring of hard link relations
 </LI>
-<LI>
-New option -zisofs, built-in filters --zisofs , --gzip , --gunzip</LI>
+<LI>New option -for_backup as shortcut for -acl -xattr -hardlinks
 </LI>
-<LI>
-New options -external_filter , -unregister_filter, -close_filter_list
+<LI>Improved read performance with -update_r
 </LI>
-<LI>
-New options -show_stream, -show_stream_r
+<LI>Improved read performance with -extract by -osirrox sort_lba
 </LI>
-<LI>
-New -osirrox mode "banned"
-</LI>
-<LI>
-New option -auto_charset based on xattr "isofs.cs"
-</LI>
+<LI>Operators with option -find : -not, -or, -and, (, ), -if, -then, -else</LI>
+<LI>New -find tests -wholename, -prune, -sort_lba</LI>
+
+<!--
+<LI>- none -</LI>
+-->
 </UL>
 </P>
 
@@ -487,16 +487,16 @@ New option -auto_charset based on xattr "isofs.cs"
 Library copies included in xorriso tarballs:
 </H3>
 <DL>
-<DT>libburn-0.6.5</DT>
+<DT>libburn-0.6.7</DT>
 <DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-0.6.19</DT>
+<DT>libisofs-0.6.21</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
 from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.3.8</DT>
+<DT>libisoburn-0.4.0</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -510,35 +510,25 @@ cdrecord and mkisofs.</DT>
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 0.3.9 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.3.8.pl00:
+<DT><H3>Development snapshot, version 0.4.1 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.4.0.pl00:
 <UL>
-<LI>SIGSEGV by dereferencing NULL with option -status and no search string</LI>
-<LI>-load volid did not perform pattern search</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 0.3.8.pl00:
+<DD>Enhancements towards stable version 0.4.0.pl00:
 <UL>
-<LI>New option -hardlinks for recording and restoring of hard link relations
-</LI>
-<LI>New option -for_backup as shortcut for -acl -xattr -hardlinks
-</LI>
-<LI>Improved read performance with -update_r and -extract
-</LI>
-<LI>Operators with option -find : -not, -or, -and, (, ), -if, -then, -else</LI>
-<LI>New -find tests -wholename, -prune, -sort_lba</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.3.9</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.3.9 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.3.9)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.4.1</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.4.1 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.4.1)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -548,8 +538,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-0.3.9.tar.gz">xorriso-0.3.9.tar.gz</A>
-(1250 KB).
+<A HREF="xorriso-0.4.1.tar.gz">xorriso-0.4.1.tar.gz</A>
+(1260 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of

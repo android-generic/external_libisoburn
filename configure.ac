@@ -1,4 +1,4 @@
-AC_INIT([libisoburn], [0.3.9], [http://libburnia-project.org])
+AC_INIT([libisoburn], [0.4.0], [http://libburnia-project.org])
 AC_PREREQ([2.50])
 dnl AC_CONFIG_HEADER([config.h])	
 
@@ -20,8 +20,8 @@ dnl LT_CURREN, LT_AGE, LT_REVISION where SONAME becomes LT_CURRENT - LT_AGE
 dnl 
 dnl These three are only copies to provide libtool with unused LT_RELEASE
 ISOBURN_MAJOR_VERSION=0
-ISOBURN_MINOR_VERSION=3
-ISOBURN_MICRO_VERSION=9
+ISOBURN_MINOR_VERSION=4
+ISOBURN_MICRO_VERSION=0
 
 dnl ISOBURN_VERSION=$ISOBURN_MAJOR_VERSION.$ISOBURN_MINOR_VERSION.$ISOBURN_MICRO_VERSION
  
@@ -34,16 +34,16 @@ dnl Libtool versioning
 dnl Generate libisoburn.so.1.x.y
 dnl SONAME will become LT_CURRENT - LT_AGE
 dnl 
-dnl ts A90418
-dnl ### This is the release version 0.3.8 = libisoburn.so.1.27.0
-dnl This is the development version after above stable release
+dnl ts A90628
+dnl This is the release version 0.4.0 = libisoburn.so.1.29.0
+dnl ### This is the development version after above stable release
 dnl LT_CURRENT++, LT_AGE++ have not happened happened yet.
 dnl ### LT_CURRENT++, LT_AGE++ has happened meanwhile.
 dnl
-dnl SONAME = 28 - 27 = 1 . Library name = libisoburn.so.1.27.0
+dnl SONAME = 30 - 29 = 1 . Library name = libisoburn.so.1.29.0
 LT_RELEASE=$ISOBURN_MAJOR_VERSION.$ISOBURN_MINOR_VERSION
-LT_CURRENT=28
-LT_AGE=27
+LT_CURRENT=30
+LT_AGE=29
 LT_REVISION=0
 LT_CURRENT_MINUS_AGE=`expr $LT_CURRENT - $LT_AGE`
 

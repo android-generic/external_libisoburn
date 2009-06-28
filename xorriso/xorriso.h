@@ -16,13 +16,13 @@
 struct XorrisO; 
 
 
-#define Xorriso_program_versioN "0.3.9"
+#define Xorriso_program_versioN "0.4.0"
 
 
 /* --------------------- Fundamental Management ------------------- */
 
 
-/* Get the version text (e.g. "0.3.9") of the program code.
+/* Get the version text (e.g. "0.4.0") of the program code.
    @param flag     unused yet, submit 0
    @return         readonly character string
 */
