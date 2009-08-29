@@ -20005,7 +20005,7 @@ char *Xorriso__get_version_text(int flag)
 /* xorriso consists only of a main() stub which has an own version to match
    the version of libxorriso header and runtime code.
 */
-#define Xorriso_main_program_versioN "0.4.1"
+#define Xorriso_main_program_versioN "0.4.2"
 
 #else /* Xorriso_without_subS */
 

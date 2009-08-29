@@ -4,7 +4,7 @@
 libisoburn. By Vreixo Formoso <metalpain2002@yahoo.es> 
             and Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org.
-http://files.libburnia-project.org/releases/libisoburn-0.4.0.pl00.tar.gz
+http://files.libburnia-project.org/releases/libisoburn-0.4.2.pl00.tar.gz
 Copyright (C) 2006-2009 Vreixo Formoso, Thomas Schmitt.
 Provided under GPL version 2.
 ------------------------------------------------------------------------------
@@ -29,17 +29,17 @@ By using this software you agree to the disclaimer at the end of this text:
 
                    Compilation, First Glimpse, Installation
 
-Dynamic library and compile time header requirements for libisoburn-0.4.0 :
-- libburn.so.4  , version libburn-0.6.4 or higher
-- libisofs.so.6 , version libisofs-0.6.20 or higher
+Dynamic library and compile time header requirements for libisoburn-0.4.2 :
+- libburn.so.4  , version libburn-0.7.0 or higher
+- libisofs.so.6 , version libisofs-0.6.22 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time.
 
-Obtain libisoburn-0.4.0.pl00.tar.gz, take it to a directory of your choice
+Obtain libisoburn-0.4.2.pl00.tar.gz, take it to a directory of your choice
 and do:
 
-    tar xzf libisoburn-0.4.0.pl00.tar.gz
-    cd libisoburn-0.4.0
+    tar xzf libisoburn-0.4.2.pl00.tar.gz
+    cd libisoburn-0.4.2
 
 Within that directory execute:
 
@@ -94,8 +94,8 @@ user id differ. This ban can be lifted by
 
                        Drives and Disk File Objects 
 
-The user of libisoburn applications needs rw-permission for the CD/DVD burner
-devices which shall be used.
+The user of libisoburn applications needs rw-permission for the CD/DVD/BD
+drives which shall be used, even if only reading is intended.
 A list of rw-accessible drives can be obtained by
     xorriso -devices
 resp. by libburn API call
