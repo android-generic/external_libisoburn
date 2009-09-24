@@ -429,7 +429,7 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.4.2.pl00.tar.gz">xorriso-0.4.2.pl00.tar.gz</A>
+<DD><A HREF="xorriso-0.4.2.pl01.tar.gz">xorriso-0.4.2.pl01.tar.gz</A>
 (1295 KB).
 </DD>
 <DD>(Released 29 Aug 2009)</DD>
@@ -466,6 +466,13 @@ Bug fixes towards xorriso-0.4.0.pl00:
 -->
 </UL>
 
+</P>
+
+<P>
+Bug fixes towards xorriso-0.4.2.pl00:
+<UL>
+<LI>-cut_out deleted previously cut-out pieces of the same file</LI>
+</UL>
 </P>
 
 <P>
@@ -518,17 +525,23 @@ cdrecord and mkisofs.</DT>
 <DT><H3>Development snapshot, version 0.4.3 :</H3></DT>
 <DD>Bug fixes towards xorriso-0.4.2.pl00:
 <UL>
-<LI>- none yet -</LI>
+<LI>-cut_out deleted previously cut-out pieces of the same file</LI>
+<LI>-for_backup did not enable -xattr and -md5 if no drive was chosen yet</LI>
+<LI>With -as cdrecord : -xa1 and -xamix were ignored although they do matter</LI>
+<LI>xorrisofs -help, xorrecord -help displayed original xorriso -help</LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 0.4.2.pl00:
+<DD>Enhancements towards stable version 0.4.2.pl01:
 <UL>
 </LI>
 
-<LI>- none yet -</LI>
+<LI>New option -scdbackup_tag</LI>
+<LI>Option -toc now reports "Media product:"</LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>
@@ -546,7 +559,7 @@ installation see README)
 </DD>
 <DD>
 <A HREF="xorriso-0.4.3.tar.gz">xorriso-0.4.3.tar.gz</A>
-(1295 KB).
+(1310 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
