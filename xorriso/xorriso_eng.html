@@ -429,10 +429,10 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.4.2.pl01.tar.gz">xorriso-0.4.2.pl01.tar.gz</A>
+<DD><A HREF="xorriso-0.4.2.pl02.tar.gz">xorriso-0.4.2.pl02.tar.gz</A>
 (1295 KB).
 </DD>
-<DD>(Released 29 Aug 2009)</DD>
+<DD>(Released 8 Oct 2009)</DD>
 </DL>
 </DD>
 </DL>
@@ -472,6 +472,14 @@ Bug fixes towards xorriso-0.4.0.pl00:
 Bug fixes towards xorriso-0.4.2.pl00:
 <UL>
 <LI>-cut_out deleted previously cut-out pieces of the same file</LI>
+</UL>
+</P>
+<P>
+Bug fixes towards xorriso-0.4.2.pl01:
+<UL>
+<LI>Filenames could lose blanks during a multi-session cycle</LI>
+<LI>-for_backup did not enable -xattr and -md5 if no drive was chosen yet</LI>
+<LI>xorrisofs -help, xorrecord -help displayed original xorriso -help</LI>
 </UL>
 </P>
 
@@ -525,6 +533,7 @@ cdrecord and mkisofs.</DT>
 <DT><H3>Development snapshot, version 0.4.3 :</H3></DT>
 <DD>Bug fixes towards xorriso-0.4.2.pl00:
 <UL>
+<LI>Filenames could lose blanks during a multi-session cycle</LI>
 <LI>-cut_out deleted previously cut-out pieces of the same file</LI>
 <LI>-for_backup did not enable -xattr and -md5 if no drive was chosen yet</LI>
 <LI>With -as cdrecord : -xa1 and -xamix were ignored although they do matter</LI>
@@ -539,7 +548,9 @@ cdrecord and mkisofs.</DT>
 </LI>
 
 <LI>New option -scdbackup_tag</LI>
+<LI>New option -pvd_info</LI>
 <LI>Option -toc now reports "Media product:"</LI>
+<LI>New options -system_id , -volset_id</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->

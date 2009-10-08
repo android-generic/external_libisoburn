@@ -10219,6 +10219,54 @@ int Xorriso_reaquire_outdev(struct XorrisO *xorriso, int flag)
 }
 
 
+int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag)
+{
+ static char helptext[][80]= {
+"Usage: xorriso -as cdrecord [options|source_addresses]",
+"Note: This is not cdrecord. See xorriso -help, xorriso -version, man xorriso",
+"Options:",
+"\t-version\tprint version information and exit emulation",
+"\t--devices\tprint list of available MMC drives and exit emulation",
+"\tdev=target\tpseudo-SCSI target to use as CD-Recorder",
+"\t-v\t\tincrement verbose level by one",
+"\t-checkdrive\tcheck if a driver for the drive is present",
+"\t-inq\t\tdo an inquiry for the drive and exit emulation",
+"\tspeed=#\t\tset speed of drive",
+"\tblank=type\tblank a CD-RW disc (see blank=help)",
+"\tfs=#\t\tSet fifo size to # (0 to disable, default is 4 MB)",
+"\t-eject\t\teject the disk after doing the work",
+"\t-dummy\t\tdo everything with laser turned off",
+"\t-msinfo\t\tretrieve multi-session info for mkisofs >= 1.10",
+"\t-toc\t\tretrieve and print TOC/PMA data",
+"\t-atip\t\tretrieve media state, print \"Is *erasable\"",
+"\t-multi\t\tgenerate a TOC that allows multi session",
+"\t-waiti\t\twait until input is available before opening SCSI",
+"\ttsize=#\t\tannounces exact size of source data",
+"\tpadsize=#\tAmount of padding",
+"\t-data\t\tSubsequent tracks are CD-ROM data mode 1 (default)",
+"\t-isosize\tUse iso9660 file system size for next data track",
+"\t-pad\t\tpadsize=30k",
+"\t-nopad\t\tDo not pad",
+"\t--grow_overwriteable_iso\temulate multi-session on DVD+RW, BD-RE",
+"\twrite_start_address=#\t\twrite to byte address on DVD+RW, BD-RE",
+"\tstream_recording=on\t\ttry to get full speed on DVD-RAM, BD",
+"\t-help\t\tprint this text to stderr and exit emulation",
+"Actually this is the integrated ISO RockRidge filesystem manipulator xorriso",
+"lending its libburn capabilities to a very limited cdrecord emulation. Only",
+"a single data track can be burnt to blank, appendable or overwriteable media.",
+"A much more elaborate cdrecord emulator is cdrskin from the same project.",
+"@End_of_helptexT@"
+};
+ int i;
+
+ for(i= 0; strcmp(helptext[i], "@End_of_helptexT@")!=0; i++) {
+   sprintf(xorriso->info_text, "%s\n", helptext[i]);
+   Xorriso_info(xorriso,0);
+ }
+ return(1);
+}
+
+
 /* micro version of cdrskin */
 int Xorriso_cdrskin(struct XorrisO *xorriso, char *whom, int argc, char **argv,
                     int flag)
@@ -10642,6 +10690,68 @@ ex:;
  Xorriso_option_report_about(xorriso, mem_report_about_text, 0);
  xorriso->do_close= mem_do_close;
  return(ret);
+}
+
+
+int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
+{
+ static char helptext[][80]= {
+"Usage: xorriso -as mkisofs [options] file...",
+"Note: This is not mkisofs. See xorriso -help, xorriso -version, man xorriso",
+"Options:",
+"  -f, -follow-links           Follow symbolic links",
+"  -graft-points               Allow to use graft points for filenames",
+"  -help                       Print option help",
+"  -input-charset CHARSET      Local input charset for file name conversion",
+"  -output-charset CHARSET     Output charset for file name conversion",
+"  -iso-level LEVEL            Set ISO9660 conformance level (1..3)",
+"  -J, -joliet                 Generate Joliet directory information",
+"  -o FILE, -output FILE       Set output file name",
+"  -m GLOBFILE, -exclude GLOBFILE",
+"                              Exclude file name",
+"  -exclude-list FILE          File with list of file names to exclude",
+"  -pad                        Pad output by 300k (default)",
+"  -no-pad                     Do not pad output",
+"  -M FILE, -prev-session FILE Set path to previous session to merge",
+"  -C PARAMS, -cdrecord-params PARAMS",
+"                              Magic paramters from cdrecord",
+"  -path-list FILE             File with list of pathnames to process",
+"  --quoted_path_list FILE     File with list of quoted pathnames to process",
+"  -print-size                 Print estimated filesystem size and exit",
+"  -quiet                      Run quietly",
+"  -R, -rock                   Generate Rock Ridge directory information",
+"  --hardlinks                 Record eventual hard link relations of files",
+"  --acl                       Record eventual ACLs of files",
+"  --xattr                     Record eventual user space xattr of files",
+"  --md5                       Compute and record MD5 checksums of data files",
+"  --for_backup                Use all options which improve backup fidelity",
+"  -V ID, -volid ID            Set Volume ID",
+"  -b FILE, -eltorito-boot FILE",
+"                              Set El Torito boot image name",
+"  -c FILE, -eltorito-catalog FILE",
+"                              Set El Torito boot catalog name",
+"  -boot-load-size #           Set numbers of load sectors",
+"  -no-emul-boot               Boot image is 'no emulation' image",
+"  -boot-info-table            Patch boot image with info table",
+"  isolinux_mbr=on|auto|off    Control eventual isohybrid MBR generation",
+"  -z, -transparent-compression",
+"                              Enable transparent compression of files",
+"  -v, -verbose                Verbose",
+"  -version                    Print the current version",
+"@End_of_helptexT@"
+};
+ char ra_text[80];
+ int i;
+
+ strcpy(ra_text, xorriso->report_about_text);
+
+ Xorriso_option_report_about(xorriso, "NOTE", 0);
+ for(i= 0; strcmp(helptext[i], "@End_of_helptexT@")!=0; i++) {
+   sprintf(xorriso->info_text, "%s\n", helptext[i]);
+   Xorriso_info(xorriso, 1);
+ }
+ Xorriso_option_report_about(xorriso, ra_text, 0);
+ return(1);
 }
 
 
@@ -19232,13 +19342,11 @@ next_command:;
    ret= Xorriso_option_follow(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"for_backup")==0) {
-   ret= Xorriso_option_hardlinks(xorriso, "on", 0);
-   if(ret > 0)
-     ret= Xorriso_option_acl(xorriso, "on", 0);
-   if(ret > 0)
-     ret= Xorriso_option_xattr(xorriso, "on", 0);
-   if(ret > 0)
-     ret= Xorriso_option_md5(xorriso, "on", 0);
+   Xorriso_option_hardlinks(xorriso, "on", 0);
+   Xorriso_option_acl(xorriso, "on", 0);
+   Xorriso_option_xattr(xorriso, "on", 0);
+   Xorriso_option_md5(xorriso, "on", 0);
+   ret= 1;
 
  } else if(strcmp(cmd,"format")==0) {
    (*idx)++;
@@ -19856,7 +19964,13 @@ int Xorriso_prescan_args(struct XorrisO *xorriso, int argc, char **argv,
        xorriso->did_something_useful= 1;
        {ret= 0; goto ex;}
      } else if(strcmp(cmd,"help")==0) {
-       Xorriso_option_help(xorriso,0);
+       if(xorriso->argument_emulation == 1) {
+         Xorriso_genisofs_help(xorriso, 0);
+       } else if(xorriso->argument_emulation == 2) {
+         Xorriso_cdrskin_help(xorriso, 0);
+       } else {
+         Xorriso_option_help(xorriso,0);
+       }
        xorriso->did_something_useful= 1;
        {ret= 0; goto ex;}
      }
