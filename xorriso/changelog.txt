@@ -6190,13 +6190,14 @@ xorriso/changelog.txt
 Document changes and release timestamp
 
 ----------------------------------- release - xorriso-0.4.2 - 2009.08.29.143001
+* libisoburn: New write options session_md5, file_md5, file_stability
+* libisoburn: New read option nomd5
 * Bug fix: xorriso -as mkisofs did not understand the -C option of growisofs any more
 * Options -lsl and lsdl now display correct link counts if -hardlinks is on
 * New option -md5, new -as mkisofs option --md5
 * New options -check_md5, -check_md5_r
 * New find actions check_md5 get_md5, get_any_xattr
 * New find tests -has_md5, -has_any_xattr
-* libisoburn: New write options session_md5, file_md5, read option nomd5
 * Options -compare, -compare_r, -update, update_r now can use recorded MD5
 * New -find action make_md5 to equip files from old images with MD5
 * New option -calm_drive
@@ -6221,14 +6222,330 @@ xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
 Version leap to libisoburn-0.4.3
 
-  []
+29 Aug 2009  [2766]
 xorriso/changelog.txt
-Document changes and release timestamp
+Documented changes and release timestamp
+
+30 Aug 2009  [2767]
+move -m 'Promoted branch to tag'
+http://svn.libburnia-project.org/libisoburn/branches/ZeroFourTwo
+http://svn.libburnia-project.org/libisoburn/tags/ZeroFourTwo
 
 ------------------------------------ cycle  - xorriso-0.4.3 - 2009.08.29.180146
 
------------------------------------- cycle  - xorriso-0.4.3 - 
------------------------------------- cycle  - xorriso-0.4.3 - 
+
+31 Aug 2009  [2768]
+xorriso/make_xorriso_standalone.sh
+Added libisofs/doc/checksums.txt to xorriso standalone tarball
+
+2009.08.31.162746  [2769]
+xorriso/xorriso.c
+Bug fix: -for_backup did not enable -xattr and -md5 if no drive was chosen yet
+
+31 Aug 2009  [2770]
+configure.ac
+Requiring libisofs-0.6.23 now
+
+2009.08.31.210528  [2771]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+New API call iso_write_opts_set_scdbackup_tag()
+
+2009.08.31.211005  [2772]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -scdbackup_tag
+
+2009.09.01.110102  [2776]
+xorriso/compile_xorriso.sh
+xorriso/xorriso_makefile_am.txt
+Removed libburn/lec.c from xorriso standalone and development scripts
+
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.09.01.110102
+* Bug fix: -for_backup did not enable -xattr and -md5 if no drive was chosen yet
+* New option -scdbackup_tag
+
+
+2009.09.06.094209  [2796]
+configure.ac
+libisoburn/libisoburn.h
+Requiring libburn-0.7.1 now
+
+2009.09.06.112851  [2798]
+xorriso/xorrisoburn.c
+Reporting "Media product:" with xorriso option -toc
+
+2009.09.06.144813  [2799]
+xorriso/xorrisoburn.c
+Reporting media product info with -as cdrecord -atip
+
+2009.09.07.161247  [2800]
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Avoided to use MD5 on filtered streams with compare and update
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.09.07.161247
+* Option -toc now reports "Media product:"
+
+
+2009.09.13.095136  [2811]
+libisoburn/burn_wrap.c
+xorriso/xorrisoburn.c
+Eventually truncate stdio: track size to file size and issue warning
+
+2009.09.16.162424  [2812]
+xorriso/xorriso.h
+xorriso/xorriso.c
+Avoiding a potential memory leak in xorriso main()
+
+2009.09.17.144453  [2813]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+Expanded new API call isoburn_igopt_set_scdbackup_tag
+
+2009.09.17.144849  [2814]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Changing new option -scdbackup_tag
+
+2009.09.19.161026  [2817]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -osirrox sub-options o_excl_on/off. Program osirrox starts with o_excl_off.
+
+2009.09.20.092811  [2818]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Bug fix: Corrected handling of -as cdrecord -mode2, -xa, -xa2, -xa2, -xamix, xorrisofs -help, xorrecord -help
+
+2009.09.20.110715  [2819]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Adjusted xorriso -as cdrecord fifo chunk size to -xa1
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.09.20.110715
+* Bug fix: With -as cdrecord : -xa1 and -xamix were ignored although they do matter
+* Bug fix: xorrisofs -help, xorrecord -help displayed original xorriso -help
+
+
+2009.09.22.143534  [2821]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Bug fix: -cut_out deleted previously cut-out pieces of the same file
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.09.22.143534
+* Bug fix: -cut_out deleted previously cut-out pieces of the same file
+
+
+2009.09.27.080401  [2827]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Narrowed rules for recognizing split file parts
+
+2009.09.28.173322  [2828]
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+Restricted split part recognition to directories with a complete part set
+
+2009.09.30.092640  [2829]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -check_media sub options bad_limit=, slow_limit=, chunk_size=
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.09.30.092640
+
+
+2009.10.05.165632  [2831]
+libisoburn/isofs_wrap.c
+libisoburn/burn_wrap.c
+Avoided FAILURE event with welcoming empty disk files
+
+2009.10.05.172143  [2832]
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New option -pvd_info
+
+2009.10.05.183619  [2833]
+xorriso/xorrisoburn.c
+Adjusted -pvd_info to the peculiarities of -volid
+
+2009.10.05.190215  [2834]
+xorriso/xorrisoburn.c
+Added code to xorriso for repairing "_" in all three PVD id file names
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.10.05.190215
+* New option -pvd_info
+
+
+2009.10.06.071704  [2835]
+xorriso/xorrisoburn.c
+Made sure that -pvd_info reports the actual PVD address
+
+2009.10.07.072645  [2836]
+libisoburn/isofs_wrap.c
+Declared as closed those media which have read errors in the first 64 kB
+
+2009.10.07.075634  [2837]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+New bit7 with isoburn_drive_aquire(): pretend read-only 
+
+2009.10.07.080042  [2838]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -rom_toc_scan sub option "force" to get DVD/BD table-of-content on Solaris
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.10.07.080042
+
+
+2009.10.07.124047  [2839]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Aligned sessions on overwriteables to full 32 blocks
+
+2009.10.07.140521  [2840]
+libisoburn/burn_wrap.c
+Avoided FATAL event with -rom_toc_scan force and non-ISO media
+
+2009.10.07.180552  [2841]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New options -system_id , -volset_id
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.10.07.180552
+* New options -system_id , -volset_id
+* Bug fix libisofs: Filenames could lose blanks during a multi-session cycle
+
+-------------------------------  patch - xorriso-0.4.2.pl02 - 2009.10.08.080001
+* Bug fix: -for_backup did not enable -xattr and -md5 if no drive was chosen yet
+* Bug fix: xorrisofs -help, xorrecord -help displayed original xorriso -help
+* Bug fix libisofs: Filenames could lose blanks during a multi-session cycle
+
+
+2009.10.08.155605  [2845]
+configure.ac
+libisoburn/libisoburn.h
+Requiring libisofs-0.6.24 now
+
+2009.10.08.155749  [2846]
+xorriso/configure_ac.txt
+xorriso/xorriso_eng.html
+Adapted xorriso-standalone to version leap libisofs-0.6.25
+
+2009.10.10.142353  [2851]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+xorriso/xorriso_eng.html
+New option -mount_opts
+
+2009.10.11.141528  [2852]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+Made -application_id, -publisher, -system_id, -volset_id pending image changes
+
+2009.10.11.141815  [2853]
+xorriso/xorriso.c
+Changed FreeBSD mount command to mount_cd9660
+
+2009.10.14.114830  [2862]
+xorriso/configure_ac.txt
+Adapted xorriso-standalone to version leap libburn-0.7.3
+
+2009.10.14.115223  [2863]
+README
+xorriso/README
+configure.ac
+libisoburn/libisoburn.h
+Requiring libburn-0.7.2 now
+
+------------------------------------ cycle  - xorriso-0.4.3 - 2009.10.14.115223
+* New option -mount_opts
+
+
+2009.10.17.191225  [2866]
+xorriso/compile_xorriso.sh
+xorriso/xorriso_makefile_am.txt
+Added libburn/ecma130ab.[cho] to xorriso standalone and development scripts
+
+2009.10.22.155746  [2869]
+xorriso/xorrisoburn.c
+Added a "NOT READBLE" result line to -check_md5
+
+22 Oct 2009  [2870]
+xorriso/xorriso.1
+Added man page example: Burn an existing ISO image file to media
+
+27 Oct 2009  [2873]
+xorriso/xorriso.1
+Adjustments of xorriso man page
+
+27 Oct 2009  [2874]
+svn copy -m "Branching for libisoburn release 0.4.4" \
+         http://svn.libburnia-project.org/libisoburn/trunk \
+         http://svn.libburnia-project.org/libisoburn/branches/ZeroFourFour
+
+2009.10.27.153001  [2875]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+xorriso/xorriso_timestamp.h
+Version leap to libisoburn-0.4.4
+
+27 Oct 2009  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-0.4.4 - 2009.10.27.153001
+* Bug fix: -cut_out deleted previously cut-out pieces of the same file
+* Bug fix libisofs: Filenames could lose blanks during a multi-session cycle
+* Bug fix: -for_backup did not enable -xattr and -md5 if no drive was chosen yet
+* Bug fix: With -as cdrecord : -xa1 and -xamix were ignored although they do matter
+* Bug fix: xorrisofs -help, xorrecord -help displayed original xorriso -help
+* New option -pvd_info
+* Option -toc now reports "Media product:"
+* New options -system_id , -volset_id
+* New option -mount_opts
+* New option -scdbackup_tag
+
+
+
+------------------------------------ cycle  - xorriso-0.4.5 - 
+------------------------------------ cycle  - xorriso-0.4.5 - 
 
 ===============================================================================
                                     TODO
@@ -6236,10 +6553,9 @@ Document changes and release timestamp
 
 ------------------------------------------------- bugs
 
-- >>> what about stat.st_nlink ?
-  - Must it be maintained for directories (i.e. nlink == files + 2)?
-    There are indications that it should either give the number of subdirs
-    (including . and ..) or be 1     
+- options -print_info , -print_mark
+
+- (ECMA-119 names in: -copyright_id , -abstract_id , -bibilio_id)
 
 - what about split files and hard links ?
 
