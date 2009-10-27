@@ -4,7 +4,7 @@
 xorriso. By Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org but also published via:
 http://scdbackup.sourceforge.net/xorriso_eng.html
-http://scdbackup.sourceforge.net/xorriso-0.4.3.tar.gz
+http://scdbackup.sourceforge.net/xorriso-0.4.4.pl00.tar.gz
 Copyright (C) 2006-2009 Thomas Schmitt, provided under GPL version 2.
 ------------------------------------------------------------------------------
 
@@ -46,10 +46,10 @@ Optional at compile time are:
 If they were present at compile time, then the optional libraries have to
 be present at runtime, too.
 
-Obtain xorriso-0.4.3.tar.gz, take it to a directory of your choice and do:
+Obtain xorriso-0.4.4.pl00.tar.gz, take it to a directory of your choice and do:
 
-    tar xzf xorriso-0.4.3.tar.gz
-    cd xorriso-0.4.3
+    tar xzf xorriso-0.4.4.pl00.tar.gz
+    cd xorriso-0.4.4
 
 Within that directory execute:
 
@@ -225,14 +225,14 @@ Tag_id distinguishes the following tag types
   "libisofs_rlsb32_checksum_tag_v1"     Relocated 64 kB superblock tag
   "libisofs_sb_checksum_tag_v1"         Superblock tag
   "libisofs_tree_checksum_tag_v1"       Directory tree tag
-  "libisofs_checksum_tag_v1"            Session tag
+  "libisofs_checksum_tag_v1"            Session end tag
 
 A relocated superblock may appear at LBA 0 of an image which was produced for
 being stored in a disk file or on overwriteable media (e.g. DVD+R, BD-RE).
-xorriso records a first session recorded with its superblock at LBA 32 and
-the may follow at the next block address after the session tag which is
-divisible by 32. Normally no session starts after the address given by
-relocated superblock parameter session_start=.
+xorriso records the first session at LBA 32. An eventual follow-up session
+begins at the next block address which is divisible by 32 and higher than the
+address of the previous session's end tag. Normally no session starts after the
+address given by relocated superblock parameter session_start=.
 Session oriented media like CD-R[W], DVD+R, BD-R will have no relocated
 superblock but rather bear a table-of-content on media level.
 

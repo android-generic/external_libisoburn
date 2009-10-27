@@ -25,7 +25,7 @@ session-wise manipulation of such filesystems. It can load the management
 information of existing ISO images and it writes the session results to
 optical media or to filesystem objects.
 <BR>
-Vice versa xorriso is able to restore file objects from ISO 9660 filesystems.
+Vice versa xorriso is able to copy file objects out of ISO 9660 filesystems.
 </P>
 <P>
 
@@ -429,10 +429,10 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.4.2.pl02.tar.gz">xorriso-0.4.2.pl02.tar.gz</A>
-(1295 KB).
+<DD><A HREF="xorriso-0.4.4.pl00.tar.gz">xorriso-0.4.4.pl00.tar.gz</A>
+(1330 KB).
 </DD>
-<DD>(Released 8 Oct 2009)</DD>
+<DD>(Released 27 Oct 2009)</DD>
 </DL>
 </DD>
 </DL>
@@ -457,42 +457,42 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <HR>
 
 <P>
-Bug fixes towards xorriso-0.4.0.pl00:
+Bug fixes towards xorriso-0.4.2.pl00:
 <UL>
-<LI>xorriso -as mkisofs did not understand the -C option of growisofs any more
-<LI>Option -devices stalled if a U3 enhanced memory stick was present</LI>
+<LI>-cut_out deleted previously cut-out pieces of the same file (fixed in pl01)
+</LI>
+<LI>Filenames could lose blanks during a multi-session cycle (fixed in pl02)
+</LI>
+<LI>-for_backup did not enable -xattr and -md5 if no drive was chosen yet
+(fixed in pl02)
+</LI>
+<LI>xorrisofs -help, xorrecord -help displayed original xorriso -help
+(fixed in pl02)
+</LI>
+<LI>With -as cdrecord : -xa1 and -xamix were ignored although they do matter
+</LI>
 <!--
 <LI>- none -</LI>
 -->
 </UL>
-
 </P>
 
+<!--
 <P>
-Bug fixes towards xorriso-0.4.2.pl00:
+Bug fixes towards xorriso-0.4.4.pl00:
 <UL>
-<LI>-cut_out deleted previously cut-out pieces of the same file</LI>
 </UL>
 </P>
-<P>
-Bug fixes towards xorriso-0.4.2.pl01:
-<UL>
-<LI>Filenames could lose blanks during a multi-session cycle</LI>
-<LI>-for_backup did not enable -xattr and -md5 if no drive was chosen yet</LI>
-<LI>xorrisofs -help, xorrecord -help displayed original xorriso -help</LI>
-</UL>
-</P>
+-->
 
 <P>
-Enhancements towards previous stable version xorriso-0.4.0.pl00:
+Enhancements towards previous stable version xorriso-0.4.2.pl00:
 <UL>
-<LI>New option -md5, new -as mkisofs option --md5</LI>
-<LI>New options -check_md5, -check_md5_r</LI>
-<LI>New find actions check_md5 get_md5, get_any_xattr, make_md5</LI>
-<LI>New find tests -has_md5, -has_any_xattr</LI>
-<LI>New option -list_profiles</LI>
-<LI>New option -calm_drive</LI>
-<LI>Options -lsl and -lsdl now display correct link counts if -hardlinks is on
+<LI>New option -pvd_info</LI>
+<LI>Option -toc now reports "Media product:"</LI>
+<LI>New options -system_id , -volset_id</LI>
+<LI>New option -mount_opts</LI>
+<LI>New option -scdbackup_tag</LI>
 
 <!--
 <LI>- none -</LI>
@@ -507,16 +507,16 @@ Enhancements towards previous stable version xorriso-0.4.0.pl00:
 Library copies included in xorriso tarballs:
 </H3>
 <DL>
-<DT>libburn-0.7.1</DT>
+<DT>libburn-0.7.3</DT>
 <DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-0.6.23</DT>
+<DT>libisofs-0.6.25</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
 from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.4.2</DT>
+<DT>libisoburn-0.4.4</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -530,37 +530,27 @@ cdrecord and mkisofs.</DT>
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 0.4.3 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.4.2.pl00:
+<DT><H3>Development snapshot, version 0.4.5 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.4.4.pl00:
 <UL>
-<LI>Filenames could lose blanks during a multi-session cycle</LI>
-<LI>-cut_out deleted previously cut-out pieces of the same file</LI>
-<LI>-for_backup did not enable -xattr and -md5 if no drive was chosen yet</LI>
-<LI>With -as cdrecord : -xa1 and -xamix were ignored although they do matter</LI>
-<LI>xorrisofs -help, xorrecord -help displayed original xorriso -help</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 0.4.2.pl01:
+<DD>Enhancements towards stable version 0.4.4.pl01:
 <UL>
 </LI>
 
-<LI>New option -scdbackup_tag</LI>
-<LI>New option -pvd_info</LI>
-<LI>Option -toc now reports "Media product:"</LI>
-<LI>New options -system_id , -volset_id</LI>
-<LI>New option -mount_opts</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.4.3</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.4.3 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.4.3)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.4.5</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.4.5 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.4.5)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -570,8 +560,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-0.4.3.tar.gz">xorriso-0.4.3.tar.gz</A>
-(1310 KB).
+<A HREF="xorriso-0.4.5.tar.gz">xorriso-0.4.5.tar.gz</A>
+(1330 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
