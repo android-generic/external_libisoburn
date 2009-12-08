@@ -6557,13 +6557,113 @@ xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
 Version leap to libisoburn-0.4.5
 
-27 Oct 2009  []
+28 Oct 2009  [2878]
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+28 Oct 2009 [2879]
+svn move -m "Promoted branch to tag"
+    http://svn.libburnia-project.org/libisoburn/branches/ZeroFourFour
+    http://svn.libburnia-project.org/libisoburn/tags/ZeroFourFour
+
+------------------------------------ cycle  - xorriso-0.4.5 - 2009.10.27.205410
+
+2009.11.12.204523  [2897]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New -calm_drive mode "revoke"
+
+-------------------------------  patch - xorriso-0.4.4.pl01 - 2009.11.13.120001
+* libburn: Workaround for Pioneer DVR-216D which got stuck on DVD-R burns
+* libburn: Workaround for Pioneer DVR-216D refusal to eject
+
+2009.11.17.123150  [2909]
+configure.ac
+libisoburn/libisoburn.h
+Requiring libburn-0.7.3 now
+
+2009.11.17.134239  [2910]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.1
+New options -dvd_obs and -stdio_sync
+
+2009.11.17.142447  [2911]
+configure.ac
+Makefile.am
+xorriso/configure_ac.txt
+xorriso/makefile_libxorriso_am.txt
+New configure option --enable-dvd-obs-64k
+
+------------------------------------ cycle  - xorriso-0.4.5 - 2009.11.17.142447
+* New options -dvd_obs and -stdio_sync
+* New configure option --enable-dvd-obs-64k
+
+
+2009.11.28.123903  [2927]
+xorriso/xorrisoburn.c
+Made use of burn_fifo_source_new() flag bit0 and of burn_os_open_track_src()
+
+2009.11.28.124241  [2928]
+README
+xorriso/README
+xorriso/configure_ac.txt
+xorriso/xorriso_makefile_am.txt
+New configure option --enable-track-src-odirect
+
+------------------------------------ cycle  - xorriso-0.4.5 - 2009.11.28.124241
+------------------------------------ cycle  - xorriso-0.4.5 - 2009.12.05.141523
+* Bug fix: SIGSEGV with option -toc on LG GH22LS30
+
+
+07 Dec 2009  [2944]
+xorriso/configure_ac.txt
+Adapted xorriso-standalone to version leap libburn-0.7.5
+
+2009.12.07.082130  [2945]
+README
+xorriso/README
+configure.ac
+libisoburn/libisoburn.h
+Requiring libburn-0.7.4 now
+
+08 Dec 2009  [2947]
+svn copy -m Branching for libisoburn release 0.4.6
+http://svn.libburnia-project.org/libisoburn/trunk
+http://svn.libburnia-project.org/libisoburn/branches/ZeroFourSix
+
+2009.12.08.130001  [2948]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+xorriso/xorriso_timestamp.h
+Version leap to libisoburn-0.4.6
+
+08 Dec 2009  []
 xorriso/changelog.txt
 Documented changes and release timestamp
 
 
------------------------------------- cycle  - xorriso-0.4.5 - 
------------------------------------- cycle  - xorriso-0.4.5 - 
+----------------------------------- release - xorriso-0.4.6 - 2009.12.08.130001
+* Bug fix: SIGSEGV form NULL pointer with option -toc on LG GH22LS30
+* libburn: Workaround for Pioneer DVR-216D which got stuck on DVD-R burns
+* libburn: Workaround for Pioneer DVR-216D refusal to eject
+* New options -dvd_obs and -stdio_sync
+* New configure option --enable-dvd-obs-64k
+
+
+------------------------------------ cycle  - xorriso-0.4.7 - 
+------------------------------------ cycle  - xorriso-0.4.7 - 
 
 ===============================================================================
                                     TODO
@@ -6572,8 +6672,6 @@ Documented changes and release timestamp
 ------------------------------------------------- bugs
 
 - options -print_info , -print_mark
-
-- (ECMA-119 names in: -copyright_id , -abstract_id , -bibilio_id)
 
 - what about split files and hard links ?
 
@@ -6588,6 +6686,8 @@ xorriso : UPDATE : 3691 MB written (fifo 78%) [buf 100%]   2.3x.
   So this has to be examined in libburn.
 
 ------------------------------------------------- important
+
+- (ECMA-119 names in: -copyright_id , -abstract_id , -biblio_id)
 
 - Mark data blocks of -check_md5 matching files as valid in sector map ?
 
