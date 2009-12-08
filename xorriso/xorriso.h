@@ -16,7 +16,7 @@
 struct XorrisO; 
 
 
-#define Xorriso_program_versioN "0.4.5"
+#define Xorriso_program_versioN "0.4.6"
 
 
 /* --------------------- Fundamental Management ------------------- */

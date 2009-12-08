@@ -429,10 +429,10 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-0.4.4.pl00.tar.gz">xorriso-0.4.4.pl00.tar.gz</A>
-(1330 KB).
+<DD><A HREF="xorriso-0.4.6.pl00.tar.gz">xorriso-0.4.6.pl00.tar.gz</A>
+(1340 KB).
 </DD>
-<DD>(Released 27 Oct 2009)</DD>
+<DD>(Released 08 Dec 2009)</DD>
 </DL>
 </DD>
 </DL>
@@ -457,20 +457,11 @@ an <A HREF="http://www.opensource.org/">Open Source</A> approved license</DD>
 <HR>
 
 <P>
-Bug fixes towards xorriso-0.4.2.pl00:
+Bug fixes towards xorriso-0.4.4.pl00:
 <UL>
-<LI>-cut_out deleted previously cut-out pieces of the same file (fixed in pl01)
-</LI>
-<LI>Filenames could lose blanks during a multi-session cycle (fixed in pl02)
-</LI>
-<LI>-for_backup did not enable -xattr and -md5 if no drive was chosen yet
-(fixed in pl02)
-</LI>
-<LI>xorrisofs -help, xorrecord -help displayed original xorriso -help
-(fixed in pl02)
-</LI>
-<LI>With -as cdrecord : -xa1 and -xamix were ignored although they do matter
-</LI>
+<LI>Workaround for Pioneer DVR-216D which got stuck on DVD-R burns.</LI>
+<LI>Workaround for Pioneer DVR-216D which did not always eject the tray.</LI>
+<LI>SIGSEGV from NULL pointer with option -toc on LG GH22LS30</LI>
 <!--
 <LI>- none -</LI>
 -->
@@ -486,14 +477,10 @@ Bug fixes towards xorriso-0.4.4.pl00:
 -->
 
 <P>
-Enhancements towards previous stable version xorriso-0.4.2.pl00:
+Enhancements towards previous stable version xorriso-0.4.4.pl00:
 <UL>
-<LI>New option -pvd_info</LI>
-<LI>Option -toc now reports "Media product:"</LI>
-<LI>New options -system_id , -volset_id</LI>
-<LI>New option -mount_opts</LI>
-<LI>New option -scdbackup_tag</LI>
-
+<LI>New options -dvd_obs and -stdio_sync</LI>
+<LI>New configure option --enable-dvd-obs-64k</LI>
 <!--
 <LI>- none -</LI>
 -->
@@ -507,7 +494,7 @@ Enhancements towards previous stable version xorriso-0.4.2.pl00:
 Library copies included in xorriso tarballs:
 </H3>
 <DL>
-<DT>libburn-0.7.3</DT>
+<DT>libburn-0.7.5</DT>
 <DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
@@ -516,7 +503,7 @@ Thomas Schmitt from team of libburnia-project.org)</DD>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
 from team of libburnia-project.org)</DD>
-<DT>libisoburn-0.4.4</DT>
+<DT>libisoburn-0.4.6</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed.</DD>
 <DD>(By Vreixo Formoso and Thomas Schmitt
 from team of libburnia-project.org)</DD>
@@ -530,15 +517,15 @@ cdrecord and mkisofs.</DT>
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 0.4.5 :</H3></DT>
-<DD>Bug fixes towards xorriso-0.4.4.pl00:
+<DT><H3>Development snapshot, version 0.4.7 :</H3></DT>
+<DD>Bug fixes towards xorriso-0.4.6.pl00:
 <UL>
-<LI>- none yet -</LI>
 <!-- 
+<LI>- none yet -</LI>
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 0.4.4.pl01:
+<DD>Enhancements towards stable version 0.4.6.pl00:
 <UL>
 </LI>
 
@@ -548,9 +535,9 @@ cdrecord and mkisofs.</DT>
 </UL>
 </DD>
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 0.4.5</A>
-<DD><A HREF="xorriso_help_devel">xorriso_0.4.5 -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.4.5)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 0.4.7</A>
+<DD><A HREF="xorriso_help_devel">xorriso_0.4.7 -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 0.4.7)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -560,8 +547,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-0.4.5.tar.gz">xorriso-0.4.5.tar.gz</A>
-(1330 KB).
+<A HREF="xorriso-0.4.7.tar.gz">xorriso-0.4.7.tar.gz</A>
+(1340 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
