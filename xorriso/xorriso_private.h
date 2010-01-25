@@ -4,7 +4,7 @@
 
    Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
 
-   Provided under GPL version 2.
+   Provided under GPL version 2 or later.
 
    This file contains inner declarations of xorriso.
    The public interface is in xorriso.h
