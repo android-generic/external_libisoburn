@@ -4,7 +4,7 @@
 
    Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
 
-   Provided under GPL version 2.
+   Provided under GPL version 2 or later.
 
    This file contains the public option interface of xorriso.
 */
@@ -16,7 +16,7 @@
 struct XorrisO; 
 
 
-#define Xorriso_program_versioN "0.4.7"
+#define Xorriso_program_versioN "0.4.8"
 
 
 /* --------------------- Fundamental Management ------------------- */
