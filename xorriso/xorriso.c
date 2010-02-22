@@ -20629,7 +20629,7 @@ char *Xorriso__get_patch_level_text(int flag)
 /* xorriso consists only of a main() stub which has an own version to match
    the version of libxorriso header and runtime code.
 */
-#define Xorriso_main_program_versioN "0.4.9"
+#define Xorriso_main_program_versioN "0.5.0"
 
 #else /* Xorriso_without_subS */
 

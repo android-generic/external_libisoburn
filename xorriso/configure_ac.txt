@@ -3,7 +3,7 @@
 # Copyright (c) 2007 - 2010 Thomas Schmitt <scdbackup@gmx.net>
 # Provided under GPL version 2 or later.
 
-AC_INIT([xorriso], [0.4.9], [http://libburnia-project.org])
+AC_INIT([xorriso], [0.5.0], [http://libburnia-project.org])
 AC_PREREQ([2.50])
 dnl AC_CONFIG_HEADER([config.h])	
 
