@@ -4,7 +4,7 @@
 libisoburn and xorriso. By Vreixo Formoso <metalpain2002@yahoo.es> 
                        and Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org.
-http://files.libburnia-project.org/releases/libisoburn-0.5.2.pl00.tar.gz
+http://files.libburnia-project.org/releases/libisoburn-0.5.4.pl00.tar.gz
 Copyright (C) 2006-2010 Vreixo Formoso, Thomas Schmitt.
 Provided under GPL version 2 or later.
 ------------------------------------------------------------------------------
@@ -31,17 +31,17 @@ By using this software you agree to the disclaimer at the end of this text:
 
                    Compilation, First Glimpse, Installation
 
-Dynamic library and compile time header requirements for libisoburn-0.5.2 :
+Dynamic library and compile time header requirements for libisoburn-0.5.4 :
 - libburn.so.4  , version libburn-0.7.8 or higher
-- libisofs.so.6 , version libisofs-0.6.28 or higher
+- libisofs.so.6 , version libisofs-0.6.30 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time.
 
-Obtain libisoburn-0.5.2.pl00.tar.gz, take it to a directory of your choice
+Obtain libisoburn-0.5.4.pl00.tar.gz, take it to a directory of your choice
 and do:
 
-    tar xzf libisoburn-0.5.2.pl00.tar.gz
-    cd libisoburn-0.5.2
+    tar xzf libisoburn-0.5.4.pl00.tar.gz
+    cd libisoburn-0.5.4
 
 Within that directory execute:
 
