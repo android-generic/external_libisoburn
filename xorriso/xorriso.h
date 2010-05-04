@@ -16,7 +16,7 @@
 struct XorrisO; 
 
 
-#define Xorriso_program_versioN "0.5.5"
+#define Xorriso_program_versioN "0.5.6"
 #define Xorriso_program_patch_leveL ""
 
 

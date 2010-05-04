@@ -4,7 +4,7 @@
 GNU xorriso. By Thomas Schmitt <scdbackup@gmx.net>
 Derived from and supported by libburnia-project.org, published via:
 http://www.gnu.org/software/xorriso/xorriso_eng.html
-ftp://ftp.gnu.org/gnu/xorriso/xorriso-0.5.5.tar.gz
+ftp://ftp.gnu.org/gnu/xorriso/xorriso-0.5.6.tar.gz
 Provided under GPL version 3 or later. No warranty.
 ------------------------------------------------------------------------------
 
@@ -45,10 +45,10 @@ Optional at compile time are:
 If they were present at compile time, then the optional libraries have to
 be present at runtime, too.
 
-Obtain xorriso-0.5.5.tar.gz, take it to a directory of your choice and do:
+Obtain xorriso-0.5.6.tar.gz, take it to a directory of your choice and do:
 
-    tar xzf xorriso-0.5.5.tar.gz
-    cd xorriso-0.5.5
+    tar xzf xorriso-0.5.6.tar.gz
+    cd xorriso-0.5.6
 
 Within that directory execute:
 

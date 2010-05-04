@@ -10,7 +10,7 @@
 #   nglibisofs-develop libburn-develop libisoburn-develop
 # where tarballs or repository copies have been installed of
 #   libisofs           libburn         libisoburn
-# obtained by following instructions on http://libburnia-project.org.
+# obtained according to instructions on http://libburnia-project.org.
 #
 # It creates a new directory tree
 #   xorriso-standalone
@@ -40,7 +40,7 @@ create_gnu_xorriso="yes"
 current_dir=$(pwd)
 lone_dir="$current_dir"/"xorriso-standalone"
 
-xorriso_rev=0.5.5
+xorriso_rev=0.5.6
 # For unstable uploads and patch level 0 of stable releases:
 xorriso_pl=""
 # For higher patch levels of stable releases:
