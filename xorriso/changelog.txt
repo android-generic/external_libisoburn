@@ -7491,15 +7491,155 @@ xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
 Version leap to libisoburn-0.5.5
 
-  []
+19 Apr 2010  [3190]
 xorriso/changelog.txt
 Documented changes and release timestamp
 
 ------------------------------------ cycle  - xorriso-0.5.5 - 2010.04.19.095104
 
+19 Apr 2010  [3191]
+svn move -m Promoted branch to tag
+http://svn.libburnia-project.org/libisoburn/branches/ZeroFiveFour
+http://svn.libburnia-project.org/libisoburn/tags/ZeroFiveFour
 
------------------------------------- cycle  - xorriso-0.5.5 - 
------------------------------------- cycle  - xorriso-0.5.5 - 
+20 Apr 2010  [3192]
+configure.ac
+libisoburn/libisoburn.h
+Requiring libisofs-0.6.31 now
+
+2010.04.20.091732  [3193]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+New -boot_image any platform_id=
+
+2010.04.20.103448  [3194]
+xorriso/xorriso.c
+Determining boot image size only after it was added to the ISO image
+
+------------------------------------ cycle  - xorriso-0.5.5 - 2010.04.20.103448
+* New -boot_image any platform_id=, -as mkisofs --efi-boot
+
+
+2010.04.20.140151  [3195]
+xorriso/xorrisoburn.c
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+Raised boot catalog weight to 1000000000
+
+2010.04.20.142540  [3196]
+xorriso/xorrisoburn.c
+Changed iso_image_set_boot_platform_id() to el_torito_set_boot_platform_id()
+
+2010.04.22.143944  [3197]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Allowing 1 BIOS boot image and 1 EFI boot image: -boot_image grub efi_path=
+
+2010.04.22.160615  [3198]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Bug fixes and improvements of previous revision 3197
+
+------------------------------------ cycle  - xorriso-0.5.5 - 2010.04.22.160615
+------------------------------------ cycle  - xorriso-0.5.5 - 2010.04.22.221241
+
+
+2010.04.26.121051  [3199]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorrisoburn.c
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+Allowing up to 32 boot images, -boot_image any id_string=, sel_crit=
+
+2010.04.26.141229  [3200]
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+Fixed minor problems with previous revision 3199
+
+2010.04.26.175506  [3201]
+xorriso/xorriso.c
+xorriso/xorriso_eng.html
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+Some documentation updates
+
+27 Apr 2010  [3202]
+xorriso/xorriso_eng.html
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+Some more documentation updates
+
+2010.04.27.072331  [3203]
+xorriso/xorriso.c
+Downgraded message about stdout redirection from NOTE to DEBUG
+
+2010.04.27.074834  [3204]
+xorriso/xorrisoburn.c
+Fixed handling of empty current bin_path and already attached boot images
+
+2010.04.29.133234  [3205]
+xorriso/xorriso_private.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.c
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+Avoided -boot_image patching for images which obviously have no boot-info-table
+
+------------------------------------ cycle  - xorriso-0.5.5 - 2010.04.29.133234
+* Allowing up to 32 boot images
+* New -boot_image bootspecs efi_path=, platform_id=, sel_crit=, id_string=, next
+* New -as mkisofs options --efi-boot, -eltorito-alt-boot
+
+
+2010.05.03.123759  [3208]
+configure.ac
+libisoburn/libisoburn.h
+Requiring libisofs-0.6.32 now
+
+2010.05.03.165446  [3209]
+xorriso/configure_ac.txt
+Adapted xorriso-standalone to version leap libisofs-0.6.33
+
+04 May 2010 [3210]
+svn copy -m Branching for libisoburn release 0.5.6
+http://svn.libburnia-project.org/libisoburn/trunk
+http://svn.libburnia-project.org/libisoburn/branches/ZeroFiveSix
+
+2010.05.04.100001  [3211]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorriso.c
+xorriso/xorrisoburn.h
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+xorriso/xorriso_timestamp.h
+Version leap to libisoburn-0.5.4
+
+  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-0.5.6 - 2010.05.04.100001
+* Allowing up to 32 boot images
+* New -boot_image bootspecs efi_path=, platform_id=, sel_crit=, id_string=, next
+* New -as mkisofs options --efi-boot, -eltorito-alt-boot
+
+
+------------------------------------ cycle  - xorriso-0.5.7 - 
+------------------------------------ cycle  - xorriso-0.5.7 - 
 
 ===============================================================================
                                     TODO
@@ -7507,28 +7647,21 @@ Documented changes and release timestamp
 
 ------------------------------------------------- For GRUB
 
+- multi-boot management
+  libisofs:
+  - replace memory buffered boot images by filtered streams
+    - in eltorito_writer_compute_data_blocks():
+      from iso_memory_stream_new() to some filter contraption
+      with memorized first block and reading the rest from stream.
+    - let patch_boot_image() read directly from stream
+      (filtered or unfiltered should make no difference for the
+       checksum)
+  - warn that multiple boot images work only if they stem from
+    distinct disk files
 
-libisofs:
 
-- allow to adjust the weight of the virtual boot catalog node
-  (is currently 1000)
-
-- libisofs API to control in write_validation_entry() : ve->platform_id[0] = X;
-  and multi-boot BIOS + EFI :
-Date: Sat, 17 Apr 2010 22:30:45 +0200
-From: Vladimir '?-coder/phcoder' Serbinenko <phcoder@gmail.com>
-Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-
-BIOS+EFI one should look like
-Validation entry with id = 0
-Default entry  (BIOS). I would like that on hybrid BIOS always come in
-default entry to avoid hitting BIOS bugs
-Section header entry: 0x91, 0xef, 0x0001, 0, ..., 0
-Section entry: 0x88, 0x00, 0x0000, 0, 0, <number of sectors in EFI boot
-image>, <LBA start>, 0, ..., 0
-In case of just EFI the Section header entry and Section entry become
-Validation entry and default entry.
-
+- move most of xorriso into libisoburn
+  - split up xorriso.c and xorrisoburn.c into smaller modules
 
 ------------------------------------------------- FreeBSD
 
