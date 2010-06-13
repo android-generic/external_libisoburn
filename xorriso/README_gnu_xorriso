@@ -4,7 +4,7 @@
 GNU xorriso. By Thomas Schmitt <scdbackup@gmx.net>
 Derived from and supported by libburnia-project.org, published via:
 http://www.gnu.org/software/xorriso/xorriso_eng.html
-ftp://ftp.gnu.org/gnu/xorriso/xorriso-0.5.7.tar.gz
+ftp://ftp.gnu.org/gnu/xorriso/xorriso-0.5.8.tar.gz
 Provided under GPL version 3 or later. No warranty.
 ------------------------------------------------------------------------------
 
@@ -46,10 +46,10 @@ Optional at compile time are:
 If they were present at compile time, then the optional libraries have to
 be present at runtime, too.
 
-Obtain xorriso-0.5.7.tar.gz, take it to a directory of your choice and do:
+Obtain xorriso-0.5.8.tar.gz, take it to a directory of your choice and do:
 
-    tar xzf xorriso-0.5.7.tar.gz
-    cd xorriso-0.5.7
+    tar xzf xorriso-0.5.8.tar.gz
+    cd xorriso-0.5.8
 
 Within that directory execute:
 
@@ -150,7 +150,7 @@ On Linux, full and insecure enabling of both for everybody would look like
 This is equivalent to the traditional setup chmod a+x,u+s cdrecord.
 
 On FreeBSD, device permissions are to be set in /etc/devfs.rules.
-On Solaris, pfexec privileges may be restricted to "base,sys_devices".
+On Solaris, pfexec privileges may be restricted to "basic,sys_devices".
 See below "System Dependend Drive Permission Examples".
 
 I strongly discourage to run xorriso with setuid root or via sudo !
@@ -275,21 +275,22 @@ xorriso is based on libisofs which does ISO 9600 filesystem aspects and on
 libburn which does the input and output aspects. Parts of this foundation
 are accessed via libisoburn, which is closely related to xorriso.
 
-libisoburn provides two services:
+libisoburn provides several services:
 - Encapsulation of coordination between libisofs and libburn.
 - Emulation of ISO 9660 multi-session on overwriteable media
   or random access files.
+- Implementation of the xorriso API.
 
 The sourcecode of all three libraries is included in the xorriso standalone
 tarball. It is compiled with xorriso and linked statically.
 But you may as well get and install releases of libburn and libisofs, in order
 to be able to install a release of libisoburn which produces libisoburn.so.1
 and a matching dynamically linked xorriso binary.
-This binary is leaner but depends on properly installed libraries of suitable
-revision.
+This binary is very lean but depends on properly installed libraries ofi
+suitable revision.
 
-Dynamic library and compile time header requirements for libisoburn-0.5.6 :
-- libburn.so.4  , version libburn-0.7.8 or higher
+Dynamic library and compile time header requirements for libisoburn-0.5.8 :
+- libburn.so.4  , version libburn-0.8.2 or higher
 - libisofs.so.6 , version libisofs-0.6.32 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time. So compile in the oldest possible installation

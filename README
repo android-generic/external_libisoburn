@@ -4,7 +4,7 @@
 libisoburn and xorriso. By Vreixo Formoso <metalpain2002@yahoo.es> 
                        and Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org.
-http://files.libburnia-project.org/releases/libisoburn-0.5.6.pl00.tar.gz
+http://files.libburnia-project.org/releases/libisoburn-0.5.8.pl00.tar.gz
 Copyright (C) 2006-2010 Vreixo Formoso, Thomas Schmitt.
 Provided under GPL version 2 or later.
 ------------------------------------------------------------------------------
@@ -34,17 +34,17 @@ By using this software you agree to the disclaimer at the end of this text:
 
                    Compilation, First Glimpse, Installation
 
-Dynamic library and compile time header requirements for libisoburn-0.5.6 :
+Dynamic library and compile time header requirements for libisoburn-0.5.8 :
 - libburn.so.4  , version libburn-0.8.2 or higher
 - libisofs.so.6 , version libisofs-0.6.32 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time.
 
-Obtain libisoburn-0.5.6.pl00.tar.gz, take it to a directory of your choice
+Obtain libisoburn-0.5.8.pl00.tar.gz, take it to a directory of your choice
 and do:
 
-    tar xzf libisoburn-0.5.6.pl00.tar.gz
-    cd libisoburn-0.5.6
+    tar xzf libisoburn-0.5.8.pl00.tar.gz
+    cd libisoburn-0.5.8
 
 Within that directory execute:
 
@@ -122,11 +122,14 @@ So after installation of a binary libisoburn package you may find it e.g. as
   /usr/local/include/libisoburn/xorriso.h
 
 
-
                        Drives and Disk File Objects 
 
-The user of libisoburn applications needs rw-permission for the CD/DVD/BD
-drives which shall be used, even if only reading is intended.
+The user of libisoburn applications needs operating system dependent
+permissions for the CD/DVD/BD drives which shall be used.
+On Linux and FreeBSD this means -rw-permissions, even if only reading is
+intended. On Solaris one needs privileges "basic,sys_devices" and r-permission,
+even if writing is intended.
+
 A list of rw-accessible drives can be obtained by
     xorriso -devices
 resp. by xorriso API call
