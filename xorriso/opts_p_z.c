@@ -1531,7 +1531,6 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag)
          "xorriso version   :  %d.%d.%d%s\n",
          Xorriso_header_version_majoR, Xorriso_header_version_minoR,
          Xorriso_header_version_micrO, Xorriso_program_patch_leveL);
- Xorriso_result(xorriso, 0);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
          "Version timestamp :  %s\n",Xorriso_timestamP);
  sprintf(xorriso->result_line+strlen(xorriso->result_line),
