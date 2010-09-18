@@ -61,7 +61,7 @@ struct XorrisO;
 */
 #define Xorriso_header_version_majoR  0
 #define Xorriso_header_version_minoR  6
-#define Xorriso_header_version_micrO  1
+#define Xorriso_header_version_micrO  2
 
 
 /** Eventually something like ".pl01" to indicate a bug fix. Normally empty.
@@ -115,7 +115,7 @@ void Xorriso__version(int *major, int *minor, int *micro);
     @param flag Bitfield for control purposes. Unused yet. Submit 0.
     @return 1= library can work for caller
             0= library is not usable in some aspects. Caller must restrict
-               itself to an earlier API version or must not use this libray
+               itself to an earlier API version or must not use this library
                at all.
 */
 int Xorriso__is_compatible(int major, int minor, int micro, int flag);
@@ -190,7 +190,7 @@ int Xorriso_startup_libraries(struct XorrisO *xorriso, int flag);
          functions from the Options API.
 
          Wenn all desired activities are done, you may check whether there are
-         uncommited chages pending, compute an exit value, destroy the XorrisO
+         uncommited changes pending, compute an exit value, destroy the XorrisO
          object, and exit your program.
 */
 
@@ -295,8 +295,9 @@ int Xorriso_program_arg_bsl(struct XorrisO *xorriso, int argc, char ***argv,
                   be at least 1, argv[*idx] must be a command.
                   *idx will iterate over commands and parameters until this
                   function aborts or until argc is reached.
-   @param flag    bit0= recursion
-                  bit1= these are the main() program start arguments
+   @param flag    bit0= reserved. Indicates recursion. Submit 0. 
+                  bit1= Indicates that these are the main() program start
+                        arguments
    @return <=0 = error
              1 = success
              2 = problem event ignored
@@ -353,8 +354,9 @@ int Xorriso_dialog(struct XorrisO *xorriso, int flag);
                       A final newline character gets appended automatically.
     @param os_errno   Eventual errno related to the message. Submit 0 if
                       the message is not related to a operating system error.
-    @param severity   One of "ABORT", "FATAL", "SORRY", "WARNING", "HINT",
-                      "NOTE", "UPDATE", "DEBUG". Defaults to "FATAL".
+    @param severity   One of "ABORT", "FATAL", "FAILURE", "MISHAP", "SORRY",
+                      "WARNING", "HINT", "NOTE", "UPDATE", "DEBUG".
+                      Defaults to "FATAL".
     @param flag       Bitfield for control purposes
                         bit0= use pager (as with result)
                         bit1= permission to suppress output
