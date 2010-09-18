@@ -1,3 +1,19 @@
+libisoburn-0.6.2.pl00.tar.gz Sat Sep 18 2010
+===============================================================================
+libisoburn novelties:
+* New API function isoburn_igopt_set_part_offset()
+* Hiding all non-API symbols from the linker by use of --version-script
+* Now with history of release notes in ./ChangeLog file.
+xorriso novelties:
+* Bug fix: Regression with -hardlinks and -compliance old_rr, 0.4.2, Aug 2009
+* New option -preparer_id, -as mkisofs options -p and -preparer
+* New -boot_image specifier emul_type=none|hard_disk|floppy
+* New boot_image boot specs partition_offset,partition_hd_cyl,partition_sec_hd
+* Made behavior of -as mkisofs with unknown options more similar to original
+* New -as mkisofs option -hard-disk-boot, enabled -b without -no-emul-boot
+* New -as mkisofs option -e from Fedora genisoimage
+* New -as mkisofs options -partition_offset,-partition_hd_cyl,-partition_sec_hd
+
 libisoburn-0.6.0.pl00.tar.gz Fri Jul 02 2010
 ===============================================================================
 libisoburn novelties:
@@ -341,3 +357,4 @@ libisoburn-0.1.0.pl01.tar.gz Fri Feb 15 2008
   restricted to dynamic linking with exactly libisofs-0.6.2 where the mistake
   does no harm. A version of libisoburn which is open to all future libisofs
   versions will be released shortly after libisofs.0.6.4.
+
