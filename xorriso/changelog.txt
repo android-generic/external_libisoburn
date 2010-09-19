@@ -8502,12 +8502,20 @@ xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
 Version leap to libisoburn-0.6.2
 
-18 Sep 2010  []
+18 Sep 2010  [3386]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------ release - xorriso-0.6.2 - 2010.09.18.120001
+2010.09.18.210001  [3387]
+libisoburn/isoburn.c
+Fixed a bug with uninitialized variable introduced by rev 3364
+
+19 Sep 2010  []
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-0.6.2 - 2010.09.18.210001
 libisoburn novelties:
 * New API function isoburn_igopt_set_part_offset()
 * Hiding all non-API symbols from the linker by use of --version-script
