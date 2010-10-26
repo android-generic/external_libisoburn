@@ -19,7 +19,7 @@
 */
 #define xorriso_libisoburn_req_major  0
 #define xorriso_libisoburn_req_minor  6
-#define xorriso_libisoburn_req_micro  3
+#define xorriso_libisoburn_req_micro  4
 
 
 struct SpotlisT;          /* List of intervals with different read qualities */
@@ -512,13 +512,19 @@ int Xorriso_attach_boot_image(struct XorrisO *xorriso, int flag);
 int Xorriso_boot_image_status(struct XorrisO *xorriso, char *filter, FILE *fp,
                               int flag);
 
+int Xorriso_add_mips_boot_file(struct XorrisO *xorriso, char *path, int flag);
+
+int Xorriso_coordinate_system_area(struct XorrisO *xorriso, int sa_type,
+                                   int options, char *cmd, int flag);
+
+
+
+
 /* A pseudo file type for El-Torito bootsectors as in man 2 stat :
    For now take the highest possible value.
 */
 #define Xorriso_IFBOOT S_IFMT
 
-
-int Xorriso_add_mips_boot_file(struct XorrisO *xorriso, char *path, int flag);
 
 
 int Exprtest_match(struct XorrisO *xorriso, struct ExprtesT *ftest,

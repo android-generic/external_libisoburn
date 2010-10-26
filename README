@@ -4,7 +4,7 @@
 libisoburn and xorriso. By Vreixo Formoso <metalpain2002@yahoo.es> 
                        and Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org.
-http://files.libburnia-project.org/releases/libisoburn-0.6.2.pl00.tar.gz
+http://files.libburnia-project.org/releases/libisoburn-0.6.4.pl00.tar.gz
 Copyright (C) 2006-2010 Vreixo Formoso, Thomas Schmitt.
 Provided under GPL version 2 or later.
 ------------------------------------------------------------------------------
@@ -34,17 +34,17 @@ By using this software you agree to the disclaimer at the end of this text:
 
                    Compilation, First Glimpse, Installation
 
-Dynamic library and compile time header requirements for libisoburn-0.6.2 :
-- libburn.so.4  , version libburn-0.8.4 or higher
-- libisofs.so.6 , version libisofs-0.6.36 or higher
+Dynamic library and compile time header requirements for libisoburn-0.6.4 :
+- libburn.so.4  , version libburn-0.8.8 or higher
+- libisofs.so.6 , version libisofs-0.6.38 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 include headers seen at compile time.
 
-Obtain libisoburn-0.6.2.pl00.tar.gz, take it to a directory of your choice
+Obtain libisoburn-0.6.4.pl00.tar.gz, take it to a directory of your choice
 and do:
 
-    tar xzf libisoburn-0.6.2.pl00.tar.gz
-    cd libisoburn-0.6.2
+    tar xzf libisoburn-0.6.4.pl00.tar.gz
+    cd libisoburn-0.6.4
 
 Within that directory execute:
 
@@ -96,6 +96,7 @@ Other deliberate dependency reduction options of ./configure are:
     --disable-libacl   avoid use of ACL functions like acl_to_text()
     --disable-xattr    avoid use of xattr functions like listxattr()
     --disable-zlib     avoid use of zlib functions like compress2()
+    --disable-libjte   avoid use of libjte for -jigdo command
 
 xorriso allows to use external processes as file content filters. This is
 a potential security risk which may be avoided by ./configure option
