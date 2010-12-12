@@ -1,4 +1,8 @@
-SVN trunk (to become libisoburn-0.6.6.pl00.tar.gz)
+SVN trunk (to become libisoburn-0.6.8.pl00.tar.gz)
+===============================================================================
+- no novelties yet
+
+libisoburn-0.6.6.pl00.tar.gz  Sun Dec 12 2010
 ===============================================================================
 libisoburn novelties:
 * New API calls isoburn_igopt_set_disc_label(), isoburn_igopt_get_disc_label()
