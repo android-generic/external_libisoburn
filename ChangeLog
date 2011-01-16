@@ -1,4 +1,8 @@
-SVN trunk (to become libisoburn-0.6.8.pl00.tar.gz)
+SVN trunk (to become libisoburn-1.0.2.pl00.tar.gz)
+===============================================================================
+- no novelties yet
+
+libisoburn-1.0.0.pl00.tar.gz  Mon Jan 17 2011
 ===============================================================================
 libisoburn novelties:
 * New API call isoburn_igopt_set_untranslated_name_len()
