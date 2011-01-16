@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # make_xorriso_standalone.sh
-# Copyright 2008 - 2010 Thomas Schmitt, scdbackup@gmx.net, GPLv2+
+# Copyright 2008 - 2011 Thomas Schmitt, scdbackup@gmx.net, GPLv2+
 #
 # Not intended for general use in production installations !
 # 
@@ -40,7 +40,7 @@ create_gnu_xorriso="yes"
 current_dir=$(pwd)
 lone_dir="$current_dir"/"xorriso-standalone"
 
-xorriso_rev=0.6.7
+xorriso_rev=1.0.0
 # For unstable uploads and patch level 0 of stable releases:
 xorriso_pl=""
 # For higher patch levels of stable releases:
@@ -263,7 +263,7 @@ then
   copy_files xorriso/COPYING_gnu_xorriso      "$lone_dir"/COPYING
   copy_files xorriso/AUTHORS_gnu_xorriso      "$lone_dir"/AUTHORS
 
-  # patch xorriso/xorriso.c to be GNU xorriso
+  # patch xorriso/xorriso.h to be GNU xorriso
   sed -e's/define Xorriso_libburnia_xorrisO/define Xorriso_GNU_xorrisO/' \
       -e's/This may be changed to Xorriso_GNU_xorrisO in order to c/C/' \
       <xorriso/xorriso.h  >"$lone_dir"/xorriso/xorriso.h

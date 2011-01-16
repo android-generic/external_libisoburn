@@ -4,7 +4,7 @@
    a command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2010 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2011 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -17,9 +17,9 @@
 
 /* The minimum version of libisoburn to be used with this version of xorriso
 */
-#define xorriso_libisoburn_req_major  0
-#define xorriso_libisoburn_req_minor  6
-#define xorriso_libisoburn_req_micro  7
+#define xorriso_libisoburn_req_major  1
+#define xorriso_libisoburn_req_minor  0
+#define xorriso_libisoburn_req_micro  0
 
 
 struct SpotlisT;          /* List of intervals with different read qualities */

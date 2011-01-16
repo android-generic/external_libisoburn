@@ -4,8 +4,8 @@
 libisoburn and xorriso. By Vreixo Formoso <metalpain2002@yahoo.es> 
                        and Thomas Schmitt <scdbackup@gmx.net>
 Integrated sub project of libburnia-project.org.
-http://files.libburnia-project.org/releases/libisoburn-0.6.6.pl00.tar.gz
-Copyright (C) 2006-2010 Vreixo Formoso, Thomas Schmitt.
+http://files.libburnia-project.org/releases/libisoburn-1.0.0.pl00.tar.gz
+Copyright (C) 2006-2011 Vreixo Formoso, Thomas Schmitt.
 Provided under GPL version 2 or later.
 ------------------------------------------------------------------------------
 
@@ -34,17 +34,17 @@ By using this software you agree to the disclaimer at the end of this text:
 
                    Compilation, First Glimpse, Installation
 
-Dynamic library and compile time header requirements for libisoburn-0.6.6 :
-- libburn.so.4  , version libburn-0.8.8 or higher
-- libisofs.so.6 , version libisofs-0.6.40 or higher
+Dynamic library and compile time header requirements for libisoburn-1.0.0 :
+- libburn.so.4  , version libburn-1.0.0 or higher
+- libisofs.so.6 , version libisofs-1.0.0 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 include headers seen at compile time.
 
-Obtain libisoburn-0.6.6.pl00.tar.gz, take it to a directory of your choice
+Obtain libisoburn-1.0.0.pl00.tar.gz, take it to a directory of your choice
 and do:
 
-    tar xzf libisoburn-0.6.6.pl00.tar.gz
-    cd libisoburn-0.6.6
+    tar xzf libisoburn-1.0.0.pl00.tar.gz
+    cd libisoburn-1.0.0
 
 Within that directory execute:
 
@@ -224,7 +224,7 @@ libburnia-project.org
 By Mario Danic           <mario.danic@gmail.com>,
    Vreixo Formoso        <metalpain2002@yahoo.es>
    Thomas Schmitt        <scdbackup@gmx.net>
-Copyright (C) 2006-2010 Mario Danic, Vreixo Formoso, Thomas Schmitt.
+Copyright (C) 2006-2011 Mario Danic, Vreixo Formoso, Thomas Schmitt.
 
 We will not raise any legal protest to dynamic linking of our libraries
 with applications that are not under GPL, as long as they fulfill
