@@ -1,18 +1,24 @@
-SVN trunk (to become libisoburn-1.0.2.pl00.tar.gz)
+SVN trunk (to become libisoburn-1.0.4.pl00.tar.gz)
 ===============================================================================
+- no changes yet
+
+libisoburn-1.0.2.pl00.tar.gz  Mon Feb 23 2011
+===============================================================================
+libisoburn novelties:
+* Removed compiler obstacles of GNU xorriso on Solaris 9
+* New isoburn_igopt_set_extensions() option isoburn_igopt_old_empty
+xorriso novelties:
 * Bug fix: Images produced with -for_backup might be unreadable and
            also fail -check_md5 verification.
 * Bug fix: mkisofs emulation options -l , -full-iso9660-filenames did not work.
 * Bug fix: Option -mkdir yielded SIGSEGV due to a NULL pointer
 * Bug fix: ECMA-119 standards violation with Volume Descriptor Set Terminator
-* Removed compiler obstacles of GNU xorriso on Solaris 9
-* New isoburn_igopt_set_extensions() option isoburn_igopt_old_empty
-* New -as mkisofs option --old-empty
 * New options -clone and -cp_clone
 * New -find actions update_merge, rm_merge, clear_merge
+* New -as mkisofs option -max-iso9660-filenames
+* New -as mkisofs option --old-empty
 * New -as mkisofs options -root , -old-root
 * New -as mkisofs options --old-root-no-md5, --old-root-no-ino, --old-root-dev
-
 
 libisoburn-1.0.0.pl00.tar.gz  Mon Jan 17 2011
 ===============================================================================
