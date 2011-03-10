@@ -1,16 +1,24 @@
-SVN trunk (to become libisoburn-1.0.4.pl00.tar.gz)
+SVN trunk (to become libisoburn-1.0.6.pl00.tar.gz)
 ===============================================================================
+- no novelties yet
+
+
+libisoburn-1.0.4.pl00.tar.gz  Thu Mar 10 2011
+===============================================================================
+libisoburn novelties:
+* New isoburn_ropt_set_extensions() option isoburn_ropt_nomd5tag
+xorriso novelties:
 * Bug fix: xorrisofs did not work under growisofs -M (version 1.0.0 was ok)
 * Bug fix: -as mkisofs -C attempted to read volume header of blank media
 * Bug fix: -as mkisofs -old-root did not work with -graft-points
 * Bug fix: -as mkisofs -partition_hd_cyl had no effect
 * Bug fix: -as mkisofs did not properly unescape target part of pathspecs
 * Bug fix: isohybrid image size was not aligned to cylinder boundary
+* Bug fix: Compilation without zlib failed
 * New -padding modes "included" and "appended"
 * New bootspec partition_cyl_align=, new -as mkisofs option -partition_cyl_align
 * New -as mkisofs and -as cdrecord option --no_rc
 * Own man page and info document for xorrisofs
-
 
 libisoburn-1.0.2.pl00.tar.gz  Mon Feb 23 2011
 ===============================================================================
@@ -100,7 +108,7 @@ xorriso novelties:
 * New -as mkisofs option --boot-catalog-hide
 * New option -hide, -find action -hide, -find test -hidden
 * New -boot_image bootspec cat_hidden=on
-* New options -copright_file , -biblio_file , -abstract_file
+* New options -copyright_file , -biblio_file , -abstract_file
 * New find test -disk_name
 * Enabled use of libreadline on Solaris
 * Bug fix: -check_media patch_lba0= could install wrong image size
