@@ -1,4 +1,5 @@
-SVN trunk (to become libisoburn-1.0.6.pl00.tar.gz)
+
+libisoburn-1.0.6.pl00.tar.gz  Sat Apr 9 2011
 ===============================================================================
 * Bug fix: -as mkisofs padding did not work (regression in 1.0.4)
 * Bug fix: Options -gid and -uid had no effect
@@ -9,7 +10,6 @@ SVN trunk (to become libisoburn-1.0.6.pl00.tar.gz)
 * New -compliance option joliet_long_names
 * -as mkisofs option -joliet-long is now fully functional
 * Burning DVD-R DAO with 2 kB size granularity rather than 32 kB
-
 
 libisoburn-1.0.4.pl00.tar.gz  Thu Mar 10 2011
 ===============================================================================
