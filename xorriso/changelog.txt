@@ -10324,21 +10324,86 @@ xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
 Version leap to libisoburn-1.0.7
 
+09 Apr 2011  [3724]
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+09 Apr 2011  [3725]
+svn move -m Promoted branch to tag
+http://svn.libburnia-project.org/libisoburn/branches/1.0.6
+http://svn.libburnia-project.org/libisoburn/tags/1.0.6
+
+------------------------------------ cycle  - xorriso-1.0.7 - 2011.04.09.105219
+
+
+2011.04.13.204236  [3726]
+xorriso/emulators.c
+Bug fix: mkisofs emulation could ignore options (regression in 0.1.6)
+
+15 Apr 2011  [3727]
+svn copy -m Branching for libisoburn release 1.0.8
+http://svn.libburnia-project.org/libisoburn/trunk
+http://svn.libburnia-project.org/libisoburn/branches/1.0.8
+
+2011.04.15.073001  [3278]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+xorriso/xorriso_timestamp.h
+Version leap to libisoburn-1.0.8
+
+15 Apr 2011  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-1.0.8 - 2011.04.15.073001
+* Bug fix: mkisofs emulation could ignore options (regression in 0.1.6)
+
+
+  []
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+xorriso/xorriso_timestamp.h
+Version leap to libisoburn-1.0.9
+
   []
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
+  []
+svn move -m Promoted branch to tag
+http://svn.libburnia-project.org/libisoburn/branches/1.0.8
+http://svn.libburnia-project.org/libisoburn/tags/1.0.8
+
+
 
 xorriso/xorriso_eng.html
 ChangeLog
 Updated change log and web page
------------------------------------- cycle  - xorriso-1.0.5 - 
 
+------------------------------------ cycle  - xorriso-1.0.9 - 
 xorriso/xorriso_eng.html
 ChangeLog
 Updated change log and web page
------------------------------------- cycle  - xorriso-1.0.5 - 
+------------------------------------ cycle  - xorriso-1.0.9 - 
 
 
 **********************************************************************
@@ -10349,6 +10414,13 @@ Important: When adding a public API function then add its name to file
 ===============================================================================
                                     TODO
 ===============================================================================
+
+- Does not do anything:
+   xorriso -as mkisofs -o /dvdbuffer/image.iso /u/x 
+  This works
+   xorriso -as mkisofs -o /dvdbuffer/image.iso -J /u/x 
+
+- Make Debian test machine ready for cppcheck and add it to release procedure
 
 - ? Allow to adjust maximum path length
 
