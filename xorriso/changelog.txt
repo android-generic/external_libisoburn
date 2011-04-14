@@ -10341,7 +10341,7 @@ http://svn.libburnia-project.org/libisoburn/tags/1.0.6
 xorriso/emulators.c
 Bug fix: mkisofs emulation could ignore options (regression in 0.1.6)
 
-15 Apr 2011  [3727]
+14 Apr 2011  [3727]
 svn copy -m Branching for libisoburn release 1.0.8
 http://svn.libburnia-project.org/libisoburn/trunk
 http://svn.libburnia-project.org/libisoburn/branches/1.0.8
@@ -10360,12 +10360,19 @@ xorriso/configure_ac.txt
 xorriso/xorriso_timestamp.h
 Version leap to libisoburn-1.0.8
 
-15 Apr 2011  []
+14 Apr 2011  [3729]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------ release - xorriso-1.0.8 - 2011.04.15.073001
+2011.04.14.073001  []
+xorriso/xorriso_timestamp.h
+ChangeLog
+xorriso/changelog.txt
+Corrected release date 
+
+
+----------------------------------- release - xorriso-1.0.8 - 2011.04.13.073001
 * Bug fix: mkisofs emulation could ignore options (regression in 0.1.6)
 
 

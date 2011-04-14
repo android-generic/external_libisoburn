@@ -1,5 +1,5 @@
 
-libisoburn-1.0.8.pl00.tar.gz  Thu Apr 15 2011
+libisoburn-1.0.8.pl00.tar.gz  Thu Apr 14 2011
 ===============================================================================
 * Bug fix: mkisofs emulation could ignore options (regression in 0.1.6)
 
