@@ -1,13 +1,14 @@
-SVN trunk (to become libisoburn-1.1.0.pl00.tar.gz)
+
+libisoburn-1.1.0.tar.gz  Sat 18 Jun 2011
 ===============================================================================
 * Bug fix: -mount_opts shared worked only with -osirrox o_excl_off
+* Bug fix: Production of MIPS bootable images caused SIGSEGV
 * Bug fix: xorriso command -add_plainly "any" did not add all files to the image
 * Bug fix: The attempt to blank already blank DVD-RW was not gracefully blocked
-* Bug fix (libisofs): -as mkisofs -isohybrid-mbr without -no-pad
-                      was not cylinder aligned
+* Bug fix: -as mkisofs -isohybrid-mbr without -no-pad was not cylinder aligned
 * New option -signal_handling
 * New option -close_damaged
-
+* Dropped suffix .plXY from tarball name
 
 libisoburn-1.0.8.pl00.tar.gz  Thu Apr 14 2011
 ===============================================================================
