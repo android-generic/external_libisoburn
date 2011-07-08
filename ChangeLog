@@ -1,17 +1,16 @@
-SVN trunk (to become libisoburn-1.1.2.tar.gz)
+libisoburn-1.1.2.tar.gz  Fri Jun 8 2011
 ===============================================================================
 * Bug fix: Since 1.0.6: Unreadable image produced by: xorrisofs ... >image.iso
 * Bug fix: -update_r scheduled non-existing files for hardlink update
 * Enabled extraction of the boot catalog file to disk filesystem
 * New option -list_speeds
 
-
-GNU xorriso-1.1.0.pl01.tar.gz  Mon Jun 20
+GNU xorriso-1.1.0.pl01.tar.gz  Mon Jun 20 2011
 ===============================================================================
 * Bug fix: Due to a bug in libburn-1.1.0, GNU xorriso-1.1.0 compiled only
            on GNU/Linux, FreeBSD, and Solaris, but not on other systems.
 
-libisoburn-1.1.0.tar.gz  Sat 18 Jun 2011
+libisoburn-1.1.0.tar.gz  Sat Jun 18 2011
 ===============================================================================
 * Bug fix: -mount_opts shared worked only with -osirrox o_excl_off
 * Bug fix: xorriso command -add_plainly "any" did not add all files to the image
