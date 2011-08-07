@@ -111,7 +111,7 @@
 */
 #define Xorriso_req_majoR  1
 #define Xorriso_req_minoR  1
-#define Xorriso_req_micrO  3
+#define Xorriso_req_micrO  4
 
 
 static void yell_xorriso()

@@ -446,21 +446,21 @@ This can bring effective read performance near to the raw media reading speed.
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-1.1.2.tar.gz">xorriso-1.1.2.tar.gz</A>
-(1920 KB).
+<DD><A HREF="xorriso-1.1.4.tar.gz">xorriso-1.1.4.tar.gz</A>
+(1930 KB).
 </DD>
-<DD>(Released 8 Jul 2011)</DD>
-<DD><A HREF="xorriso-1.1.2.tar.gz.sig">xorriso-1.1.2.tar.gz.sig</A></DD>
+<DD>(Released 7 Aug 2011)</DD>
+<DD><A HREF="xorriso-1.1.4.tar.gz.sig">xorriso-1.1.4.tar.gz.sig</A></DD>
 <DD>
 (detached GPG signature for verification by
-<KBD>gpg --verify xorriso-1.1.2.tar.gz.sig xorriso-1.1.2.tar.gz</KBD>
+<KBD>gpg --verify xorriso-1.1.4.tar.gz.sig xorriso-1.1.4.tar.gz</KBD>
 <BR>
 after <KBD>gpg --keyserver keys.gnupg.net --recv-keys ABC0A854</KBD>).
 </DD>
 <DD>
 Also on <A HREF="http://www.gnu.org/prep/ftp.html">
 mirrors of ftp://ftp.gnu.org/gnu/ </A>
-as xorriso/xorriso-1.1.2.tar.gz
+as xorriso/xorriso-1.1.4.tar.gz
 </DD>
 </DL>
 </DD>
@@ -495,14 +495,10 @@ describes the mkisofs emulation</DD>
 <HR>
 
 <P>
-Bug fixes towards xorriso-1.1.0.pl01:
+Bug fixes towards xorriso-1.1.2:
 <UL>
-<LI>-update_r scheduled non-existing files for hardlink update</LI>
-<LI>
-Since 1.0.6: Unreadable image produced by: xorrisofs ... >image.iso
-<BR>
-(not by -o image.iso, or by pipe to consumer process)
-</LI>
+<LI>xorriso native mode on some drives wrote unreadble ISO images to CD</LI>
+<LI>-assert_volid did not work. Regression since version 1.1.0.</LI>
 <!--
 <LI>- none -</LI>
 -->
@@ -514,20 +510,17 @@ Since 1.0.6: Unreadable image produced by: xorrisofs ... >image.iso
 Bug fixes in xorriso-1.1.0.pl01 towards xorriso-1.1.0:
 <UL>
 <LI>
-Due to a bug in libburn-1.1.0,
-GNU xorriso-1.1.0 compiled only on GNU/Linux, FreeBSD, and Solaris,
-but not on other systems
+
 </LI>
 </UL>
 </P>
 -->
 
 <P>
-Enhancements towards previous stable version xorriso-1.1.0.pl01:
+Enhancements towards previous stable version xorriso-1.1.2:
 <UL>
-<LI>New option -list_speeds</LI>
 <LI>
-Enabled extraction of the boot catalog file to disk filesystem
+New option -device_links
 </LI>
 <!--
 <LI>- none -</LI>
@@ -551,16 +544,16 @@ libburnia project and the legal intentions of
 <A HREF="http://www.fsf.org/"> FSF </A> match completely.
 </DT>
 <DD>&nbsp;</DD>
-<DT>libburn-1.1.1</DT>
+<DT>libburn-1.1.4</DT>
 <DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-1.1.2</DT>
+<DT>libisofs-1.1.3</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
 from team of libburnia-project.org)</DD>
-<DT>libisoburn-1.1.2</DT>
+<DT>libisoburn-1.1.4</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed,
 and hosts the original source code of program xorriso.</DD>
 <DD>It provides the complete functionality of xorriso via
@@ -581,21 +574,18 @@ cdrecord and mkisofs.</DT>
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 1.1.3 :</H3></DT>
-<DD>Bug fixes towards xorriso-1.1.2:
+<DT><H3>Development snapshot, version 1.1.5 :</H3></DT>
+<DD>Bug fixes towards xorriso-1.1.4:
 <UL>
-<LI>xorriso native mode on some drives wrote unreadble ISO images to CD</LI>
-<LI>-assert_volid did not work. Regression since version 1.1.0.</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 1.1.2:
+<DD>Enhancements towards stable version 1.1.4:
 <UL>
-<LI>New option -device_links</LI>
-<!-- 
 <LI>- none yet -</LI>
+<!-- 
  -->
 </UL>
 
@@ -603,12 +593,12 @@ cdrecord and mkisofs.</DT>
 
 
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 1.1.3</A>
-<DD><A HREF="xorriso_help_devel">xorriso-1.1.3 -help</A></DD>
-<DD><A HREF="xorrisofs_help_devel">xorriso-1.1.3 -as mkisofs -help</A></DD>
-<DD><A HREF="xorrecord_help_devel">xorriso-1.1.3 -as cdrecord -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 1.1.3)</A></DD>
-<DD><A HREF="man_1_xorrisofs_devel.html">man xorrisofs (as of 1.1.3)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 1.1.5</A>
+<DD><A HREF="xorriso_help_devel">xorriso-1.1.5 -help</A></DD>
+<DD><A HREF="xorrisofs_help_devel">xorriso-1.1.5 -as mkisofs -help</A></DD>
+<DD><A HREF="xorrecord_help_devel">xorriso-1.1.5 -as cdrecord -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 1.1.5)</A></DD>
+<DD><A HREF="man_1_xorrisofs_devel.html">man xorrisofs (as of 1.1.5)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -618,8 +608,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-1.1.3.tar.gz">xorriso-1.1.3.tar.gz</A>
-(1920 KB).
+<A HREF="xorriso-1.1.5.tar.gz">xorriso-1.1.5.tar.gz</A>
+(1930 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
