@@ -2,6 +2,7 @@ libisoburn-1.1.4.tar.gz  Sun Aug 7 2011
 ===============================================================================
 * Bug fix: xorriso native mode on some drives wrote unreadble ISO images to CD
 * Bug fix: -assert_volid did not work. Regression since version 1.1.0.
+* Bug fix: -acl or -xattr worked with -extract only on Linux and FreeBSD
 * New option -device_links
 
 libisoburn-1.1.2.tar.gz  Fri Jul 8 2011
