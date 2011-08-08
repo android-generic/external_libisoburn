@@ -291,7 +291,7 @@ suitable revision.
 
 Dynamic library and compile time header requirements for libisoburn-1.1.4 :
 - libburn.so.4  , version libburn-1.1.4 or higher
-- libisofs.so.6 , version libisofs-1.1.2 or higher
+- libisofs.so.6 , version libisofs-1.1.4 or higher
 libisoburn and xorriso will not start with libraries which are older than their
 headers seen at compile time. So compile in the oldest possible installation
 setup unless you have reason to enforce a newer bug fix level.
