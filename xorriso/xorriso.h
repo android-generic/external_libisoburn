@@ -61,10 +61,10 @@ struct XorrisO;
 */
 #define Xorriso_header_version_majoR  1
 #define Xorriso_header_version_minoR  1
-#define Xorriso_header_version_micrO  5
+#define Xorriso_header_version_micrO  6
 
 
-/** Eventually something like ".pl01" to indicate a bug fix. Normally empty.
+/** If needed: Something like ".pl01" to indicate a bug fix. Normally empty.
     @since 0.5.8
 */
 #define Xorriso_program_patch_leveL ""
