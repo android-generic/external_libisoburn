@@ -1,4 +1,4 @@
-SVN trunk (to become libisoburn-1.1.6.tar.gz)
+libisoburn-1.1.6.tar.gz  Tue Sep 27 2011
 ===============================================================================
 * Bug fix: -extract_single extracted directory content
 * Bug fix: -extract was not immediately aborted if -abort_on was triggered
@@ -10,8 +10,7 @@ SVN trunk (to become libisoburn-1.1.6.tar.gz)
 * New option -list_extras
 * New -osirrox option strict_acl
 * New -find and -findx action list_extattr
-* Worked around a collision with Linux udev which lets device links vanish
-
+* Workaround for collision with Linux udev which lets device links vanish
 
 libisoburn-1.1.4.tar.gz  Mon Aug 8 2011
 ===============================================================================
