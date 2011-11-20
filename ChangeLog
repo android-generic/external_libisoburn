@@ -1,9 +1,9 @@
-SVN trunk (to become libisoburn-1.1.8.tar.gz)
+libisoburn-1.1.8.tar.gz  Mon Nov 21 2011
 ===============================================================================
-* Bug fix: libburn misinterpreted mode page 2A if block descriptors are present
-* New option -sleep
 * Info document and man page for xorrecord
-
+* New option -sleep
+* Enabled recognition of QEMU DVD-ROM 0.12
+* Enabled out-of the box use of xorriso on Linux guest on qemu virtio-blk-pci
 
 libisoburn-1.1.6.tar.gz  Tue Sep 27 2011
 ===============================================================================
