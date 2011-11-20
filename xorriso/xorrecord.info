@@ -15,7 +15,7 @@ xorriso
 
 File: xorrecord.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrecord 1.1.7
+xorrecord 1.1.8
 ***************
 
 xorrecord -  Emulation of CD/DVD/BD program cdrecord by program xorriso
@@ -279,7 +279,7 @@ blank=mode
      as_needed
      Try to make the media ready for writing from scratch. If it needs
      formatting, then format it. If it is not blank, then try to apply
-     blank=fast.  It is a reason to abort if the mediium cannot assume
+     blank=fast.  It is a reason to abort if the medium cannot assume
      thoroughly writeable state, e.g. if it is a non-blank write-once.
      This leaves unformatted DVD-RW in unformatted blank state. To
      format DVD-RW use blank=format_overwrite. Blank unformatted BD-R
@@ -906,23 +906,23 @@ Node: Options5818
 Node: DriveAddr6186
 Node: Inquire7227
 Node: SetBurn10096
-Node: Verbous19614
-Node: NonCdrecord21024
-Node: Examples24190
-Node: ExDevices24851
-Node: ExMedium25069
-Node: ExBlank25332
-Node: ExFormat25553
-Node: ExDeformat26067
-Node: ExIsoSingle26334
-Node: ExIsoMulti26618
-Node: ExIsoFly28222
-Node: ExAfio28884
-Node: Files29865
-Node: Seealso30412
-Node: Bugreport30777
-Node: Legal31358
-Node: CommandIdx32278
-Node: ConceptIdx35045
+Node: Verbous19613
+Node: NonCdrecord21023
+Node: Examples24189
+Node: ExDevices24850
+Node: ExMedium25068
+Node: ExBlank25331
+Node: ExFormat25552
+Node: ExDeformat26066
+Node: ExIsoSingle26333
+Node: ExIsoMulti26617
+Node: ExIsoFly28221
+Node: ExAfio28883
+Node: Files29864
+Node: Seealso30411
+Node: Bugreport30776
+Node: Legal31357
+Node: CommandIdx32277
+Node: ConceptIdx35044
 
 End Tag Table
