@@ -7,14 +7,14 @@ START-INFO-DIR-ENTRY
 END-INFO-DIR-ENTRY
    xorrisofs -  Emulation of ISO 9660 program mkisofs by program xorriso
 
-   Copyright (C) 2011 - 2011 Thomas Schmitt
+   Copyright (C) 2011 - 2012 Thomas Schmitt
 
      Permission is granted to distrubute this text freely.
 
 
 File: xorrisofs.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrisofs 1.1.9
+xorrisofs 1.2.0
 ***************
 
 xorrisofs -  Emulation of ISO 9660 program mkisofs by program xorriso
@@ -1476,7 +1476,7 @@ for libburnia-project.org
 10.2 Copyright
 ==============
 
-Copyright (c) 2011 Thomas Schmitt
+Copyright (c) 2011 - 2012 Thomas Schmitt
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make
 use of the license to derive modified versions of xorriso then you are
@@ -1838,7 +1838,7 @@ Node: Files55434
 Node: Seealso56508
 Node: Bugreport57164
 Node: Legal57745
-Node: CommandIdx58553
-Node: ConceptIdx69886
+Node: CommandIdx58560
+Node: ConceptIdx69893
 
 End Tag Table
