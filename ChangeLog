@@ -1,4 +1,4 @@
-SVN trunk (to become libisoburn-1.2.2.tar.gz or higher)
+libisoburn-1.2.2.tar.gz  Mon Apr 02 2012
 ===============================================================================
 * New API calls isoburn_get_attached_start_lba(), isoburn_attach_start_lba()
 * New API calls isoburn_igopt_set_rr_reloc(), isoburn_igopt_get_rr_reloc()
