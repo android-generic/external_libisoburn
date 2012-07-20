@@ -1,4 +1,4 @@
-SVN trunk (to become libisoburn-1.2.4.tar.gz or higher)
+libisoburn-1.2.4.tar.gz  Fri Jul 20 2012
 ===============================================================================
 * New API call isoburn_igopt_set_hfsp_serial_number()
 * New API calls isoburn_igopt_set_prep_partition, isoburn_igopt_set_efi_bootp
