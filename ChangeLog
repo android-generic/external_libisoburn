@@ -1,4 +1,4 @@
-SVN trunk (to become libisoburn-1.2.6.tar.gz or higher)
+libisoburn-1.2.6.tar.gz  Tue Jan 08 2013
 ===============================================================================
 * Bug fix: SIGSEGV by uninitialized local variable with
            -check_media patch_lba0="on". Regression by version 1.0.6
@@ -13,12 +13,12 @@ SVN trunk (to become libisoburn-1.2.6.tar.gz or higher)
   Xorriso_sieve_clear_results, Xorriso_sieve_dispose, Xorriso_sieve_big
 * New -boot_image partition_cyl_align mode "all"
 * New -blank mode prefix "force:"
+* New -osirrox settings "blocked" and "unblock"
 * New command -lns for creating symbolic links
 * New command -toc_of
 * New command -msg_op
 * New command -launch_frontend
 * Proof-of-concept of a GUI frontend program: xorriso-tcltk written in Tcl/Tk.
-
 
 libisoburn-1.2.4.tar.gz  Fri Jul 20 2012
 ===============================================================================
