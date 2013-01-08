@@ -8,14 +8,14 @@ END-INFO-DIR-ENTRY
    xorrecord -  Emulation of CD/DVD/BD program cdrecord by program
 xorriso
 
-   Copyright (C) 2011 - 2012 Thomas Schmitt
+   Copyright (C) 2011 - 2013 Thomas Schmitt
 
      Permission is granted to distrubute this text freely.
 
 
 File: xorrecord.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrecord 1.2.5
+xorrecord 1.2.6
 ***************
 
 xorrecord -  Emulation of CD/DVD/BD program cdrecord by program xorriso
@@ -799,7 +799,7 @@ for libburnia-project.org
 10.2 Copyright
 ==============
 
-Copyright (c) 2011 - 2012 Thomas Schmitt
+Copyright (c) 2011 - 2013 Thomas Schmitt
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make
 use of the license to derive modified versions of xorriso then you are
