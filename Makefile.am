@@ -251,6 +251,7 @@ EXTRA_DIST = \
 	doc/startup_file.txt \
 	frontend/frontend_pipes_xorriso.c \
 	frontend/README-tcltk \
+	frontend/xorriso-tcltk \
 	README \
 	AUTHORS \
 	CONTRIBUTORS \
