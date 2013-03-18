@@ -8,6 +8,8 @@ SVN trunk (to become libisoburn-1.2.8.tar.gz or higher)
 * Bug fix: -check_media use=outdev sector_map= stored TOC of input drive
 * Bug fix: -hide hfsplus and -as mkisofs -hide-hfsplus had no effect.
            Thanks to Davy Ho.
+* Bug fix: ./configure did not abort if libburn.h or libisofs.h were missing
+* New command -move
 * New -as mkisofs options -eltorito-id , -eltorito-selcrit
 
 
