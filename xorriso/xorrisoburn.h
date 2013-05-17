@@ -18,8 +18,8 @@
 /* The minimum version of libisoburn to be used with this version of xorriso
 */
 #define xorriso_libisoburn_req_major  1
-#define xorriso_libisoburn_req_minor  2
-#define xorriso_libisoburn_req_micro  9
+#define xorriso_libisoburn_req_minor  3
+#define xorriso_libisoburn_req_micro  0
 
 
 struct SpotlisT;          /* List of intervals with different read qualities */

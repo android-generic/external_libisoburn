@@ -1,7 +1,7 @@
 \input texinfo @c -*-texinfo-*-
 @c %**start of header
 @setfilename xorrecord.info
-@settitle GNU xorrecord 1.2.9
+@settitle GNU xorrecord 1.3.0
 @c %**end of header
 @c
 @c man-ignore-lines begin
@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRECORD 1 "Version 1.2.9, Mar 18, 2013"
+@c man .TH XORRECORD 1 "Version 1.3.0, May 17, 2013"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -76,7 +76,7 @@ Permission is granted to distrubute this text freely.
 @end copying
 @c man-ignore-lines end
 @titlepage
-@title Manual of GNU xorriso personality xorrecord 1.2.9
+@title Manual of GNU xorriso personality xorrecord 1.3.0
 @author Thomas Schmitt
 @page
 @vskip 0pt plus 1filll
@@ -85,7 +85,7 @@ Permission is granted to distrubute this text freely.
 @contents
 @ifnottex
 @node Top
-@top xorrecord 1.2.9
+@top xorrecord 1.3.0
 @c man-ignore-lines 1
 
 @c man .SH NAME
