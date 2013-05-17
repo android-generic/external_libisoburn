@@ -1,4 +1,4 @@
-SVN trunk (to become libisoburn-1.3.0.tar.gz or higher)
+libisoburn-1.3.0.tar.gz  Fri May 17 2013
 ===============================================================================
 * Bug fix: Disk paths with components '.' or '..' could be mistaken for
            directories.
@@ -14,7 +14,6 @@ SVN trunk (to become libisoburn-1.3.0.tar.gz or higher)
 * New -boot_image bootspec grub2_sparc_core=
 * New -as mkisofs options --grub2-mbr , --grub2-boot-info , --grub2-sparc-core
 * New -hardlinks mode "lsl_count" / "no_lsl_count"
-
 
 libisoburn-1.2.8.tar.gz  Mon Mar 18 2013
 ===============================================================================
