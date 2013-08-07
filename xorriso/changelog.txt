@@ -14875,17 +14875,74 @@ xorriso/xorrisofs.info
 xorriso/xorrisofs.1
 New -as mkisofs option --application_use
 
-2013.08.04.102419  [5120]
+2013.08.04.102418  [5120]
 xorriso/emulators.c
 Bug fix: -as mkisofs -help in dialog mode with pager did not end on request
 
-  []
+04 Aug 2013  [5121]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.1 - 2013.08.04.102419
+------------------------------------ cycle  - xorriso-1.3.1 - 2013.08.04.102418
+* New command -application_use and new -as mkisofs option --application_use
+
+
+07 Aug 2013  [5129]
+copy -m Branching for libisoburn release 1.3.2
+http://svn.libburnia-project.org/libisoburn/trunk
+http://svn.libburnia-project.org/libisoburn/branches/1.3.2
+
+2013.08.04.172325  [5123]
+xorriso/base_obj.c
+xorriso/text_io.c
+Changed default setting of -application_use from 0x00 to 0x20
+
+2013.08.07.110001 [5130]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Version leap to libisoburn-1.3.2
+
+  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-1.3.2 - 2013.08.07.110001
+* Bug fix: -find -exec "sort_weight" did not mark the image as having
+           pending changes
+* Bug fix: -backslash_codes "with_program_arguments" was interpreted too late
+* Bug fix: Missing or empty parameter with -dus was interpreted as "*" rather
+           than "."
+* Bug fix: readline history was spammed by -msg_op parsing and pipe loops
+* Bug fix: xorriso aborted on SIGCONT, SIGTSTP, SIGTTIN, SIGTTOU
+* Improved granularity of SCSI log time measurement, now with timestamp
+* New -pacifier behavior code "interval="
+* New -as mkisofs options --sort-weight-list and --sort-weight-patterns
+* New -format mode "without_spare" (for BD-RE)
+* New command -named_pipe_loop
+* New command -sh_style_result
+* New -msg_op opcodes "parse_silently" and "parse_bulk_silently"
 * New command -application_use and new -as mkisofs option --application_use
 
 
@@ -14895,7 +14952,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.1 - 
+------------------------------------ cycle  - xorriso-1.3.3 - 
 
   []
 ChangeLog
@@ -14903,7 +14960,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.1 - 
+------------------------------------ cycle  - xorriso-1.3.3 - 
 
 
 

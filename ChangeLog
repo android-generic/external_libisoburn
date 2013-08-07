@@ -1,4 +1,4 @@
-SVN trunk (to become libisoburn-1.3.2.tar.gz or higher)
+libisoburn-1.3.2.tar.gz  Wed Aug 07 2013
 ===============================================================================
 * Bug fix: -find -exec "sort_weight" did not mark the image as having
            pending changes
