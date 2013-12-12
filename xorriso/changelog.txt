@@ -15080,7 +15080,7 @@ Updated change log and web page
 * Bug fix: -as mkisofs option -log-file put the log file into the image
 * Bug fix: -cut_out did not add x-permission to r-permission of directory
 * New command -read_speed
-
+* libisofs: Default sort weight of El Torito boot images is now 2.
 
 2013.10.14.140028  [5165]
 xorriso/opts_p_z.c
@@ -15129,13 +15129,13 @@ Avoiding to list pairs of the same speed with -list_speeds
 xorriso/drive_mgt.c
 Bug fix: -blank force:... failed on appendable or closed media
 
-  []
+11 Nov 2013  [5178]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.3 - 
+------------------------------------ cycle  - xorriso-1.3.3 - 2013.11.10.163500
 * Bug fix: Command -zisofs did not accept all options emitted by -status -zisofs
 * Bug fix: libburn: Drive error reports were ignored during blanking and
                     formatting
@@ -15145,6 +15145,80 @@ Updated change log and web page
 * New -close mode "as_needed", new -as cdrecord option --multi_if_possible
 
 
+2013.11.15.095611  [5181]
+xorriso/opts_a_c.c
+Removed an obsolete variable
+
+15 Nov 2013  [5183]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Mentioned built-in limits for minimum and maximum speed
+
+2013.11.17.120422  [5186]
+libisoburn/burn_wrap.c
+Releasing loaded ISO image data when no longer needed
+
+------------------------------------ cycle  - xorriso-1.3.3 - 2013.11.17.120422
+
+
+2013.11.18.140456  [5188]
+xorriso/text_io.c
+Reacted on warning about unused variable if no readline is enabled
+
+------------------------------------ cycle  - xorriso-1.3.3 - 2013.11.26.123204
+* libisofs: Encoding HFS+ names in UTF-16 rather than UCS-2.
+
+
+2013.11.27.094951  [5190]
+xorriso/parse_exec.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -alter_date types: a-c , m-c , b-c , c
+
+01 Dec 2013  [5191]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Defined the term LBA in man xorriso
+
+12 Dec 2013  [5196]
+svn copy -m Branching for libisoburn release 1.3.4
+ http://svn.libburnia-project.org/libisoburn/trunk
+ http://svn.libburnia-project.org/libisoburn/branches/1.3.4
+
+2013.12.12.103001  [5197]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Version leap to libisoburn-1.3.4
+
+  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-1.3.4 - 2013.12.12.103001
+
   []
 ChangeLog
 xorriso/xorriso_eng.html
@@ -15152,6 +15226,8 @@ xorriso/changelog.txt
 Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.3.3 - 
+* New -alter_date types: a-c , m-c , b-c , c
+
 
   []
 ChangeLog
@@ -15185,29 +15261,39 @@ Important: When adding a public API function then add its name to file
 >>> ??? Adjust partition tables after add-on session with
         -boot_image any keep ?
 
-------
+>>> ??? UTF-16 rather than UCS-2 for Joliet ?
+    >>> ??? compare UCS-2 result with UTF-16 result and warn if it differs ?
 
->>> ignore mkisofs option -floppy-boot
+-------------
 
-------
+>>> Have an AAIP pointer from any type of file to a (hidden ?) directory
+    which represents Solaris openat(O_XATTR)  
 
->> Klingt nach einem Memoryleak. Wie sieht denn Dein Kommando
->> nun aus ? (Gekuerzte Version mit 3 mal -commit wuerde reichen.)
->
-> xorriso -outdev '/dev/sr0' -blank deformat_quickest -gid 0 -joliet
-on -padding 0 -speed 1 -uid 0 -volid '2013_09_14_21_44' -md5 all -map
-'/tmp/test.txt' '/test.txt' -- -chmod_r a+r,go-w,u+w / -- -find /
--type d -exec chmod a+x -- -commit -check_md5_r SORRY / -- -outdev
-'/dev/sr0' -map '/tmp/test.txt' '/test.txt' -- -chmod_r a+r,go-w,u+w
-/ -- -find / -type d -exec chmod a+x -- -commit -check_md5_r SORRY /
--- -close on -outdev '/dev/sr0' -map '/tmp/test.txt' '/test.txt' --
--chmod_r a+r,go-w,u+w / -- -find / -type d -exec chmod a+x -- -commit
--check_md5_r SORRY / -- -eject out -outdev '/dev/sr0'
->
-> Am Ende des 3. Schreibvorganges werden bei mir etwa 11400 KiB
-belegt.
->
---- Memory grows for me too. But valgrind does not find any leak.
+  >>> -map and -extract O_XATTR attributes on Solaris
+     man 2 openat:
+     O_XATTR
+
+         If set in openat(), a relative path argument  is  inter-
+         preted  as  a  reference to an extended attribute of the
+         file associated with the supplied file descriptor.  This
+         flag  therefore  requires the presence of a legal fildes
+         argument. If set in open(), the implied file  descriptor
+         is  that  for  the  current  working directory. Extended
+         attributes must be referenced with a relative path; pro-
+         viding  an absolute path results in a normal file refer-
+         ence.
+     
+     man 5 fsattr:
+     The set of existing attributes can  be  browsed  by  calling
+     openat() with "." as the file name and the O_XATTR flag set,
+     resulting in a file descriptor for the attribute  directory.
+     The  list  of attributes is obtained by calls to getdents(2)
+     on the returned file descriptor.
+
+
+  >>> create O_XATTR attributes in ISO from normal directory
+
+  >>> extract O_XATTR attributes in ISO to normal directory
 
 
 -----------------
@@ -15293,9 +15379,6 @@ valgrind --leak-check=full \
       /mnt
 
 ----------------------------------------------------- Vladimir
-
-- Implement Vladimir's UCS-2 to UTF-16BE patch:
-  post/cdrskin/B20522_utf16.diff
 
 - Multi-Session
   >>> hfsplus.c has no protection against 32 bit rollover due to block
@@ -15481,12 +15564,6 @@ That "allow" gets changed from "to do something" to "for [doing] something".
 - Make Debian test machine ready for cppcheck and add it to release procedure
 
 - ? Allow to adjust maximum path length
-
-- Is libisofs rockridge.c safe for >250 chars in all cases ?
-  Can NM be entirely in Continuation Area ?
-  - It should be safe. The free SUA before NM is larger than 10.
-    With untranslated_names=96: no long RR names are possible
-    With long_names : >= 254 - 34-37-1 - 5-5-44-26-20 = 82 
 
 - Is it possible to allow longer Rock Ridge names ?
   - need a loop to calc and to call rrip_add_NM()
