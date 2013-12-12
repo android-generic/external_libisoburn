@@ -15,7 +15,7 @@ images with Rock Ridge extensions.
 
 File: xorriso.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-GNU xorriso 1.3.3
+GNU xorriso 1.3.4
 *****************
 
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
@@ -5222,6 +5222,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * iso_rr_path, _definition:              Insert.              (line   7)
 * Jigdo Template Extraction, -jigdo:     Jigdo.               (line  33)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
+* LBA, _definition:                      Drives.              (line  17)
 * List delimiter, _definition:           Processing.          (line   9)
 * MBR, _definition:                      Extras.              (line  26)
 * MBR, set, -boot_image system_area=:    Bootable.            (line 126)
