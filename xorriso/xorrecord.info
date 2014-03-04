@@ -8,14 +8,14 @@ END-INFO-DIR-ENTRY
    xorrecord -  Emulation of CD/DVD/BD program cdrecord by program
 xorriso
 
-   Copyright (C) 2011 - 2013 Thomas Schmitt
+   Copyright (C) 2011 - 2014 Thomas Schmitt
 
      Permission is granted to distrubute this text freely.
 
 
 File: xorrecord.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrecord 1.3.5
+xorrecord 1.3.6
 ***************
 
 xorrecord -  Emulation of CD/DVD/BD program cdrecord by program xorriso
@@ -102,8 +102,8 @@ File: xorrecord.info,  Node: Drive,  Next: Xorriso,  Prev: Standards,  Up: Top
 The drives, CD, DVD, or BD burners, are accessed via file addresses
 which are specific to libburn and the operating system. Those addresses
 get listed by a run of `xorrecord --devices' or `xorriso -device_links'.
-On GNU/Linux and FreeBSD, the user needs rw-permission for the device
-file.  On Solaris, the user needs r-permission and privilege
+On GNU/Linux, FreeBSD, and NetBSD, the user needs rw-permission for the
+device file.  On Solaris, the user needs r-permission and privilege
 "sys_devices", which is usually gained by running `xorrecord' via
 command pfexec.
 These permissions resp. privileges are needed already for listing a
@@ -178,6 +178,7 @@ dev=drive_address
      Set the libburn address of the drive to be used.
      E.g. on GNU/Linux: dev=/dev/sr0
      E.g. on FreeBSD: dev=/dev/cd0
+     E.g. on NetBSD: dev=/dev/rcd0d
      E.g. on Solaris: dev=/dev/rdsk/c2t2d0s2
      See also above "Drive preparation and addressing".
      The medium in the drive should not be mounted or be otherwise in
@@ -809,7 +810,7 @@ for libburnia-project.org
 10.2 Copyright
 ==============
 
-Copyright (c) 2011 - 2013 Thomas Schmitt
+Copyright (c) 2011 - 2014 Thomas Schmitt
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make
 use of the license to derive modified versions of xorriso then you are
@@ -946,28 +947,28 @@ Node: Top401
 Node: Overview1111
 Node: Standards1685
 Node: Drive3837
-Node: Xorriso5161
-Node: Options5872
-Node: DriveAddr6240
-Node: Inquire7566
-Node: SetBurn10436
-Node: Verbous20736
-Node: NonCdrecord22286
-Node: Examples25831
-Node: ExDevices26492
-Node: ExMedium26710
-Node: ExBlank26973
-Node: ExFormat27194
-Node: ExDeformat27708
-Node: ExIsoSingle27975
-Node: ExIsoMulti28259
-Node: ExIsoFly29865
-Node: ExAfio30528
-Node: Files31509
-Node: Seealso32056
-Node: Bugreport32421
-Node: Legal33002
-Node: CommandIdx33929
-Node: ConceptIdx37061
+Node: Xorriso5170
+Node: Options5881
+Node: DriveAddr6249
+Node: Inquire7611
+Node: SetBurn10481
+Node: Verbous20781
+Node: NonCdrecord22331
+Node: Examples25876
+Node: ExDevices26537
+Node: ExMedium26755
+Node: ExBlank27018
+Node: ExFormat27239
+Node: ExDeformat27753
+Node: ExIsoSingle28020
+Node: ExIsoMulti28304
+Node: ExIsoFly29910
+Node: ExAfio30573
+Node: Files31554
+Node: Seealso32101
+Node: Bugreport32466
+Node: Legal33047
+Node: CommandIdx33974
+Node: ConceptIdx37106
 
 End Tag Table
