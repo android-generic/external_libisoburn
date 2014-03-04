@@ -15483,23 +15483,112 @@ Mentioned support for NetBSD
 xorriso/iso_img.c
 Corrected a bug introduced with rev 5240
 
-27 Feb 2014  []
+27 Feb 2014  [5256]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.5 - 
+------------------------------------ cycle  - xorriso-1.3.5 - 2014.02.27.091053
 * libburn: New system adapter for NetBSD
 
 
+2014.03.02.102010  [5257]
+xorriso/iso_img.c
+Made -status -boot_image more verbous about the pending boot image definition
+
+2014.03.03.202815  [5299]
+xorriso/opts_d_h.c
+xorriso/emulators.c
+xorriso/iso_img.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Temporarily disabled the unfinished HP-PA PALO bootability preparations
+
+04 Mar 2014  [5264]
+svn copy -m Branching for libisoburn release 1.3.6
+ http://svn.libburnia-project.org/libisoburn/trunk
+ http://svn.libburnia-project.org/libisoburn/branches/1.3.4
+
+2014.03.04.113001  [5265]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Version leap to libisoburn-1.3.6
+
+04 Mar 2014  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-1.3.6 - 
+
+
+  []
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Version leap to libisoburn-1.3.7
+
+  []
+svn move -m Promoted branch to tag
+ http://svn.libburnia-project.org/libisoburn/branches/1.3.6
+ http://svn.libburnia-project.org/libisoburn/tags/1.3.6
+
+  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+------------------------------------ cycle  - xorriso-1.3.7 - 
+
   []
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.5 - 
+------------------------------------ cycle  - xorriso-1.3.7 - 
 
   []
 ChangeLog
@@ -15507,7 +15596,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.3.5 - 
+------------------------------------ cycle  - xorriso-1.3.7 - 
 
 
 
@@ -15526,7 +15615,7 @@ Important: When adding a public API function then add its name to file
     >>> Explore ACL and xattr
         >>> not supported ?
 
->>> -status -boot_image does not show id_string
+>>> Review output sequence of -status for compliance with -list_arg_sorting
 
 
 >>> HP-PA PALO
