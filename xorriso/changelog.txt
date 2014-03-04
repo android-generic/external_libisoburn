@@ -15538,13 +15538,24 @@ xorriso/xorrecord.1
 xorriso/xorrecord.info
 Version leap to libisoburn-1.3.6
 
-04 Mar 2014  []
+04 Mar 2014  [5266]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
 
------------------------------------ release - xorriso-1.3.6 - 
+2014.03.04.120001  [5267]
+xorriso/drive_mgt.c
+Last minute regression fix: -list_speeds on non-BD drives used CD speed factor
 
+  []
+xorriso/changelog.txt
+Documented release timestamp
+
+----------------------------------- release - xorriso-1.3.6 - 2014.03.04.120001
+
+  []
+xorriso/drive_mgt.c
+Last minute regression fix: -list_speeds on non-BD drives used CD speed factor
 
   []
 configure.ac
