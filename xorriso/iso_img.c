@@ -418,7 +418,7 @@ int Xorriso_boot_item_status(struct XorrisO *xorriso, char *cat_path,
  no_defaults= flag & 1;
  line= xorriso->result_line;
 
- if(flag & 16) {
+ if((flag & 16) && bin_path[0] != 0) {
    /* Allow to concentrate boot options. */
    memset(zeros, 0, 28);
    if(memcmp(id_string, zeros, 28) == 0 &&
