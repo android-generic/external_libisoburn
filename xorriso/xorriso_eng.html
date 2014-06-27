@@ -202,7 +202,7 @@ libburnia SVN: frontend/xorriso-tcltk
 You will probably have to give it x-permission after download. Some browsers
 insist in adding &quot;.htm&quot; to the file name.
 <BR>
-Further you need xorriso >= 1.3.6, Tcl, Tk >= 8.4,
+Further you need xorriso >= 1.3.8, Tcl, Tk >= 8.4,
 Tcl/Tk package &quot;BWidget&quot;.
 </P>
 
@@ -508,21 +508,21 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-1.3.6.pl01.tar.gz">xorriso-1.3.6.pl01.tar.gz</A>
-(2410 KB).
+<DD><A HREF="xorriso-1.3.8.tar.gz">xorriso-1.3.8.tar.gz</A>
+(2450 KB).
 </DD>
-<DD>(Released 14 Mar 2014)</DD>
-<DD><A HREF="xorriso-1.3.6.pl01.tar.gz.sig">xorriso-1.3.6.pl01.tar.gz.sig</A></DD>
+<DD>(Released 28 Jun 2014)</DD>
+<DD><A HREF="xorriso-1.3.8.tar.gz.sig">xorriso-1.3.8.tar.gz.sig</A></DD>
 <DD>
 (detached GPG signature for verification by
-<KBD>gpg --verify xorriso-1.3.6.pl01.tar.gz.sig xorriso-1.3.6.pl01.tar.gz</KBD>
+<KBD>gpg --verify xorriso-1.3.8.tar.gz.sig xorriso-1.3.8.tar.gz</KBD>
 <BR>
 after <KBD>gpg --keyserver keys.gnupg.net --recv-keys ABC0A854</KBD>).
 </DD>
 <DD>
 Also on <A HREF="http://www.gnu.org/prep/ftp.html">
 mirrors of ftp://ftp.gnu.org/gnu/ </A>
-as xorriso/xorriso-1.3.6.pl01.tar.gz
+as xorriso/xorriso-1.3.8.tar.gz
 </DD>
 </DL>
 </DD>
@@ -559,13 +559,24 @@ describes the cdrecord emulation</DD>
 <HR>
 
 <P>
-Bug fixes towards previous stable version xorriso-1.3.4:
+Bug fixes towards previous stable version xorriso-1.3.6.pl01:
 <UL>
-<LI>Division by zero if HFS+ was combined with TOC emulation for overwritable media.</LI>
-<LI>-list_speeds did not work any more with old CD drives.
-Regression introduced by release 1.3.4</LI>
-<LI>-check_media marked untested sectors in sector map as valid</LI>
-<LI>Paths with symbolic links preceding ".." were not interpreted properly</LI>
+<LI>
+-boot_image grub2_mbr=  prevented -boot_image partition_table=on
+</LI>
+<LI>
+A final fsync(2) was performed with stdio drives,
+even if -stdio_sync was set to "off".
+</LI>
+<LI>
+-boot_image grub grub2_mbr= did not work (but -as mkisofs --grub2-mbr did work)
+</LI>
+<LI>
+Wrong stack usage caused SIGBUS on sparc when compiled by gcc -O2
+</LI>
+<LI>
+-blank force:all on DVD+RW had no effect
+</LI>
 <!--
 <LI>- none -</LI>
 -->
@@ -573,25 +584,16 @@ Regression introduced by release 1.3.4</LI>
 </P>
 
 <P>
-Bug fixes in xorriso-1.3.6.pl01 towards xorriso-1.3.6:
+Enhancements towards previous stable version xorriso-1.3.6.pl01:
 <UL>
-<LI>Command -status produced FAILURE event if no drive was acquired.
-    Regression introduced by release 1.3.6</LI>
-<LI>Compilation warning for unsupported systems mutated into an error.
-    Regression introduced by release 1.3.6</LI>
-<LI>CD TAO with add-on sessions could cause a buffer overrun.
-    Introduced 7 years ago by release 0.3.2.</LI>
-</UL>
-</P>
-<!--
--->
-
-<P>
-Enhancements towards previous stable version xorriso-1.3.4:
-<UL>
-<LI>New -compliance rule joliet_utf16, new -as mkisofs option -joliet-utf16</LI>
-<LI>New -find test -bad_outname, new -find action print_outname</LI>
-<LI>New capability to operate optical drives and media on NetBSD</LI>
+<LI>New bootspecs hppa_*, new -as mkisofs options -hppa-* for HP-PA via PALO
+</LI>
+<LI>New -find pseudo tests -use_pattern , -or_use_pattern</LI>
+<LI>New -find action report_sections</LI>
+<LI>New command -concat</LI>
+<LI>New commands -report_system_area and -report_el_torito</LI>
+<LI>Enabled use of libedit as alternative to libreadline</LI>
+<LI>Enabled recording and restoring of extattr on NetBSD</LI>
 <!--
 <LI>- none -</LI>
 -->
@@ -614,16 +616,16 @@ libburnia project and the legal intentions of
 <A HREF="http://www.fsf.org/"> FSF </A> match completely.
 </DT>
 <DD>&nbsp;</DD>
-<DT>libburn-1.3.6</DT>
+<DT>libburn-1.3.8</DT>
 <DD>reads and writes data from and to CD, DVD, BD.</DD>
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-1.3.6</DT>
+<DT>libisofs-1.3.8</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
 from team of libburnia-project.org. HFS+ code by Vladimir Serbinenko.)</DD>
-<DT>libisoburn-1.3.6</DT>
+<DT>libisoburn-1.3.8</DT>
 <DD>coordinates libburn and libisofs, emulates multi-session where needed,
 and hosts the original source code of program xorriso.</DD>
 <DD>It provides the complete functionality of xorriso via
@@ -644,39 +646,18 @@ cdrecord and mkisofs.</DT>
 
 <P>
 <DL>
-<DT><H3>Development snapshot, version 1.3.7 :</H3></DT>
-<DD>Bug fixes towards xorriso-1.3.6.pl01:
+<DT><H3>Development snapshot, version 1.3.9 :</H3></DT>
+<DD>Bug fixes towards xorriso-1.3.8:
 <UL>
-<LI>
--boot_image grub2_mbr=  prevented -boot_image partition_table=on
-</LI>
-<LI>
-A final fsync(2) was performed with stdio drives,
-even if -stdio_sync was set to "off".
-</LI>
-<LI>
--boot_image grub grub2_mbr= did not work (but -as mkisofs --grub2-mbr did work)
-</LI>
-<LI>
-Wrong stack usage caused SIGBUS on sparc when compiled by gcc -O2
-</LI>
-<LI>
--blank force:all on DVD+RW had no effect
-</LI>
+<LI>- none yet -</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
 </UL>
 </DD>
-<DD>Enhancements towards stable version 1.3.6:
+<DD>Enhancements towards stable version 1.3.8:
 <UL>
-<LI>New bootspecs hppa_*, new -as mkisofs options -hppa-* for HP-PA via PALO
-</LI>
-<LI>New -find pseudo tests -use_pattern , -or_use_pattern</LI>
-<LI>New -find action report_sections</LI>
-<LI>New command -concat</LI>
-<LI>New commands -report_system_area and -report_el_torito</LI>
-<LI>Enabled use of libedit as alternative to libreadline</LI>
+<LI>- none yet -</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -686,13 +667,13 @@ Wrong stack usage caused SIGBUS on sparc when compiled by gcc -O2
 
 
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 1.3.7</A>
-<DD><A HREF="xorriso_help_devel">xorriso-1.3.7 -help</A></DD>
-<DD><A HREF="xorrisofs_help_devel">xorriso-1.3.7 -as mkisofs -help</A></DD>
-<DD><A HREF="xorrecord_help_devel">xorriso-1.3.7 -as cdrecord -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 1.3.7)</A></DD>
-<DD><A HREF="man_1_xorrisofs_devel.html">man xorrisofs (as of 1.3.7)</A></DD>
-<DD><A HREF="man_1_xorrecord_devel.html">man xorrecord (as of 1.3.7)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 1.3.9</A>
+<DD><A HREF="xorriso_help_devel">xorriso-1.3.9 -help</A></DD>
+<DD><A HREF="xorrisofs_help_devel">xorriso-1.3.9 -as mkisofs -help</A></DD>
+<DD><A HREF="xorrecord_help_devel">xorriso-1.3.9 -as cdrecord -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 1.3.9)</A></DD>
+<DD><A HREF="man_1_xorrisofs_devel.html">man xorrisofs (as of 1.3.9)</A></DD>
+<DD><A HREF="man_1_xorrecord_devel.html">man xorrecord (as of 1.3.9)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -702,8 +683,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-1.3.7.tar.gz">xorriso-1.3.7.tar.gz</A>
-(2410 KB).
+<A HREF="xorriso-1.3.9.tar.gz">xorriso-1.3.9.tar.gz</A>
+(2450 KB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of
