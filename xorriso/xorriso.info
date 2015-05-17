@@ -8,14 +8,14 @@ END-INFO-DIR-ENTRY
    xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
 images with Rock Ridge extensions.
 
-   Copyright (C) 2007 - 2014 Thomas Schmitt
+   Copyright (C) 2007 - 2015 Thomas Schmitt
 
      Permission is granted to distrubute this text freely.
 
 
 File: xorriso.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-GNU xorriso 1.3.9
+GNU xorriso 1.4.0
 *****************
 
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
@@ -5071,7 +5071,7 @@ for libburnia-project.org
 14.2 Copyright
 ==============
 
-Copyright (c) 2007 - 2014 Thomas Schmitt
+Copyright (c) 2007 - 2015 Thomas Schmitt
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of `xorriso'.  If you
 make use of the license to derive modified versions of `xorriso' then
