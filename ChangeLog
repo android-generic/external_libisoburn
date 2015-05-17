@@ -1,7 +1,14 @@
-SVN trunk (to become libisoburn-1.3.8 or higher)
+libisoburn-1.4.0.tar.gz  Sun May 17 2015
 ===============================================================================
 * Bug fix: -dev or -indev of medium with non-ISO data caused SIGSEGV by NULL
-
+* New API calls isoburn_igopt_set_appended_as_gpt(),
+                isoburn_igopt_get_appended_as_gpt()
+* New API call isoburn_igopt_set_part_flag() and libisofs interval reader flags
+* New -find action "show_stream_id"
+* Optional libisofs interval reader with -append_partition and System Area
+* New -boot_image bootspec "appended_part_as=",
+  new -as mkisofs option -appended_part_as_gpt
+* New -report_system_area formats "cmd" and "as_mkisofs"
 
 libisoburn-1.3.8.tar.gz  Sat Jun 28 2014
 ===============================================================================
