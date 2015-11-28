@@ -19,7 +19,7 @@
 # And, well, a graphical widget set would be nice.
 
 
-set own_version "1.4.1"
+set own_version "1.4.2"
 
 # Minimum version of xorriso to be used as backend process.
 # Older versions of xorriso do not offer commands -msg_op and -launch_frontend
