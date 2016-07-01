@@ -14,7 +14,7 @@ END-INFO-DIR-ENTRY
 
 File: xorrisofs.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrisofs 1.4.3
+xorrisofs 1.4.4
 ***************
 
 xorrisofs - Emulation of ISO 9660 program mkisofs by program xorriso
@@ -520,7 +520,7 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      the ISO 9660 file objects.  The multi-session capabilities of
      'xorrisofs' depend much on the naming fidelity of Rock Ridge.  So
      it is strongly discouraged to disable it by this option, except for
-     the special use case to revoke the effect of -r by : --norock -R
+     the special use case to revoke the effect of -r by: --norock -R
 -file_name_limit number
      Set the maximum permissible length for file names in the range of
      64 to 255.  Path components which are longer than the given number
@@ -2269,26 +2269,26 @@ Node: SetInsert9753
 Node: SetProduct14162
 Node: SetCompl19338
 Node: SetExtras21930
-Node: SetHide31652
-Node: ImageId32956
-Node: Bootable37127
-Node: SystemArea42295
-Node: Charset58000
-Node: Jigdo59025
-Node: Miscellaneous63302
-Node: Examples64947
-Node: ExSimple65441
-Node: ExGraft65924
-Node: ExMkisofs67224
-Node: ExGrowisofs68490
-Node: ExIncBackup69680
-Node: ExIncBckAcc72841
-Node: ExBootable74530
-Node: Files78712
-Node: Seealso79807
-Node: Bugreport80456
-Node: Legal81047
-Node: CommandIdx81944
-Node: ConceptIdx97236
+Node: SetHide31651
+Node: ImageId32955
+Node: Bootable37126
+Node: SystemArea42294
+Node: Charset57999
+Node: Jigdo59024
+Node: Miscellaneous63301
+Node: Examples64946
+Node: ExSimple65440
+Node: ExGraft65923
+Node: ExMkisofs67223
+Node: ExGrowisofs68489
+Node: ExIncBackup69679
+Node: ExIncBckAcc72840
+Node: ExBootable74529
+Node: Files78711
+Node: Seealso79806
+Node: Bugreport80455
+Node: Legal81046
+Node: CommandIdx81943
+Node: ConceptIdx97235
 
 End Tag Table

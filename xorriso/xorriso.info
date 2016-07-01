@@ -15,7 +15,7 @@ END-INFO-DIR-ENTRY
 
 File: xorriso.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-GNU xorriso 1.4.3
+GNU xorriso 1.4.4
 *****************
 
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
@@ -646,7 +646,7 @@ acquire the drive.
      So for simultaneous burn runs on modern GNU/Linux it is advisable
      to perform -scsi_dev_family "sg" before any -dev, -indev, or
      -outdev.  The drive addresses may then well be given as /dev/sr*
-     but will nevertheless get used as /dev/sg*.
+     but will nevertheless get used as the matching /dev/sg*.
      If you decide so, consider to put the command into a global startup
      file like /etc/opt/xorriso/rc.
 -grow_blindly "off"|predicted_nwa
@@ -5646,48 +5646,48 @@ Node: Dialog23628
 Node: Commands25317
 Node: ArgSort26994
 Node: AqDrive28488
-Node: Loading32589
-Node: Insert52696
-Node: SetInsert63280
-Node: Manip72599
-Node: CmdFind82382
-Node: Filter100685
-Node: Writing105307
-Node: SetWrite115464
-Node: Bootable138508
-Node: Jigdo162302
-Node: Charset166561
-Node: Exception169888
-Node: DialogCtl176017
-Node: Inquiry178619
-Node: Navigate187069
-Node: Verify195364
-Node: Restore205241
-Node: Emulation213854
-Node: Scripting224264
-Node: Frontend232046
-Node: Examples241681
-Node: ExDevices242859
-Node: ExCreate243520
-Node: ExDialog244820
-Node: ExGrowing246091
-Node: ExModifying246900
-Node: ExBootable247410
-Node: ExCharset247965
-Node: ExPseudo248861
-Node: ExCdrecord249788
-Node: ExMkisofs250108
-Node: ExGrowisofs251465
-Node: ExException252619
-Node: ExTime253077
-Node: ExIncBackup253535
-Node: ExRestore257561
-Node: ExRecovery258507
-Node: Files259079
-Node: Seealso260413
-Node: Bugreport261128
-Node: Legal261719
-Node: CommandIdx262731
-Node: ConceptIdx279846
+Node: Loading32602
+Node: Insert52709
+Node: SetInsert63293
+Node: Manip72612
+Node: CmdFind82395
+Node: Filter100698
+Node: Writing105320
+Node: SetWrite115477
+Node: Bootable138521
+Node: Jigdo162315
+Node: Charset166574
+Node: Exception169901
+Node: DialogCtl176030
+Node: Inquiry178632
+Node: Navigate187082
+Node: Verify195377
+Node: Restore205254
+Node: Emulation213867
+Node: Scripting224277
+Node: Frontend232059
+Node: Examples241694
+Node: ExDevices242872
+Node: ExCreate243533
+Node: ExDialog244833
+Node: ExGrowing246104
+Node: ExModifying246913
+Node: ExBootable247423
+Node: ExCharset247978
+Node: ExPseudo248874
+Node: ExCdrecord249801
+Node: ExMkisofs250121
+Node: ExGrowisofs251478
+Node: ExException252632
+Node: ExTime253090
+Node: ExIncBackup253548
+Node: ExRestore257574
+Node: ExRecovery258520
+Node: Files259092
+Node: Seealso260426
+Node: Bugreport261141
+Node: Legal261732
+Node: CommandIdx262744
+Node: ConceptIdx279859
 
 End Tag Table
