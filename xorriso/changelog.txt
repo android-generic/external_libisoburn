@@ -19802,7 +19802,7 @@ ChangeLog
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.5.3 - 2021.01.30.200107
+------------------------------------ cycle  - xorriso-1.5.5 - 2021.01.30.200107
 
 
 2021.02.01.174513  [9fe4c4d]
@@ -19811,7 +19811,7 @@ xorriso/changelog.txt
 xorriso/xorriso_timestamp.h
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.5.3 - 2021.02.01.174513
+------------------------------------ cycle  - xorriso-1.5.5 - 2021.02.01.174513
 * Bug fix in libisofs:
   Large amounts of AAIP data or many long file names could cause with
   zisofs an unreadable filesystem after the warning "Calculated and
@@ -19822,7 +19822,7 @@ xorriso/changelog.txt
 xorriso/xorriso_timestamp.h
 Updated change log
 
------------------------------------- cycle  - xorriso-1.5.3 - 2021.02.03.115443
+------------------------------------ cycle  - xorriso-1.5.5 - 2021.02.03.115443
 Heuristic correction of bug fix in021.02.01.174513 which led to contrary
 miscalculations.
 As of 06 Feb 2021 the reason for the need of this bug fix has been found.
@@ -20437,7 +20437,7 @@ xorriso-dd-target/xorriso-dd-target.sig
 test/merge_debian_isos.sig
 Updated xorriso-dd-target.sig and merge_debian_isos.sig
 
-  []
+07 Jun 2023  [919c823]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
@@ -20484,6 +20484,45 @@ Documented changes and release timestamp
 * Allowed lseekable device files with -cut_out.
   Proof-of-concept by Ivan Shmakov on bugs.debian.org. (Closes: #1010098)
 
+
+2023.06.07.200919  [5a869b1]
+configure.ac
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso-dd-target/xorriso-dd-target
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+xorriso/xorriso-tcltk.texi
+xorriso/xorriso-tcltk.1
+xorriso/xorriso-tcltk.info
+xorriso-dd-target/xorriso-dd-target.texi
+xorriso-dd-target/xorriso-dd-target.1
+xorriso-dd-target/xorriso-dd-target.info
+test/merge_debian_isos.texi
+test/merge_debian_isos.1
+test/merge_debian_isos.info
+Version leap to libisoburn-1.5.7
+
+07 Jun 2023  []
+ChangeLog
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.7 - 2023.06.07.200919
 
   []
 ChangeLog

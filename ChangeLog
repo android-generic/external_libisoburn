@@ -1,3 +1,9 @@
+git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
+(to become libisoburn-1.5.8 or higher)
+===============================================================================
+- no novelties yet -
+
+
 libisoburn-1.5.6.tar.gz  Wed Jun 07 2023
 ===============================================================================
 * Bug fix: False -status failure with -boot_image --interval:appended_partition
