@@ -15,7 +15,7 @@
 # announces.
 
 xdt_print_version() {
-  echo "xorriso-dd-target , version 1.5.6 , 2023.06.07.180001"
+  echo "xorriso-dd-target , version 1.5.7 , 2023.06.07.200919"
 }
 
 

@@ -14,7 +14,7 @@ END-INFO-DIR-ENTRY
 
 File: xorrisofs.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrisofs 1.5.6
+xorrisofs 1.5.7
 ***************
 
 xorrisofs - Emulation of ISO 9660 program mkisofs by program xorriso

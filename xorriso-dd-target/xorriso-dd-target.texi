@@ -1,7 +1,7 @@
 \input texinfo @c -*-texinfo-*-
 @c %**start of header
 @setfilename xorriso-dd-target.info
-@settitle GNU xorriso-dd-target 1.5.6
+@settitle GNU xorriso-dd-target 1.5.7
 @c %**end of header
 @c
 @c man-ignore-lines begin
@@ -48,7 +48,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO-DD-TARGET 1 "Version 1.5.6, Jun 07, 2023"
+@c man .TH XORRISO-DD-TARGET 1 "Version 1.5.7, Jun 07, 2023"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -74,7 +74,7 @@ Permission is granted to distribute this text freely.
 @end copying
 @c man-ignore-lines end
 @titlepage
-@title Manual of GNU xorriso companion xorriso-dd-target 1.5.6
+@title Manual of GNU xorriso companion xorriso-dd-target 1.5.7
 @author Thomas Schmitt
 @page
 @vskip 0pt plus 1filll
@@ -83,7 +83,7 @@ Permission is granted to distribute this text freely.
 @contents
 @ifnottex
 @node Top
-@top xorriso-dd-target 1.5.6
+@top xorriso-dd-target 1.5.7
 @c man-ignore-lines 1
 
 @c man .SH NAME
