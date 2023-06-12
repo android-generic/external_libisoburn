@@ -20517,12 +20517,27 @@ test/merge_debian_isos.1
 test/merge_debian_isos.info
 Version leap to libisoburn-1.5.7
 
-07 Jun 2023  []
+07 Jun 2023  [a22f6b8]
 ChangeLog
 xorriso/changelog.txt
 Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.5.7 - 2023.06.07.200919
+
+------------------------------ release - xorriso-1.5.6.pl01 - 2023.06.12.080001
+* Bug fix: On non-GNU/Linux systems ssize_t was not defined in libisofs file
+           rockridge.h . Report and fix proposal by Rui Chen.
+
+------------------------------------ cycle  - xorriso-1.5.7 - 2023.06.12.125306
+* Bug fix: On non-GNU/Linux systems ssize_t was not defined in libisofs file
+           rockridge.h . Report and fix proposal by Rui Chen.
+
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
 
   []
 ChangeLog

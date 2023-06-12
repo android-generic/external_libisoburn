@@ -507,23 +507,23 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-1.5.6.tar.gz">xorriso-1.5.6.tar.gz</A>
+<DD><A HREF="xorriso-1.5.6.pl01.tar.gz">xorriso-1.5.6.pl01.tar.gz</A>
 (2780 KiB).
 </DD>
-<DD>(Released 07 Jun 2023)</DD>
-<DD><A HREF="xorriso-1.5.6.tar.gz.sig">xorriso-1.5.6.tar.gz.sig</A></DD>
+<DD>(Released 12 Jun 2023)</DD>
+<DD><A HREF="xorriso-1.5.6.pl01.tar.gz.sig">xorriso-1.5.6.pl01.tar.gz.sig</A></DD>
 <DD>
 (detached GPG signature for verification by either
 <BR>
 <KBD>wget https://ftp.gnu.org/gnu/gnu-keyring.gpg</KBD>
 <BR>
-<KBD>gpg --with-fingerprint --keyring ./gnu-keyring.gpg --verify xorriso-1.5.6.tar.gz.sig</KBD>
+<KBD>gpg --with-fingerprint --keyring ./gnu-keyring.gpg --verify xorriso-1.5.6.pl01.tar.gz.sig</KBD>
 <BR>
 or
 <BR>
 <KBD>gpg --keyserver keyserver.ubuntu.com --recv-keys ABC0A854</KBD>
 <BR>
-<KBD>gpg --with-fingerprint --verify xorriso-1.5.6.tar.gz.sig</KBD>
+<KBD>gpg --with-fingerprint --verify xorriso-1.5.6.pl01.tar.gz.sig</KBD>
 <BR>
 Both should confirm
 <BR>
@@ -538,7 +538,7 @@ Primary key fingerprint: 44BC 9FD0 D688 EB00 7C4D  D029 E9CB DFC0 ABC0 A854
 <DD>
 Also on <A HREF="http://www.gnu.org/prep/ftp.html">
 mirrors of ftp://ftp.gnu.org/gnu/ </A>
-as xorriso/xorriso-1.5.6.tar.gz
+as xorriso/xorriso-1.5.6.pl01.tar.gz
 </DD>
 </DL>
 </DD>
@@ -625,6 +625,16 @@ unrecognized content (pseudo-closed)
 <!--
 <LI>- none -</LI>
 -->
+</UL>
+</P>
+
+<P>
+Bug fixes towards deprecated version xorriso-1.5.6:
+<UL>
+<LI>
+On non-GNU/Linux systems ssize_t was not defined in libisofs file
+rockridge.h . Report and fix proposal by Rui Chen.
+</LI>
 </UL>
 </P>
 
@@ -716,7 +726,10 @@ cdrecord and mkisofs.</DT>
 <DT><H3>Development snapshot, version 1.5.7 :</H3></DT>
 <DD>Bug fixes towards stable version 1.5.6:
 <UL>
-<LI>- none yet -</LI>
+<LI>
+On non-GNU/Linux systems ssize_t was not defined in libisofs file
+rockridge.h . Report and fix proposal by Rui Chen.
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
