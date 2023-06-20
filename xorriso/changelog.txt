@@ -20525,6 +20525,9 @@ Updated change log and web page
 ------------------------------------ cycle  - xorriso-1.5.7 - 2023.06.07.200919
 
 ------------------------------ release - xorriso-1.5.6.pl01 - 2023.06.12.080001
+(A failed attempt to create a tarball with a fixed libisofs/rockridge.h)
+
+------------------------------ release - xorriso-1.5.6.pl02 - 2023.06.14.170001
 * Bug fix: On non-GNU/Linux systems ssize_t was not defined in libisofs file
            rockridge.h . Report and fix proposal by Rui Chen.
 
@@ -20532,7 +20535,12 @@ Updated change log and web page
 * Bug fix: On non-GNU/Linux systems ssize_t was not defined in libisofs file
            rockridge.h . Report and fix proposal by Rui Chen.
 
-  []
+12 Jun 2023  [1807f04]
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+20 Jun 2023  []
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt

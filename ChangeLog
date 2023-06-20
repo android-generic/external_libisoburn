@@ -3,6 +3,14 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 ===============================================================================
 - no novelties yet -
 
+GNU xorriso-1.5.6.pl02.tar.gz  Wed Jun 14 2023
+===============================================================================
+* Bug fix: On non-GNU/Linux systems ssize_t was not defined in libisofs file
+           rockridge.h . Report and fix proposal by Rui Chen.
+
+GNU xorriso-1.5.6.pl01.tar.gz  Mon Jun 12 2023
+===============================================================================
+(A failed attempt to create a tarball with a fixed libisofs/rockridge.h)
 
 libisoburn-1.5.6.tar.gz  Wed Jun 07 2023
 ===============================================================================
