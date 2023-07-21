@@ -34,7 +34,7 @@ char *Ftypetxt(mode_t st_mode, int flag);
 /* @param flag bit0=with year and seconds
                bit1=timestamp format YYYY.MM.DD.hhmmss
 */
-char *Ftimetxt(time_t t, char timetext[40], int flag);
+char *Ftimetxt(time_t t, char *timetext, int flag);
 
 int System_uname(char **sysname, char **release, char **version, 
                  char **machine, int flag);

@@ -33,7 +33,7 @@
 #define SfileadrL 4096
 
 
-int Sfile_str(char target[SfileadrL], char *source, int flag); 
+int Sfile_str(char *target, char *source, int flag); 
  
 double Sfile_microtime(int flag);
   

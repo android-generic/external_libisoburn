@@ -833,7 +833,7 @@ int Sfile_make_argv(char *progname, char *line, int *argc, char ***argv,
 
 
 /* @param flag bit0= append */
-int Sfile_str(char target[SfileadrL], char *source, int flag)
+int Sfile_str(char *target, char *source, int flag)
 {
  int l;
 
