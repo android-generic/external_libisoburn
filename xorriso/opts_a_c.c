@@ -827,6 +827,7 @@ treatment_patch:;
    sprintf(xorriso->result_line, "------------------------------------\n");
    Xorriso_result(xorriso, 0);
    Xorriso_status(xorriso, "-boot_image", NULL, 0);
+   Xorriso_status(xorriso, "-append_partition", NULL, 0);
    sprintf(xorriso->result_line, "------------------------------------\n");
    Xorriso_result(xorriso, 0);
 
