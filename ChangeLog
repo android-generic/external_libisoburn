@@ -1,7 +1,13 @@
 git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 (to become libisoburn-1.5.8 or higher)
 ===============================================================================
-- no novelties yet -
+* Bug fix: -boot_image and -append_partition were not perceived as image
+           manipulation which makes production of an ISO image worthwhile.
+           Thanks Cameron Seader.
+* New -append_partition pseudo partition_number "all" and
+  pseudo type_code "revoke"
+* New bit1 with API call Xorriso_change_is_pending() issues a note if
+  return is 0 and indev and outdev point to different drives
 
 GNU xorriso-1.5.6.pl02.tar.gz  Wed Jun 14 2023
 ===============================================================================
