@@ -236,6 +236,16 @@ File: xorrisofs.info,  Node: SetInsert,  Next: SetProduct,  Prev: Loading,  Up: 
      mark type can enclose the marks of the other type.  A trailing
      backslash \ outside quotations or an open quotation cause the next
      input line to be appended.
+-cut_out disk_path byte_offset byte_count iso_rr_path
+     Map a byte interval of a regular disk file or of a device file into
+     a regular file in the ISO image.  The file depicted by disk_path
+     has to support random read access.
+     byte_offset and byte_count may be plain numbers counting bytes, or
+     numbers with appended letter "d", "s", "k", "m", "g" to count disk
+     blocks (512 bytes), disc sectors (2048 bytes), KiB (1024 bytes),
+     MiB (1024 KiB), or GiB (1024 MiB).
+     E.g:
+     -cut_out bootable.iso 562s 18s /formerly_hidden_boot_image
 -f
 
      Resolve symbolic links on disk rather than storing them as symbolic
@@ -770,6 +780,18 @@ File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Opt
 -hide-hfsplus-list disk_path
      Perform -hide-hfsplus using each line out of file disk_path as
      argument disk_path_pattern.
+-hide_iso_path hide_state iso_rr_path
+     Prevent the name of the given file from showing up in the directory
+     trees of ISO 9660 and/or Joliet and/or HFS+ when the image gets
+     written.  Other than the above hide options, this one takes the
+     path of a file in the emerging ISO filesystem, not the path of a
+     file on hard disk.
+     Possible values of hide_state are: "iso_rr" for hiding from ISO
+     9660 tree, "joliet" for Joliet tree, "hfsplus" for HFS+, "on" for
+     them all.  "off" means visibility in all directory trees.
+     These values may be combined.  E.g.: joliet:hfsplus
+     This command does not apply to the boot catalog.  Rather use:
+     boot-catalog-hide
 
 
 File: xorrisofs.info,  Node: ImageId,  Next: Bootable,  Prev: SetHide,  Up: Options
@@ -2030,10 +2052,10 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --old-empty old block addresses for empty files: SetProduct.
                                                               (line 105)
 * --old-root-devno enable disk idevno with -old-root: SetInsert.
-                                                              (line 104)
+                                                              (line 114)
 * --old-root-no-ino disable disk ino with -old-root: SetInsert.
-                                                              (line  93)
-* --old-root-no-md5 disable MD5 with -old-root: SetInsert.    (line 111)
+                                                              (line 103)
+* --old-root-no-md5 disable MD5 with -old-root: SetInsert.    (line 121)
 * --protective-msdos-label Patch System Area partition table: SystemArea.
                                                               (line 143)
 * --quoted_path_list read pathspecs from disk file: SetInsert.
@@ -2050,11 +2072,11 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --xattr Recording of any xattr:        SetExtras.           (line 116)
 * --xattr Recording of user xattr:       SetExtras.           (line 109)
 * --zisofs-version-2 enable recognition of zisofs2 files: SetInsert.
-                                                              (line  55)
+                                                              (line  65)
 * --zisofs2-susp-z2 produce Z2 for version 2 instead of ZF: SetInsert.
-                                                              (line  66)
+                                                              (line  76)
 * --zisofs2-susp-zf produce ZF for version 2 instead of Z2: SetInsert.
-                                                              (line  70)
+                                                              (line  80)
 * -A set Application Id:                 ImageId.             (line  34)
 * -abstract set Abstract File path:      ImageId.             (line  57)
 * -allow-lowercase lowercase in ISO file names: SetCompl.     (line  42)
@@ -2082,6 +2104,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -chrp-boot CHRP partition:             SystemArea.          (line 282)
 * -chrp-boot-part CHRP partition:        SystemArea.          (line 273)
 * -copyright set Copyright File path:    ImageId.             (line  66)
+* -cut_out insert piece of data file or device: SetInsert.    (line  22)
 * -D allow deep directory hierarchies:   SetExtras.           (line  60)
 * -d omit trailing dot in ISO file names: SetCompl.           (line  50)
 * -dev set path for loading existing ISO image: Loading.      (line  23)
@@ -2099,18 +2122,18 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -eltorito-platform El Torito Platform Id: Bootable.         (line  63)
 * -eltorito-selcrit El Torito boot selection criteria: Bootable.
                                                               (line 100)
-* -exclude exclude disk files from inserting: SetInsert.      (line  37)
-* -exclude-list exclude disk files from inserting: SetInsert. (line  44)
-* -f follow symbolic links on disk:      SetInsert.           (line  22)
+* -exclude exclude disk files from inserting: SetInsert.      (line  47)
+* -exclude-list exclude disk files from inserting: SetInsert. (line  54)
+* -f follow symbolic links on disk:      SetInsert.           (line  32)
 * -file-mode permissions for all data files: SetProduct.      (line  92)
 * -file_name_limit curbs length of file names: SetExtras.     (line  49)
-* -follow-links follow symbolic links on disk: SetInsert.     (line  26)
+* -follow-links follow symbolic links on disk: SetInsert.     (line  36)
 * -full-iso9660-filenames allow 31 characters in ISO file names: SetCompl.
                                                               (line  59)
 * -G Fill System Area e.g. by MBR:       SystemArea.          (line  68)
 * -generic-boot Fill System Area e.g. by MBR: SystemArea.     (line  77)
 * -gid group assignment for all files:   SetProduct.          (line  83)
-* -graft-points enable target=source pathspecs: SetInsert.    (line  28)
+* -graft-points enable target=source pathspecs: SetInsert.    (line  38)
 * -gui increase frequency of pacifier messages: Miscellaneous.
                                                               (line  29)
 * -hard-disk-boot El Torito boot image emulation: Bootable.   (line  83)
@@ -2137,6 +2160,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  15)
 * -hide-rr-moved set deep directory relocation target: SetExtras.
                                                               (line  90)
+* -hide_iso_path keep a file invisible in ISO tree: SetHide.  (line  31)
 * -hppa-bootloader HP-PA bootloader file: SystemArea.         (line 327)
 * -hppa-cmdline HP-PA PALO command line: SystemArea.          (line 321)
 * -hppa-hdrversion HP-PA PALO header version: SystemArea.     (line 335)
@@ -2174,7 +2198,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -joliet-utf16 use UTF-16 with Joliet names: SetExtras.      (line 159)
 * -l allow 31 characters in ISO file names: SetCompl.         (line  56)
 * -log-file redirect stderr messages:    Miscellaneous.       (line  33)
-* -m exclude disk files from inserting:  SetInsert.           (line  31)
+* -m exclude disk files from inserting:  SetInsert.           (line  41)
 * -M set path for loading existing ISO image: Loading.        (line  11)
 * -max-iso9660-filenames allow 37 characters in ISO file names: SetCompl.
                                                               (line  61)
@@ -2185,8 +2209,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -no-emul-boot El Torito boot image emulation: Bootable.     (line  86)
 * -no-pad do not add zeros to ISO tree:  SetProduct.          (line 101)
 * -o set output file address:            SetProduct.          (line   8)
-* -old-exclude exclude disk files from inserting: SetInsert.  (line  42)
-* -old-root enable incremental insertion: SetInsert.          (line  80)
+* -old-exclude exclude disk files from inserting: SetInsert.  (line  52)
+* -old-root enable incremental insertion: SetInsert.          (line  90)
 * -omit-period omit trailing dot in ISO file names: SetCompl. (line  54)
 * -omit-version-number omit version number in ISO file names: SetCompl.
                                                               (line  69)
@@ -2218,14 +2242,14 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -relaxed-filenames 7-bit special characters in ISO file names: SetCompl.
                                                               (line  45)
 * -rock Rock Ridge (is enabled by default): SetExtras.        (line  13)
-* -root redirect ISO root directory:     SetInsert.           (line  75)
+* -root redirect ISO root directory:     SetInsert.           (line  85)
 * -rr_reloc_dir set deep directory relocation target: SetExtras.
                                                               (line  74)
 * -sparc-boot SUN SPARC boot images:     SystemArea.          (line 311)
 * -sparc-label SUN Disk Label text:      SystemArea.          (line 313)
 * -sysid set System Id:                  ImageId.             (line  43)
 * -transparent-compression enable recognition of zisofs files: SetInsert.
-                                                              (line  53)
+                                                              (line  63)
 * -U very relaxed filename rules:        SetCompl.            (line  27)
 * -uid ownership for all files:          SetProduct.          (line  79)
 * -untranslated-filenames very relaxed filename rules: SetCompl.
@@ -2237,8 +2261,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -version report program version:       Miscellaneous.       (line  43)
 * -volid set Volume Id:                  ImageId.             (line  23)
 * -volset set Volume Set Id:             ImageId.             (line  25)
-* -x exclude disk files from inserting:  SetInsert.           (line  39)
-* -z enable recognition of zisofs files: SetInsert.           (line  47)
+* -x exclude disk files from inserting:  SetInsert.           (line  49)
+* -z enable recognition of zisofs files: SetInsert.           (line  57)
 
 
 File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
@@ -2338,9 +2362,9 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  90)
 * Deep directories, relocation target, -rr_reloc_dir: SetExtras.
                                                               (line  74)
-* Disk files, exclude, -hide-list:       SetInsert.           (line  44)
+* Disk files, exclude, -exclude-list:    SetInsert.           (line  54)
 * Disk files, exclude, -m, -exclude, -x, -old-exclude: SetInsert.
-                                                              (line  31)
+                                                              (line  41)
 * Disk GUID, for GPT, --gpt_disk_guid:   SystemArea.          (line 260)
 * disk_path, _definition:                Insert.              (line   7)
 * ECMA-119, _definition:                 Standards.           (line   6)
@@ -2362,6 +2386,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line 208)
 * HFS+, set serial number:               SetExtras.           (line 193)
 * HFS+, _definition:                     Standards.           (line  32)
+* Hiding, by ISO RR path, -hide_iso_path: SetHide.            (line  31)
 * Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  25)
 * Hiding, from HFS+, -hide-hfsplus-list: SetHide.             (line  28)
 * Hiding, from ISO and Rock Ridge, -hide: SetHide.            (line   8)
@@ -2370,12 +2395,13 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Hiding, from Joliet, -hide-joliet-list: SetHide.            (line  22)
 * Image size, alignment, -partition_cyl_align: SystemArea.    (line 197)
 * Incremental insertion, disable disk ino, --old-root-no-ino: SetInsert.
-                                                              (line  93)
+                                                              (line 103)
 * Incremental insertion, disable MD5, --old-root-no-md5: SetInsert.
-                                                              (line 111)
+                                                              (line 121)
 * Incremental insertion, enable disk devno, --old-root-devno: SetInsert.
-                                                              (line 104)
-* Incremental insertion, enable, -old-root: SetInsert.        (line  80)
+                                                              (line 114)
+* Incremental insertion, enable, -old-root: SetInsert.        (line  90)
+* Insert, piece of data file or device, -cut_out: SetInsert.  (line  22)
 * Interval reader for system area and partitions: SystemArea. (line  24)
 * ISO 9660, _definition:                 Standards.           (line   6)
 * ISO 9660:1999, _definition:            Standards.           (line  26)
@@ -2403,7 +2429,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  23)
 * ISO level, specify, -iso-level:        SetCompl.            (line   7)
 * ISO level, specify, -iso-level <1>:    SetCompl.            (line   8)
-* ISO root directory, redirect, -root:   SetInsert.           (line  75)
+* ISO root directory, redirect, -root:   SetInsert.           (line  85)
 * iso_rr_path, _definition:              Insert.              (line   8)
 * Jigdo Template Extraction, -checksum-list: Jigdo.           (line  77)
 * Jigdo Template Extraction, -checksum_algorithm_iso: Jigdo.  (line  86)
@@ -2424,7 +2450,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Joliet, allows longer names, -joliet-long: SetExtras.       (line 153)
 * Joliet, enable, -J, -joliet:           SetExtras.           (line 147)
 * Joliet, _definition:                   Standards.           (line  21)
-* Links, follow on disk, -f, -follow-links: SetInsert.        (line  22)
+* Links, follow on disk, -f, -follow-links: SetInsert.        (line  32)
 * Links, record and load hard links, --hardlinks: SetExtras.  (line 130)
 * MBR, GPT, append partition, -append_partition: SystemArea.  (line 208)
 * MBR, sectors per head, -partition_sec_hd: SystemArea.       (line 180)
@@ -2442,7 +2468,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Padding, 300 KiB, -pad:                SetProduct.          (line  94)
 * Padding, disable, --old-empty:         SetProduct.          (line 105)
 * Padding, disable, -no-pad:             SetProduct.          (line 101)
-* pathspec, enable target=source, -graft-points: SetInsert.   (line  28)
+* pathspec, enable target=source, -graft-points: SetInsert.   (line  38)
 * pathspec, read list of, --quoted_path_list: SetInsert.      (line  12)
 * pathspec, read list of, -path-list:    SetInsert.           (line   8)
 * pathspec, _definition:                 Insert.              (line  11)
@@ -2475,13 +2501,13 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * xorriso, mkisofs emulation:            Xorriso.             (line   6)
 * xorriso, options:                      Options.             (line   6)
 * Z2 instead of ZF for version 2, -zisofs2-susp-z2: SetInsert.
-                                                              (line  66)
+                                                              (line  76)
 * ZF instead of Z2 for version 2, -zisofs2-susp-zf: SetInsert.
-                                                              (line  70)
+                                                              (line  80)
 * zisofs file, enable recognition, -z, -transparent-compression: SetInsert.
-                                                              (line  47)
+                                                              (line  57)
 * zisofs2 file, enable recognition, -zisofs-version-2: SetInsert.
-                                                              (line  55)
+                                                              (line  65)
 
 
 
@@ -2494,30 +2520,30 @@ Node: Xorriso5616
 Node: Options6762
 Node: Loading7489
 Node: SetInsert9530
-Node: SetProduct14900
-Node: SetCompl20471
-Node: SetExtras23063
-Node: SetHide34672
-Node: ImageId35976
-Node: Bootable40258
-Node: SystemArea46544
-Node: Charset65603
-Node: Jigdo66628
-Node: Miscellaneous71598
-Node: Examples73243
-Node: ExSimple73737
-Node: ExGraft74220
-Node: ExMkisofs75520
-Node: ExGrowisofs77328
-Node: ExIncBackup78518
-Node: ExIncBckAcc81694
-Node: ExBootable83399
-Node: Files87581
-Node: Environ88676
-Node: Seealso89549
-Node: Bugreport90200
-Node: Legal90793
-Node: CommandIdx91690
-Node: ConceptIdx108682
+Node: SetProduct15465
+Node: SetCompl21036
+Node: SetExtras23628
+Node: SetHide35237
+Node: ImageId37234
+Node: Bootable41516
+Node: SystemArea47802
+Node: Charset66861
+Node: Jigdo67886
+Node: Miscellaneous72856
+Node: Examples74501
+Node: ExSimple74995
+Node: ExGraft75478
+Node: ExMkisofs76778
+Node: ExGrowisofs78586
+Node: ExIncBackup79776
+Node: ExIncBckAcc82952
+Node: ExBootable84657
+Node: Files88839
+Node: Environ89934
+Node: Seealso90807
+Node: Bugreport91458
+Node: Legal92051
+Node: CommandIdx92948
+Node: ConceptIdx110086
 
 End Tag Table
