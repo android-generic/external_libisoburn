@@ -8,6 +8,8 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
   pseudo type_code "revoke"
 * New bit1 with API call Xorriso_change_is_pending() issues a note if
   return is 0 and indev and outdev point to different drives
+* New -as mkisofs options -cut_out and -hide_iso_path
+* Improved handling of hidden boot images in -boot_image cmd/as_mkisofs/replay
 
 GNU xorriso-1.5.6.pl02.tar.gz  Wed Jun 14 2023
 ===============================================================================
