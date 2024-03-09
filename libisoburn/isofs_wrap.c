@@ -7,7 +7,7 @@
   libisofs related functions of libisoburn.
 
   Copyright 2007 - 2009  Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-  Copyright 2007 - 2020  Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007 - 2024  Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
 
@@ -796,7 +796,8 @@ ex:;
 */
 int isoburn_start_emulation(struct isoburn *o, int flag)
 {
- int ret, i, capacity = -1, role, dummy;
+ int ret, i, role;
+ off_t capacity = -1, dummy;
  off_t data_count, to_read;
  struct burn_drive *drive;
  struct ecma119_pri_vol_desc *pvm;
@@ -824,13 +825,13 @@ int isoburn_start_emulation(struct isoburn *o, int flag)
     The data there point to the most recent session.
  */
  role = burn_drive_get_drive_role(drive);
- ret = burn_get_read_capacity(drive, &capacity, 0);
+ ret = burn_get_read_capacity_v2(drive, &capacity, 0);
  if (ret <= 0)
    capacity = -1;
  if (role == 5) { /* random access write-only medium */
    s = burn_disc_get_status(drive);
    o->fabricated_disc_status= s;
-   burn_disc_track_lba_nwa(drive, NULL, 0, &dummy, &(o->nwa));
+   burn_disc_track_lba_nwa_v2(drive, NULL, 0, &dummy, &(o->nwa));
    if(o->nwa < o->zero_nwa)
      o->zero_nwa= 0;
    {ret= 1; goto ex;}
@@ -839,8 +840,8 @@ int isoburn_start_emulation(struct isoburn *o, int flag)
       size.  Try to read anyway. */
    to_read = o->target_iso_head_size;
    memset(o->target_iso_head, 0, to_read);
-   if(capacity > 0 && (off_t) capacity * (off_t) 2048 < to_read)
-     to_read = (off_t) capacity * (off_t) 2048;
+   if(capacity > 0 && capacity * (off_t) 2048 < to_read)
+     to_read = capacity * (off_t) 2048;
    ret = burn_read_data(drive, (off_t) 0, (char*)o->target_iso_head, 
                         to_read, &data_count, 32 | 8);
    if (ret <= 0) {

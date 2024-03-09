@@ -6,7 +6,7 @@
 */
 /* libburn wrappers for libisoburn 
 
-   Copyright 2007 - 2017  Thomas Schmitt, <scdbackup@gmx.net> 
+   Copyright 2007 - 2024  Thomas Schmitt, <scdbackup@gmx.net> 
    Provided under GPL version 2 or later.
 */
 
@@ -786,7 +786,7 @@ off_t isoburn_disc_available_space(struct burn_drive *d,
        return((off_t) 0);
      local_opts= burn_write_opts_new(d);
      eff_opts= local_opts;
-     burn_write_opts_set_start_byte(eff_opts, ((off_t) o->nwa) * (off_t) 2048);
+     burn_write_opts_set_start_byte(eff_opts, o->nwa * (off_t) 2048);
    }
  avail= burn_disc_available_space(d, eff_opts);
  if(local_opts!=NULL)
@@ -1251,7 +1251,7 @@ int isoburn_report_iso_error(int iso_error_code, char msg_text[], int os_errno,
    @return 1 seems to be a valid ISO image , 0 format not recognized, <0 error
 */
 int isoburn_read_iso_head_parse(unsigned char *data,
-                                int *image_blocks, char *info, int flag)
+                                off_t *image_blocks, char *info, int flag)
 {
  int i, info_mode;
 
@@ -1284,7 +1284,7 @@ int isoburn_read_iso_head_parse(unsigned char *data,
  }
  return(1);
 }
-                         
+
 
 /* API
    @param flag bit0-7: info return mode
@@ -1300,8 +1300,8 @@ int isoburn_read_iso_head_parse(unsigned char *data,
    @return 1 seems to be a valid ISO image , 2 found in first half buffer,
            0 format not recognized, <0 error
 */
-int isoburn_read_iso_head(struct burn_drive *d, int lba,
-                          int *image_blocks, char *info, int flag)
+int isoburn_read_iso_head_v2(struct burn_drive *d, off_t lba,
+                             off_t *image_blocks, char *info, int flag)
 {
  unsigned char *buffer= NULL;
  int ret, info_mode, capacity, role;
@@ -1364,6 +1364,25 @@ int isoburn_read_iso_head(struct burn_drive *d, int lba,
 ex:;
  if(buffer != NULL)
    free(buffer);
+ return(ret);
+}
+
+
+int isoburn_read_iso_head(struct burn_drive *d, int lba,
+                          int *image_blocks, char *info, int flag)
+{
+ int ret;
+ off_t long_lba, long_image_blocks;
+
+ long_lba= lba;
+ ret= isoburn_read_iso_head_v2(d, long_lba, &long_image_blocks, info, flag);
+ if(ret <= 0)
+   return(ret);
+ if(long_image_blocks > 0x7fffffff) {
+   *image_blocks= 0x7fffffff;
+   return(0);
+ }
+ *image_blocks= long_image_blocks;
  return(ret);
 }
 
@@ -1901,16 +1920,37 @@ void isoburn_toc_disc_free(struct isoburn_toc_disc *d)
 }
 
 
-int isoburn_get_track_lba(struct isoburn_toc_track *track, int *lba, int flag)
+int isoburn_get_track_lba_v2(struct isoburn_toc_track *track, off_t *lba,
+                             int flag)
 {
  struct burn_toc_entry entry;
 
  isoburn_toc_track_get_entry(track, &entry);
- if (entry.extensions_valid & 1)
+ if (entry.extensions_valid & 8) {
+   *lba= entry.long_start_lba;
+ } else if (entry.extensions_valid & 1) {
    *lba= entry.start_lba;
- else
+ } else {
    *lba= burn_msf_to_lba(entry.pmin, entry.psec, entry.pframe);
+ }
  return(1);
+}
+
+
+int isoburn_get_track_lba(struct isoburn_toc_track *track, int *lba, int flag)
+{
+ off_t long_lba;
+ int ret;
+
+ ret= isoburn_get_track_lba_v2(track, &long_lba, flag);
+ if(ret <= 0)
+   return(ret);
+ if(long_lba > 0x7fffffff) {
+   *lba= 0x7fffffff;
+   return(0);
+ }
+ *lba= long_lba;
+ return(ret);
 }
 
 
@@ -1953,6 +1993,7 @@ int isoburn_set_msc1(struct burn_drive *d, int adr_mode, char *adr_value,
  regex_t re;
  regmatch_t match[1];
  enum burn_disc_status s;
+ off_t long_size;
 
  ret= isoburn_find_emulator(&o, d, 0);
  if(ret<0)
@@ -1987,7 +2028,7 @@ not_found:;
                                           &num_tracks);
    if(tracks==NULL || num_tracks<=0)
      goto not_found;
-   isoburn_get_track_lba(tracks[0], &(o->fabricated_msc1), 0);
+   isoburn_get_track_lba_v2(tracks[0], &(o->fabricated_msc1), 0);
 
  } else if(adr_mode==1) {
    /* Use adr_num as session index (first session is 1, not 0) */
@@ -1996,7 +2037,7 @@ not_found:;
    tracks= isoburn_toc_session_get_tracks(sessions[adr_num-1], &num_tracks);
    if(tracks==NULL || num_tracks<=0)
      goto not_found;
-   isoburn_get_track_lba(tracks[0], &(o->fabricated_msc1), 0);
+   isoburn_get_track_lba_v2(tracks[0], &(o->fabricated_msc1), 0);
 
  } else if(adr_mode==2) {
    /* use adr_num as track index */
@@ -2008,7 +2049,7 @@ not_found:;
      for(j= 0; j<num_tracks; j++) {
        total_tracks++;
        if(total_tracks==adr_num) {
-         isoburn_get_track_lba(tracks[j], &(o->fabricated_msc1), 0);
+         isoburn_get_track_lba_v2(tracks[j], &(o->fabricated_msc1), 0);
          ret= 1; goto ex;
        }
      }
@@ -2027,7 +2068,9 @@ not_found:;
    }
    if((flag & 1) && o->fabricated_msc1 >= 16) {
      /* adr_num is possibly 16 blocks too high */
-     ret= isoburn_read_iso_head(d, o->fabricated_msc1, &size,volid, 1|(1<<14));
+     ret= isoburn_read_iso_head_v2(d, o->fabricated_msc1, &long_size, volid,
+                                   1 | (1 << 14));
+     size= long_size;
      if(ret==2)
        o->fabricated_msc1-= 16;
    }
