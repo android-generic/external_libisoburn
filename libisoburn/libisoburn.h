@@ -2468,6 +2468,11 @@ IsoImage *isoburn_get_attached_image(struct burn_drive *d);
 */
 int isoburn_get_attached_start_lba(struct burn_drive *d);
 
+/** Like isoburn_get_attached_start_lba(), but with off_t return value.
+    @since 1.5.8
+*/
+off_t isoburn_get_attached_start_lba_v2(struct burn_drive *d);
+
 
 /** Load the ISO filesystem directory tree from the medium in the given drive.
     This will give libisoburn the base on which it can let libisofs perform

@@ -118,7 +118,7 @@ IsoImage *isoburn_get_attached_image(struct burn_drive *d)
 
 
 /* API */
-int isoburn_get_attached_start_lba(struct burn_drive *d)
+off_t isoburn_get_attached_start_lba_v2(struct burn_drive *d)
 {
  int ret;
  struct isoburn *o= NULL;
@@ -129,6 +129,17 @@ int isoburn_get_attached_start_lba(struct burn_drive *d)
  if(o->image == NULL)
    return -1;
  return o->image_start_lba;
+}
+
+
+int isoburn_get_attached_start_lba(struct burn_drive *d)
+{
+ off_t ret;
+
+ ret= isoburn_get_attached_start_lba_v2(d);
+ if(ret >= 0 && ret < 0x7fffffff)
+   return((int) ret);
+ return(-1);
 }
 
 
