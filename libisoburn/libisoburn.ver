@@ -371,6 +371,7 @@ isoburn_get_attached_start_lba_v2;
 isoburn_get_mount_params_v2;
 isoburn_igopt_get_data_start_v2;
 isoburn_igopt_get_effective_lba_v2;
+isoburn_prepare_blind_grow_v2;
 isoburn_read_iso_head_v2;
 isoburn_toc_disc_get_sectors_v2;
 isoburn_toc_session_get_sectors_v2;

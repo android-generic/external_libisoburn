@@ -742,10 +742,11 @@ int isoburn_prepare_new_image(struct burn_drive *d, struct burn_disc **disc,
 }
 
 
-/* API since 0.2.2 */
-int isoburn_prepare_blind_grow(struct burn_drive *d, struct burn_disc **disc,
-                               struct isoburn_imgen_opts *opts,
-                               struct burn_drive *out_drive, int nwa)
+/* API since 1.5.8 */
+int isoburn_prepare_blind_grow_v2(struct burn_drive *d,
+                                  struct burn_disc **disc,
+                                  struct isoburn_imgen_opts *opts,
+                                  struct burn_drive *out_drive, off_t nwa)
 {  
  int ret;
  struct isoburn *o= NULL;
@@ -764,6 +765,18 @@ int isoburn_prepare_blind_grow(struct burn_drive *d, struct burn_disc **disc,
  if (ret<=0)
    return ret;
  return(1);
+}
+
+
+/* API since 0.2.2 */
+int isoburn_prepare_blind_grow(struct burn_drive *d, struct burn_disc **disc,
+                               struct isoburn_imgen_opts *opts,
+                               struct burn_drive *out_drive, int nwa)
+{  
+ int ret;
+
+ ret= isoburn_prepare_blind_grow_v2(d, disc, opts, out_drive, (off_t) nwa);
+ return(ret);
 }
 
 

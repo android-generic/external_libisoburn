@@ -2768,6 +2768,14 @@ int isoburn_prepare_blind_grow(struct burn_drive *in_drive,
                                struct isoburn_imgen_opts *opts,
                                struct burn_drive *out_drive, int nwa);
 
+/** Like isoburn_prepare_blind_grow(), but with off_t nwa value.
+    @since 1.5.8
+*/
+int isoburn_prepare_blind_grow_v2(struct burn_drive *in_drive,
+                                  struct burn_disc **disc,
+                                  struct isoburn_imgen_opts *opts,
+                                  struct burn_drive *out_drive, off_t nwa);
+
 
 /**
     Revoke isoburn_prepare_*() instead of running isoburn_disc_write().
