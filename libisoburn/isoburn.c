@@ -595,7 +595,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *in_d, struct burn_drive *out_d,
  IsoWriteOpts *wopts= NULL;
  enum burn_disc_status state;
  int ret, fifo_chunks, i, new_img, early_indev_release;
- uint32_t data_start= -1;
+ uint32_t data_start= 0xffffffff;
  size_t buffer_size= 0, buffer_free= 0;
  char *msg= NULL;
 
@@ -693,7 +693,7 @@ int isoburn_prepare_disc_aux(struct burn_drive *in_d, struct burn_drive *out_d,
 
  ret= iso_write_opts_get_data_start(wopts, &data_start, 0);
  opts->data_start_lba= -1;
- if(ret > 0 && data_start <= 0x7FFFFFFF)
+ if(ret > 0)
    opts->data_start_lba= data_start;
  
  /* TODO check return values for failure. properly clean-up on error */
