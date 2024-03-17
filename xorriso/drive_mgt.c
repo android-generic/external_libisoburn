@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2023 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2231,7 +2231,7 @@ int Xorriso_atip(struct XorrisO *xorriso, int flag)
    sprintf(respt, "Producer:      %s\n", manuf);
    Xorriso_result(xorriso, 1);
  }
- if(profile_number == 0x09 || profile_number == 0x0a) {
+ if(manuf != NULL && (profile_number == 0x09 || profile_number == 0x0a)) {
    sprintf(respt, "Manufacturer: %s\n", manuf);
    Xorriso_result(xorriso, 1);
  } else if(product_id != NULL && media_code1 != NULL && media_code2 != NULL){
@@ -2850,7 +2850,8 @@ int Xorriso_check_interval(struct XorrisO *xorriso, struct SpotlisT *spotlist,
                            int from_lba, int block_count, int read_chunk,
                            int md5_start, int flag)
 {
- int i, j, ret, total_count= 0, sectors= -1, sector_size= -1, skip_reading;
+ int i, j, ret, total_count= 0, skip_reading;
+ off_t sectors= -1, sector_size= -1;
  int prev_quality= -1, quality= -1, retry= 0, profile_no, is_cd= 0;
  int eccb_size= 16, us_corr = 0, data_skip;
  int start_sec, end_sec, first_value, fret, suspect_tao_end= 0;
@@ -3038,16 +3039,16 @@ abort_check:;
 
    if(sector_size == read_chunk && from_lba % read_chunk == 0 
       && !skip_reading) {
-     if(Sectorbitmap_is_set(job->sector_map, (i + from_lba) / sector_size, 0)){
+     if(Sectorbitmap_is_set(job->sector_map, (off_t) ((i + from_lba) / sector_size), 0)){
        quality= Xorriso_read_quality_valiD;
        skip_reading= 1;
      }
    } else if(sector_size > 0 && !skip_reading) {
      start_sec= (i + from_lba) / sector_size;
      end_sec= (i + to_read + from_lba) / sector_size;
-     first_value= Sectorbitmap_is_set(job->sector_map, start_sec, 0);
+     first_value= Sectorbitmap_is_set(job->sector_map, (off_t) start_sec, 0);
      for(j= start_sec; j < end_sec; j++)
-       if(Sectorbitmap_is_set(job->sector_map, j, 0) != first_value)
+       if(Sectorbitmap_is_set(job->sector_map, (off_t) j, 0) != first_value)
      break;
      to_read= j * sector_size - i - from_lba;
      skip_reading= !!first_value;
