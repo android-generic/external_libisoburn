@@ -32,7 +32,7 @@ int Xorriso_sectormap_to_spotlist(struct XorrisO *xorriso,
 */
 int Xorriso_spotlist_to_sectormap(struct XorrisO *xorriso,
                                   struct SpotlisT *spotlist,
-                                  int read_chunk,
+                                  off_t read_chunk,
                                   struct SectorbitmaP **map,
                                   int flag);
 
@@ -50,7 +50,7 @@ int Xorriso_check_media_list_job(struct XorrisO *xorriso,
                                  char *report, int flag);
 
 int Xorriso_update_in_sector_map(struct XorrisO *xorriso,
-                                 struct SpotlisT *spotlist, int read_chunk,
+                                 struct SpotlisT *spotlist, off_t read_chunk,
                                  struct CheckmediajoB *job, int flag);
 
 
@@ -66,17 +66,17 @@ int Spotlist_new(struct SpotlisT **o, int flag);
 
 int Spotlist_destroy(struct SpotlisT **o, int flag);
 
-int Spotlist_add_item(struct SpotlisT *o, int start_lba, int blocks,
+int Spotlist_add_item(struct SpotlisT *o, off_t start_lba, off_t blocks,
                       int quality, int flag);
 
-int Spotlist_count(struct SpotlisT *o, int flag);
+off_t Spotlist_count(struct SpotlisT *o, int flag);
 
-int Spotlist_block_count(struct SpotlisT *o, int flag);
+off_t Spotlist_block_count(struct SpotlisT *o, int flag);
 
-int Spotlist_sector_size(struct SpotlisT *o, int read_chunk, int flag);
+off_t Spotlist_sector_size(struct SpotlisT *o, off_t read_chunk, int flag);
 
-int Spotlist_get_item(struct SpotlisT *o, int idx,
-                      int *start_lba, int *blocks, int *quality, int flag);
+int Spotlist_get_item(struct SpotlisT *o, off_t idx,
+                      off_t *start_lba, off_t *blocks, int *quality, int flag);
 
 char *Spotlist__quality_name(int quality, char name[80], int bad_limit,
                              int flag);

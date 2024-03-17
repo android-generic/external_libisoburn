@@ -1919,7 +1919,8 @@ ex:;
 int Xorriso_option_check_media(struct XorrisO *xorriso,
                                int argc, char **argv, int *idx, int flag)
 {
- int ret, i, count, lba, blocks, quality, pass, was_md5= 0, was_event= 0;
+ int ret, quality, pass, was_md5= 0, was_event= 0;
+ off_t i, count, lba, blocks;
  int end_idx, old_idx, os_errno, to_info= 0;
  char quality_name[80], *head_buffer= NULL;
  struct SpotlisT *spotlist= NULL;
@@ -2038,9 +2039,10 @@ int Xorriso_option_check_media(struct XorrisO *xorriso,
        else if(pass == 1 && !(quality == Xorriso_read_quality_md5_matcH ||
                               quality == Xorriso_read_quality_md5_mismatcH))
      continue;
-       sprintf(xorriso->result_line, "%s: %10d , %10d , %s\n",
+       sprintf(xorriso->result_line, "%s: %10.f , %10.f , %s\n",
                pass == 0 ? "Media region " : "MD5 tag range",
-               lba, blocks, Spotlist__quality_name(quality, quality_name,
+               (double) lba, (double) blocks,
+               Spotlist__quality_name(quality, quality_name,
                                            xorriso->check_media_bad_limit, 0));
        if(to_info) {
          strcpy(xorriso->info_text, xorriso->result_line);
