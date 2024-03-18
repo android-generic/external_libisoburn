@@ -2507,7 +2507,7 @@ int Xorriso_read_file_data(struct XorrisO *xorriso, IsoNode *node,
    job->data_to_skip= data_to_skip;
    data_to_skip= 0;
    file_processed_bytes+= count * (off_t) 2048;
-   ret= Xorriso_check_interval(xorriso, spotlist, job, (int) lba, (int) count, read_chunk,
+   ret= Xorriso_check_interval(xorriso, spotlist, job, lba, count, read_chunk,
                                0, (flag & 2));
    if(ret <= 0)
      goto ex;
