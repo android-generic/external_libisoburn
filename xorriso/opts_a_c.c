@@ -1994,7 +1994,7 @@ int Xorriso_option_check_media(struct XorrisO *xorriso,
    if(ret <= 0)
      goto ex;
    if(ret == 1) {
-     ret= Xorriso_update_iso_lba0(xorriso, job->patch_lba0_msc1, 0,
+     ret= Xorriso_update_iso_lba0(xorriso, (int) job->patch_lba0_msc1, 0,
                                   head_buffer, job,
                                   (8 * (job->patch_lba0 == 1)) |
                                   4 | (job->patch_lba0_msc1 < 0));

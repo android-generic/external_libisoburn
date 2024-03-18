@@ -3314,7 +3314,7 @@ int Xorriso_check_media(struct XorrisO *xorriso, struct SpotlisT **spotlist,
  mode= job->mode;
  if(job->min_lba > 0) {
    start_lba= job->min_lba;
-   ret= Spotlist_add_item(*spotlist, (off_t) 0, (off_t) job->min_lba,
+   ret= Spotlist_add_item(*spotlist, (off_t) 0, job->min_lba,
                           Xorriso_read_quality_untesteD, 0);
    if(ret <= 0)
      goto ex;

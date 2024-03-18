@@ -98,8 +98,8 @@ char *Spotlist__quality_name(int quality, char name[80], int bad_limit,
 struct CheckmediajoB {
  int use_dev;        /* 0= use indev , 1= use outdev , 2= use sector map*/
  
- int min_lba;        /* if >=0 : begin checking at this address */ 
- int max_lba;        /* if >=0 : read up to this address, else use mode */
+ off_t min_lba;      /* if >=0 : begin checking at this address */ 
+ off_t max_lba;      /* if >=0 : read up to this address, else use mode */
  
  int min_block_size; /* granularity desired by user
                      */
@@ -123,7 +123,7 @@ struct CheckmediajoB {
  off_t data_to_limit;  /* used with file copy */
  int data_to_skip;     /* number of bytes to skip on writing. < 2048 */
  int patch_lba0;
- int patch_lba0_msc1;
+ off_t patch_lba0_msc1;
 
  char sector_map_path[SfileadrL];
  struct SectorbitmaP *sector_map;

@@ -760,7 +760,7 @@ int Xorriso_check_media_setup_job(struct XorrisO *xorriso,
       strncmp(argv[i], "min_lba=", 8) == 0) {
      num= -1;
      sscanf(argv[i] + 8, "%lf", &num);
-     if(num > 0x7fffffff || num < 0)
+     if(num > 0x7fffffffffffffff || num < 0)
        num= -1;
      if(strncmp(argv[i], "max_lba=", 8) == 0)
        job->max_lba= num;
@@ -777,7 +777,7 @@ int Xorriso_check_media_setup_job(struct XorrisO *xorriso,
      else if(argv[i][11] >= '1' && argv[i][11] <= '9') {
        num= -1;
        sscanf(argv[i] + 11, "%lf", &num);
-       if(num > 0x7fffffff || num < 0)
+       if(num > 0x7fffffffffffffff || num < 0)
          goto bad_value;
        job->patch_lba0_msc1= num;
        job->patch_lba0= (num >= 32) + (strstr(argv[i] + 11, ":force") != NULL);
@@ -898,9 +898,9 @@ int Xorriso_check_media_list_job(struct XorrisO *xorriso,
    sprintf(report + strlen(report), " what=%s",
            job->mode == 1 ? "disc" : "tracks");
  if(all || job->min_lba != dflt->min_lba)
-   sprintf(report + strlen(report), " min_lba=%d", job->min_lba);
+   sprintf(report + strlen(report), " min_lba=%.f", (double) job->min_lba);
  if(all || job->max_lba != dflt->max_lba)
-   sprintf(report + strlen(report), " max_lba=%d", job->max_lba);
+   sprintf(report + strlen(report), " max_lba=%.f", (double) job->max_lba);
  if(all || job->retry != dflt->retry)
    sprintf(report + strlen(report), " retry=%s",
            job->retry == 1 ? "on" : job->retry == -1 ? "off" : "default");
@@ -932,8 +932,9 @@ int Xorriso_check_media_list_job(struct XorrisO *xorriso,
    if(job->patch_lba0 == 0)
      sprintf(report + strlen(report), "off");
    else if(job->patch_lba0_msc1 >= 0)
-     sprintf(report + strlen(report), "%d%s",
-             job->patch_lba0_msc1, job->patch_lba0 == 2 ? ":force" : "");
+     sprintf(report + strlen(report), "%.f%s",
+                                      (double) job->patch_lba0_msc1,
+                                      job->patch_lba0 == 2 ? ":force" : "");
    else
      sprintf(report + strlen(report), "%s",
              job->patch_lba0 == 2 ? "force" : "on");
