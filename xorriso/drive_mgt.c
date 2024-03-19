@@ -1663,9 +1663,9 @@ ex:;
 
 
 int Xorriso_tell_media_space(struct XorrisO *xorriso,
-                             int *media_space, int *free_space, int flag)
+                             off_t *media_space, off_t *free_space, int flag)
 {
- int ret;
+ off_t ret;
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
  struct burn_write_opts *burn_options;
