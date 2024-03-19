@@ -602,7 +602,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
        {ret= -1; goto ex;}
      }
      if(start_lba >= 0)
-       isoburn_attach_start_lba(drive, lba, 0);
+       isoburn_attach_start_lba(drive, start_lba, 0);
    }
    if(!(flag&32))
      Xorriso_toc(xorriso, 1 | 2 | 8);
@@ -712,7 +712,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
    iso_image_ref((IsoImage *) xorriso->in_volset_handle);
    isoburn_attach_image(out_drive, xorriso->in_volset_handle);
    if(start_lba >= 0)
-     isoburn_attach_start_lba(out_drive, ret, 0);
+     isoburn_attach_start_lba(out_drive, start_lba, 0);
  }
  Xorriso_process_msg_queues(xorriso,0);
  isoburn_ropt_get_size_what(ropts, &size, &has_what);
