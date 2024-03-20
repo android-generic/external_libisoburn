@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2015 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -18,7 +18,7 @@ int Xorriso_update_volid(struct XorrisO *xorriso, int flag);
 
 int Xorriso_record_boot_info(struct XorrisO *xorriso, int flag);
 
-int Xorriso_assert_volid(struct XorrisO *xorriso, int msc1, int flag);
+int Xorriso_assert_volid(struct XorrisO *xorriso, off_t msc1, int flag);
 
 int Xorriso_is_isohybrid(struct XorrisO *xorriso, IsoFile *bootimg_node,
                          int flag);

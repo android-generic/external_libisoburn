@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2023 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -156,9 +156,10 @@ int Xorriso_record_boot_info(struct XorrisO *xorriso, int flag)
 }
 
 
-int Xorriso_assert_volid(struct XorrisO *xorriso, int msc1, int flag)
+int Xorriso_assert_volid(struct XorrisO *xorriso, off_t msc1, int flag)
 {
- int ret, image_blocks;
+ int ret;
+ off_t image_blocks;
  char volid[33];
  struct burn_drive_info *dinfo;
  struct burn_drive *drive;
@@ -169,11 +170,12 @@ int Xorriso_assert_volid(struct XorrisO *xorriso, int msc1, int flag)
                                 "on attempt to perform -assert_volid", 0);
  if(ret<=0)
    return(0);
- ret= isoburn_read_iso_head(drive, msc1, &image_blocks, volid, 1);
+ ret= isoburn_read_iso_head_v2(drive, msc1, &image_blocks, volid, 1);
  Xorriso_process_msg_queues(xorriso,0);
  if(ret <= 0) {
    sprintf(xorriso->info_text,
-           "-assert_volid: Cannot determine Volume Id at LBA %d.", msc1);
+           "-assert_volid: Cannot determine Volume Id at LBA %.f.",
+            (double) msc1);
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0,
                        xorriso->assert_volid_sev, 0);
    return(0);

@@ -319,7 +319,7 @@ int Xorriso_make_read_options(struct XorrisO *xorriso,
              "Loading ISO image tree from LBA %.f", (double) load_lba);
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0); 
    }
-   ret= Xorriso_assert_volid(xorriso, (int) load_lba, 0);
+   ret= Xorriso_assert_volid(xorriso, load_lba, 0);
    if(ret <= 0)
      goto ex;
  }
