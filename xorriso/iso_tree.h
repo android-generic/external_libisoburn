@@ -73,8 +73,8 @@ int Xorriso_obtain_pattern_files_i(
 
 int Xorriso__get_file_size(IsoNode *node, off_t *size, int flag);
  
-int Xorriso__start_end_lbas(IsoNode *node,
-                            int *lba_count, int **start_lbas, int **end_lbas,
+int Xorriso__start_end_lbas(IsoNode *node, int *lba_count,
+                            off_t **start_lbas, off_t **end_lbas,
                             off_t **section_sizes, off_t *size, int flag);
 
 int Xorriso__file_start_lba(IsoNode *node,
