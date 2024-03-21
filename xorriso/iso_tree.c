@@ -1309,7 +1309,8 @@ ex:
 int Xorriso_stream_type(struct XorrisO *xorriso, IsoNode *node,
                         IsoStream *stream, char type_text[], int flag)
 {
- int ret, lba, stream_type, block_size_log2;
+ int ret, stream_type, block_size_log2;
+ off_t lba;
  uint8_t zisofs_algo[2], algo_num;
  char text[5];
 
@@ -2281,8 +2282,7 @@ ex:;
 }
 
 
-int Xorriso__file_start_lba(IsoNode *node,
-                           int *lba, int flag)
+int Xorriso__file_start_lba(IsoNode *node, off_t *lba, int flag)
 {
  int lba_count= 0, i, ret;
  off_t size, *section_sizes= NULL, *start_lbas= NULL, *end_lbas= NULL;
@@ -2774,7 +2774,8 @@ int Xorriso_getfname(struct XorrisO *xorriso, char *path, int flag)
 int Xorriso_is_plain_image_file(struct XorrisO *xorriso, void *in_node,
                                 char *path, int flag)
 {
- int ret, lba;
+ int ret;
+ off_t lba;
  IsoStream *stream;
  IsoNode *node;
 
