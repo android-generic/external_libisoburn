@@ -43,7 +43,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
 
 int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag);
 
-int Xorriso_write_session(struct XorrisO *xorriso, int flag);
+off_t Xorriso_write_session(struct XorrisO *xorriso, int flag);
 
 int Xorriso_retry_write_session(struct XorrisO *xorriso, int flag);
 

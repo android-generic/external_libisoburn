@@ -333,7 +333,8 @@ int Xorriso_option_print(struct XorrisO *xorriso, char *text, int flag)
 */
 int Xorriso_option_print_size(struct XorrisO *xorriso, int flag)
 {
- int ret, fd;
+ int fd;
+ off_t ret;
 
  xorriso->print_size_attempts++;
  if(!Xorriso_change_is_pending(xorriso, 0)) {
@@ -352,7 +353,7 @@ int Xorriso_option_print_size(struct XorrisO *xorriso, int flag)
    return(0);
  }
  if(flag&1) {
-   sprintf(xorriso->result_line,"%d\n", ret);
+   sprintf(xorriso->result_line,"%.f\n", (double) ret);
    if(xorriso->packet_output) {
      Xorriso_result(xorriso,0);
    } else {
@@ -364,7 +365,7 @@ int Xorriso_option_print_size(struct XorrisO *xorriso, int flag)
      fsync(fd);
    }
  } else {
-   sprintf(xorriso->result_line,"Image size   : %ds\n", ret);
+   sprintf(xorriso->result_line,"Image size   : %.fs\n", (double) ret);
    Xorriso_result(xorriso,0);
  }
  return(1);
