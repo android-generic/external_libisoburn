@@ -337,7 +337,8 @@ int Xorriso_msinfo(struct XorrisO *xorriso, off_t *msc1, off_t *msc2,
                bit2= issue message about success
                bit3= check whether source blocks are banned by in_sector_map
 */
-int Xorriso_update_iso_lba0(struct XorrisO *xorriso, int iso_lba, int isosize,
+int Xorriso_update_iso_lba0(struct XorrisO *xorriso,
+                            off_t iso_lba, off_t isosize,
                             char *head_buffer, struct CheckmediajoB *job,
                             int flag);
 
