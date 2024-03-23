@@ -3393,7 +3393,7 @@ ex:;
 int Xorriso_refresh_ts_tags(struct XorrisO *xorriso,
                             struct burn_drive *drive,
                             void *ctx_unch, void *ctx_chng,
-                            int iso_lba, int session_size,
+                            off_t iso_lba, off_t session_size,
                             int checksum_block, int flag)
 {
  int i, ret, tag_type, look_for_tag, check_start, look_from_block, was_change;
@@ -3570,7 +3570,7 @@ no_ctx:;
  if(checksum_block > 0) {
    /* Verify and re-compute existing checksum tree and session tag */
    ret= Xorriso_refresh_ts_tags(xorriso, drive, ctx_unch, ctx_chng,
-                                iso_lba, session_size, checksum_block, 0);
+                                (off_t) iso_lba, (off_t) session_size, checksum_block, 0);
    if(ret == -2)
      goto no_ctx;
    if(ret <= 0)
