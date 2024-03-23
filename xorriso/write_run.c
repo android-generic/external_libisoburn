@@ -3314,7 +3314,7 @@ int Xorriso_update_iso_lba0(struct XorrisO *xorriso,
    }
  } else {
    /* This is a regular superblock relocation. Write full 64 kB. */
-   ret= Xorriso_overwrite_iso_head(xorriso, drive, head_buffer, 0, 0);
+   ret= Xorriso_overwrite_iso_head(xorriso, drive, head_buffer, (off_t) 0, 0);
    if(ret <= 0)
      return(ret);
  }
@@ -3563,7 +3563,8 @@ no_ctx:;
    }
  }
 
- ret= Xorriso_overwrite_iso_head(xorriso, drive, head_buffer, iso_lba, 0);
+ ret= Xorriso_overwrite_iso_head(xorriso, drive, head_buffer, (off_t) iso_lba,
+                                 0);
  if(ret <= 0)
    goto ex;
 
