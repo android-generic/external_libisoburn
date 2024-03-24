@@ -2,7 +2,7 @@
 /* Command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2023 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -270,8 +270,8 @@ struct XorrisO { /* the global context of xorriso */
  char application_use[SfileadrL];
 
  char session_logfile[SfileadrL];
- int session_lba;
- int session_blocks;
+ off_t session_lba;
+ off_t session_blocks;
 
  /* >>> put libburn/isoburn aspects here */
 
@@ -380,10 +380,10 @@ struct XorrisO { /* the global context of xorriso */
  char outdev_off_adr[SfileadrL]; /* Result of burn_drive_convert_fs_adr(outdev)
 		        	    when outdev gets acquired. */
 
- int grow_blindly_msc2; /* if >= 0 this causes growing from drive to drive.
-                           The value is used as block address offset for
-                           image generation. Like in: mkisofs -C msc1,msc2
-                         */
+ off_t grow_blindly_msc2; /* if >= 0 this causes growing from drive to drive.
+                             The value is used as block address offset for
+                             image generation. Like in: mkisofs -C msc1,msc2
+                           */
 
  int ban_stdio_write;
  int do_dummy;
@@ -622,7 +622,7 @@ struct XorrisO { /* the global context of xorriso */
                           */
 
  /* LBA of boot image after image loading */
- int loaded_boot_bin_lba;
+ off_t loaded_boot_bin_lba;
  /* Path of the catalog node after image loading */
  char loaded_boot_cat_path[SfileadrL];
 

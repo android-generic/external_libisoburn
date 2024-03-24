@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2021 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2666,9 +2666,9 @@ int Xorriso_write_session_log(struct XorrisO *xorriso, int flag)
      *(wpt++)= *rpt;
  }
  *wpt= 0;
- fprintf(fp, "%s %d %d %s\n",
-         Ftimetxt(time(0), timetext, 2), xorriso->session_lba,
-         xorriso->session_blocks, sfe);
+ fprintf(fp, "%s %.f %.f %s\n",
+         Ftimetxt(time(0), timetext, 2), (double) xorriso->session_lba,
+         (double) xorriso->session_blocks, sfe);
  fclose(fp);
  ret= 1;
 ex:;
@@ -3706,7 +3706,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= (xorriso->grow_blindly_msc2<0);
- sprintf(sfe, "%d", xorriso->grow_blindly_msc2);
+ sprintf(sfe, "%.f", (double) xorriso->grow_blindly_msc2);
  sprintf(line,"-grow_blindly %s\n",
          xorriso->grow_blindly_msc2 < 0 ? "off" : sfe);
  if(!(is_default && no_defaults))
