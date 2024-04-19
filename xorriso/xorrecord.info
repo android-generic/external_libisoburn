@@ -633,8 +633,8 @@ use_immed_bit="on"|"off"|"default"
      no progress indication.
      It may depend on the operating system whether -use_immed_bit is set
      to "off" by default.
-write_start_address=value
-     Set the block address on overwritable media where to start writing
+write_start_address=byte_offset
+     Set the byte address on overwritable media where to start writing
      the track.  With DVD+RW, DVD-RAM or BD-RE, byte_offset must be
      aligned to 2 kiB blocks, but better is 32 kiB on DVD and 64 kiB on
      BD. With formatted DVD-RW 32 kiB alignment is mandatory.
@@ -893,7 +893,7 @@ for libburnia-project.org
 10.2 Copyright
 ==============
 
-Copyright (c) 2011 - 2023 Thomas Schmitt
+Copyright (c) 2011 - 2024 Thomas Schmitt
 Permission is granted to distribute this text freely.  It shall only be
 modified in sync with the technical properties of xorriso.  If you make
 use of the license to derive modified versions of xorriso then you are
@@ -1057,21 +1057,21 @@ Node: Inquire7618
 Node: SetBurn10487
 Node: Verbose21111
 Node: NonCdrecord22661
-Node: Examples31491
-Node: ExDevices32152
-Node: ExMedium32370
-Node: ExBlank32633
-Node: ExFormat32854
-Node: ExDeformat33372
-Node: ExIsoSingle33639
-Node: ExIsoMulti33923
-Node: ExIsoFly35667
-Node: ExAfio36859
-Node: Files37857
-Node: Seealso38413
-Node: Bugreport38776
-Node: Legal39367
-Node: CommandIdx40296
-Node: ConceptIdx44068
+Node: Examples31496
+Node: ExDevices32157
+Node: ExMedium32375
+Node: ExBlank32638
+Node: ExFormat32859
+Node: ExDeformat33377
+Node: ExIsoSingle33644
+Node: ExIsoMulti33928
+Node: ExIsoFly35672
+Node: ExAfio36864
+Node: Files37862
+Node: Seealso38418
+Node: Bugreport38781
+Node: Legal39372
+Node: CommandIdx40301
+Node: ConceptIdx44073
 
 End Tag Table
