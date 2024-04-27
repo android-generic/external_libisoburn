@@ -27,6 +27,7 @@
 #define Xorriso_free_meM(pt) { \
   if(pt != NULL) \
     free((char *) pt); \
+  pt= NULL; \
   }
 
 

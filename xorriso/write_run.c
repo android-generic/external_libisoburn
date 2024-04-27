@@ -3616,7 +3616,7 @@ int Xorriso_adjust_relocated_sb(struct XorrisO *xorriso,
  if(ret <= 0)
    goto ex;
  ret= Xorriso_find_sb_checksum(xorriso, buffer, &vd_end, 0);
- if(ret <= 0)
+ if(ret < 0)
    goto ex;
  if(ret > 0) {
    checksum_block= ret - 1;
