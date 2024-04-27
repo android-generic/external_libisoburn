@@ -527,7 +527,7 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
        /* Convert volid search expression into lba */
        params_flag= 0;
        ret= Xorriso__bourne_to_reg(xorriso->image_start_value, adr_data, 0);
-       if(ret == 1)
+       if(ret >= 1)
          params_flag|= 4;
        ret= isoburn_get_mount_params_v2(drive, 4, adr_data, &lba, &track,
                                      &session, volid, params_flag);
