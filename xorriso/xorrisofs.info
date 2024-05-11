@@ -791,7 +791,7 @@ File: xorrisofs.info,  Node: SetHide,  Next: ImageId,  Prev: SetExtras,  Up: Opt
      them all.  "off" means visibility in all directory trees.
      These values may be combined.  E.g.: joliet:hfsplus
      This command does not apply to the boot catalog.  Rather use:
-     boot-catalog-hide
+     --boot-catalog-hide
 
 
 File: xorrisofs.info,  Node: ImageId,  Next: Bootable,  Prev: SetHide,  Up: Options
@@ -1251,9 +1251,19 @@ Examples:
      covers the whole output data.
      By default, appended partitions get marked in GPT only if GPT is
      produced because of other options.
+     This option raises the maximum number of appended partitions from 4
+     to 8.  But it is not guaranteed that the resulting GPT partition
+     will have the given partition_number.  Other GPT partitions may
+     emerge.  The final sorting by start block address may put one of
+     them in the partition entry with the desired number, so that the
+     appended partition will get a higher number.
+     Given MBR partition types get translated.  0xef becomes
+     C12A7328-F81F-11D2-BA4B-00A0C93EC93B, others become
+     EBD0A0A2-B9E5-4433-87C0-68B6B72699C7.
 -appended_part_as_apm
      Marks partitions from -append_partition in Apple Partition Map,
-     too.
+     too.  The partition number in APM will not be influenced by
+     -append_partition parameter partition_number.
      By default, appended partitions get marked in APM only if APM is
      produced because of other options and -part_like_isohybrid is
      enabled.
@@ -2002,7 +2012,7 @@ for libburnia-project.org
 11.2 Copyright
 ==============
 
-Copyright (c) 2011 - 2023 Thomas Schmitt
+Copyright (c) 2011 - 2024 Thomas Schmitt
 Permission is granted to distribute this text freely.  It shall only be
 modified in sync with the technical properties of xorriso.  If you make
 use of the license to derive modified versions of xorriso then you are
@@ -2037,10 +2047,10 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --gpt-iso-bootable Set Legacy BIOS bootable flag: SystemArea.
                                                               (line 159)
 * --gpt-iso-not-ro Do not set Read-only flag: SystemArea.     (line 164)
-* --gpt_disk_guid GPT GUID:              SystemArea.          (line 260)
+* --gpt_disk_guid GPT GUID:              SystemArea.          (line 270)
 * --grub2-boot-info Patch El Torito boot image: Bootable.     (line 109)
 * --grub2-mbr Install modern GRUB2 MBR:  SystemArea.          (line  81)
-* --grub2-sparc-core SUN SPARC core file: SystemArea.         (line 315)
+* --grub2-sparc-core SUN SPARC core file: SystemArea.         (line 325)
 * --hardlinks Recording of hardlink relations: SetExtras.     (line 130)
 * --mbr-force-bootable Enforce MBR bootable/active flag: SystemArea.
                                                               (line 148)
@@ -2080,16 +2090,16 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -A set Application Id:                 ImageId.             (line  34)
 * -abstract set Abstract File path:      ImageId.             (line  57)
 * -allow-lowercase lowercase in ISO file names: SetCompl.     (line  42)
-* -alpha-boot DEC Alpha SRM bootloader:  SystemArea.          (line 338)
+* -alpha-boot DEC Alpha SRM bootloader:  SystemArea.          (line 348)
 * -appended_part_as_apm Appended partitions in APM: SystemArea.
-                                                              (line 244)
+                                                              (line 253)
 * -appended_part_as_gpt Appended partitions in GPT: SystemArea.
                                                               (line 238)
 * -append_partition Append MBR or GPT partition after image: SystemArea.
                                                               (line 208)
 * -appid set Application Id:             ImageId.             (line  41)
 * -b El Torito PC-BIOS boot image:       Bootable.            (line  38)
-* -B SUN SPARC boot images:              SystemArea.          (line 300)
+* -B SUN SPARC boot images:              SystemArea.          (line 310)
 * -biblio set Biblio File path:          ImageId.             (line  62)
 * -boot-info-table Patch El Torito boot image: Bootable.      (line 104)
 * -boot-load-size El Torito boot image load size: Bootable.   (line  72)
@@ -2101,8 +2111,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -checksum_algorithm_iso choose .jigdo checksums: Jigdo.     (line  86)
 * -checksum_algorithm_template choose .template checksums: Jigdo.
                                                               (line  92)
-* -chrp-boot CHRP partition:             SystemArea.          (line 282)
-* -chrp-boot-part CHRP partition:        SystemArea.          (line 273)
+* -chrp-boot CHRP partition:             SystemArea.          (line 292)
+* -chrp-boot-part CHRP partition:        SystemArea.          (line 283)
 * -copyright set Copyright File path:    ImageId.             (line  66)
 * -cut_out insert piece of data file or device: SetInsert.    (line  22)
 * -D allow deep directory hierarchies:   SetExtras.           (line  60)
@@ -2114,7 +2124,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -disallow_dir_id_ext enforce ISO level 1 directory names: SetCompl.
                                                               (line  23)
 * -e El Torito EFI boot image:           Bootable.            (line  53)
-* -efi-boot-part EFI boot partition:     SystemArea.          (line 250)
+* -efi-boot-part EFI boot partition:     SystemArea.          (line 260)
 * -eltorito-alt-boot begin next boot catalog entry: Bootable. (line  47)
 * -eltorito-boot El Torito PC-BIOS boot image: Bootable.      (line  45)
 * -eltorito-catalog El Torito boot catalog name: Bootable.    (line 119)
@@ -2161,12 +2171,12 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -hide-rr-moved set deep directory relocation target: SetExtras.
                                                               (line  90)
 * -hide_iso_path keep a file invisible in ISO tree: SetHide.  (line  31)
-* -hppa-bootloader HP-PA bootloader file: SystemArea.         (line 327)
-* -hppa-cmdline HP-PA PALO command line: SystemArea.          (line 321)
-* -hppa-hdrversion HP-PA PALO header version: SystemArea.     (line 335)
-* -hppa-kernel_32 HP-PA kernel_32 file:  SystemArea.          (line 329)
-* -hppa-kernel_64 HP-PA kernel_64 file:  SystemArea.          (line 331)
-* -hppa-ramdisk HP-PA ramdisk file:      SystemArea.          (line 333)
+* -hppa-bootloader HP-PA bootloader file: SystemArea.         (line 337)
+* -hppa-cmdline HP-PA PALO command line: SystemArea.          (line 331)
+* -hppa-hdrversion HP-PA PALO header version: SystemArea.     (line 345)
+* -hppa-kernel_32 HP-PA kernel_32 file:  SystemArea.          (line 339)
+* -hppa-kernel_64 HP-PA kernel_64 file:  SystemArea.          (line 341)
+* -hppa-ramdisk HP-PA ramdisk file:      SystemArea.          (line 343)
 * -input-charset set character set of disk file names: Charset.
                                                               (line  17)
 * -iso-level define ISO 9660 limitations: SetCompl.           (line   7)
@@ -2203,8 +2213,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -max-iso9660-filenames allow 37 characters in ISO file names: SetCompl.
                                                               (line  61)
 * -md5-list set path of input checksum file: Jigdo.           (line  81)
-* -mips-boot MIPS Big Endian boot image: SystemArea.          (line 289)
-* -mipsel-boot MIPS Little Endian boot image: SystemArea.     (line 295)
+* -mips-boot MIPS Big Endian boot image: SystemArea.          (line 299)
+* -mipsel-boot MIPS Little Endian boot image: SystemArea.     (line 305)
 * -N omit version number in ISO file names: SetCompl.         (line  64)
 * -no-emul-boot El Torito boot image emulation: Bootable.     (line  86)
 * -no-pad do not add zeros to ISO tree:  SetProduct.          (line 101)
@@ -2228,7 +2238,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -part_like_isohybrid Mark partitions like with isohybrid: SystemArea.
                                                               (line 122)
 * -path-list read pathspecs from disk file: SetInsert.        (line   8)
-* -prep-boot-part PReP partition:        SystemArea.          (line 284)
+* -prep-boot-part PReP partition:        SystemArea.          (line 294)
 * -preparer set Preparer Id:             ImageId.             (line  55)
 * -prev-session set path for loading existing ISO image: Loading.
                                                               (line  21)
@@ -2245,8 +2255,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -root redirect ISO root directory:     SetInsert.           (line  85)
 * -rr_reloc_dir set deep directory relocation target: SetExtras.
                                                               (line  74)
-* -sparc-boot SUN SPARC boot images:     SystemArea.          (line 311)
-* -sparc-label SUN Disk Label text:      SystemArea.          (line 313)
+* -sparc-boot SUN SPARC boot images:     SystemArea.          (line 321)
+* -sparc-label SUN Disk Label text:      SystemArea.          (line 323)
 * -sysid set System Id:                  ImageId.             (line  43)
 * -transparent-compression enable recognition of zisofs files: SetInsert.
                                                               (line  63)
@@ -2276,7 +2286,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Abstract File, set path, -abstract:    ImageId.             (line  57)
 * ACL, record and load, --acl:           SetExtras.           (line 103)
 * APM, mark appended partitions, -appended_part_as_apm: SystemArea.
-                                                              (line 244)
+                                                              (line 253)
 * APM, _definition:                      SystemArea.          (line  16)
 * Application Id, set, -A, -appid:       ImageId.             (line  34)
 * Backup, enable fidelity, --for_backup: SetExtras.           (line  92)
@@ -2301,30 +2311,30 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line 104)
 * Bootability, bootable MBR partition, --mbr-force-bootable: SystemArea.
                                                               (line 148)
-* Bootability, control, --grub2-sparc-core: SystemArea.       (line 315)
+* Bootability, control, --grub2-sparc-core: SystemArea.       (line 325)
 * Bootability, control, --efi-boot:      Bootable.            (line  59)
-* Bootability, control, -alpha-boot:     SystemArea.          (line 338)
+* Bootability, control, -alpha-boot:     SystemArea.          (line 348)
 * Bootability, control, -b, -eltorito-boot: Bootable.         (line  38)
-* Bootability, control, -B, -sparc-boot: SystemArea.          (line 300)
+* Bootability, control, -B, -sparc-boot: SystemArea.          (line 310)
 * Bootability, control, -e:              Bootable.            (line  53)
 * Bootability, control, -eltorito-platform: Bootable.         (line  63)
-* Bootability, control, -hppa-bootloader: SystemArea.         (line 327)
-* Bootability, control, -hppa-cmdline:   SystemArea.          (line 321)
-* Bootability, control, -hppa-hdrversion: SystemArea.         (line 335)
-* Bootability, control, -hppa-kernel_32: SystemArea.          (line 329)
-* Bootability, control, -hppa-kernel_64: SystemArea.          (line 331)
-* Bootability, control, -hppa-ramdisk:   SystemArea.          (line 333)
-* Bootability, control, -mips-boot:      SystemArea.          (line 289)
-* Bootability, control, -mipsel-boot:    SystemArea.          (line 295)
+* Bootability, control, -hppa-bootloader: SystemArea.         (line 337)
+* Bootability, control, -hppa-cmdline:   SystemArea.          (line 331)
+* Bootability, control, -hppa-hdrversion: SystemArea.         (line 345)
+* Bootability, control, -hppa-kernel_32: SystemArea.          (line 339)
+* Bootability, control, -hppa-kernel_64: SystemArea.          (line 341)
+* Bootability, control, -hppa-ramdisk:   SystemArea.          (line 343)
+* Bootability, control, -mips-boot:      SystemArea.          (line 299)
+* Bootability, control, -mipsel-boot:    SystemArea.          (line 305)
 * Bootability, El Torito section id string, -eltorito-id: Bootable.
                                                               (line  93)
 * Bootability, El Torito selection criteria, -eltorito-selcrit: Bootable.
                                                               (line 100)
 * Bootability, fill System Area e.g. by MBR, -G, --embedded-boot, -generic-boot: SystemArea.
                                                               (line  68)
-* Bootability, for CHRP, -chrp-boot-part: SystemArea.         (line 273)
-* Bootability, for EFI, -efi-boot-part:  SystemArea.          (line 250)
-* Bootability, for PReP, -prep-boot-part: SystemArea.         (line 284)
+* Bootability, for CHRP, -chrp-boot-part: SystemArea.         (line 283)
+* Bootability, for EFI, -efi-boot-part:  SystemArea.          (line 260)
+* Bootability, for PReP, -prep-boot-part: SystemArea.         (line 294)
 * Bootability, GPT Legacy BIOS bootable, --gpt-iso-bootable: SystemArea.
                                                               (line 159)
 * Bootability, GPT Read-only flag, --gpt-iso-not-ro: SystemArea.
@@ -2346,7 +2356,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line 122)
 * Bootability, patch System Area partition table, --protective-msdos-label: SystemArea.
                                                               (line 143)
-* Bootability, SUN Disk Label text, -sparc-label: SystemArea. (line 313)
+* Bootability, SUN Disk Label text, -sparc-label: SystemArea. (line 323)
 * Bootability, type of ISO MBR partition, -iso_mbr_part_type: SystemArea.
                                                               (line 129)
 * Bugs, reporting:                       Bugreport.           (line   6)
@@ -2365,7 +2375,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Disk files, exclude, -exclude-list:    SetInsert.           (line  54)
 * Disk files, exclude, -m, -exclude, -x, -old-exclude: SetInsert.
                                                               (line  41)
-* Disk GUID, for GPT, --gpt_disk_guid:   SystemArea.          (line 260)
+* Disk GUID, for GPT, --gpt_disk_guid:   SystemArea.          (line 270)
 * disk_path, _definition:                Insert.              (line   7)
 * ECMA-119, _definition:                 Standards.           (line   6)
 * El Torito, _definition:                Bootable.            (line  13)
@@ -2524,26 +2534,26 @@ Node: SetProduct15465
 Node: SetCompl21036
 Node: SetExtras23628
 Node: SetHide35237
-Node: ImageId37234
-Node: Bootable41516
-Node: SystemArea47802
-Node: Charset66861
-Node: Jigdo67886
-Node: Miscellaneous72856
-Node: Examples74501
-Node: ExSimple74995
-Node: ExGraft75478
-Node: ExMkisofs76778
-Node: ExGrowisofs78586
-Node: ExIncBackup79776
-Node: ExIncBckAcc82952
-Node: ExBootable84657
-Node: Files88839
-Node: Environ89934
-Node: Seealso90807
-Node: Bugreport91458
-Node: Legal92051
-Node: CommandIdx92948
-Node: ConceptIdx110086
+Node: ImageId37236
+Node: Bootable41518
+Node: SystemArea47804
+Node: Charset67532
+Node: Jigdo68557
+Node: Miscellaneous73527
+Node: Examples75172
+Node: ExSimple75666
+Node: ExGraft76149
+Node: ExMkisofs77449
+Node: ExGrowisofs79257
+Node: ExIncBackup80447
+Node: ExIncBckAcc83623
+Node: ExBootable85328
+Node: Files89510
+Node: Environ90605
+Node: Seealso91478
+Node: Bugreport92129
+Node: Legal92722
+Node: CommandIdx93619
+Node: ConceptIdx110757
 
 End Tag Table
