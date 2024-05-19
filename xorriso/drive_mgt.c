@@ -1083,7 +1083,7 @@ int Xorriso_toc(struct XorrisO *xorriso, int flag)
  char *sno = NULL;
  int sno_len, i, is_bdr_pow= 0, int_start_lba= -1, int_end_lba= -1;
  off_t lba= 0, nwa= -1, track_size, session_size, first_track_start= 0;
- off_t num_session_data, num_session_other, num_data, other_data= 0;
+ off_t num_session_data, num_session_other, num_data= 0, other_data= 0;
  off_t emul_lba, end_lba, image_blocks, overburn_blocks= 0;
 
  ret= Xorriso_get_drive_handles(xorriso, &dinfo, &drive,
