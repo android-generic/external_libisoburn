@@ -126,7 +126,7 @@ int Xorriso_cdrskin(struct XorrisO *xorriso, char *whom, int argc, char **argv,
  int do_atip= 0, do_checkdrive= 0, do_eject= 0, do_scanbus= 0;
  int do_toc= 0, do_verbous= 0, do_version= 0, do_help= 0, do_waiti= 0;
  int do_multi= 0, do_msinfo= 0, do_grow= 0, do_isosize= 0, do_xa1= 0;
- int do_auto_close= 0;
+ int do_auto_close= 0, mem_current_interpreter;
  double write_start_address= -1.0, tsize= -1.0, mem_auto_close;
  char *track_source= NULL, *dev_adr= NULL, *cpt;
  char mem_report_about_text[80], *report_about= "SORRY", blank_mode[80];
@@ -182,6 +182,9 @@ static char blank_help[][80]= {
 "\tformat_overwrite\tformat a DVD-RW to \"Restricted Overwrite\"",
 "@End_of_helptexT@"
 };
+
+ mem_current_interpreter= xorriso->current_interpreter;
+ xorriso->current_interpreter= 2;
 
  mem_do_close= xorriso->do_close;
  mem_auto_close= xorriso->auto_close;
@@ -595,6 +598,7 @@ ex:;
  xorriso->auto_close= mem_auto_close;
  Xorriso_free_meM(dev_adr);
  Xorriso_free_meM(track_source);
+ xorriso->current_interpreter= mem_current_interpreter;
  return(ret);
 }
 
@@ -1374,7 +1378,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  int do_print_size= 0, fd, idx, iso_level= -1, palohdrversion;
  int was_failure= 0, fret, lower_r= 0, zero= 0;
  int dir_mode= -1, file_mode= -1, count, partition_number;
- int allow_dir_id_ext= -1;
+ int allow_dir_id_ext= -1, mem_current_interpreter;
  int root_seen= 0, do_md5_mem, option_d= 0, arg_count;
  mode_t mode_and, mode_or;
  int with_boot_image= 0, with_cat_path= 0, with_emul_toc= 0;
@@ -1390,6 +1394,9 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  char *sort_weight_args[4], *bless_args[6], *sa_path;
 
  struct stat stbuf;
+
+ mem_current_interpreter= xorriso->current_interpreter;
+ xorriso->current_interpreter= 1;
 
  Xorriso_alloc_meM(sfe, char, 5*SfileadrL);
  Xorriso_alloc_meM(adr, char, SfileadrL+8);
@@ -2852,6 +2859,7 @@ ex:;
  Xorriso_free_meM(eff_path);
  Xorriso_free_meM(indev);
  Xorriso_free_meM(old_root);
+ xorriso->current_interpreter= mem_current_interpreter;
  return(ret);
 }
 

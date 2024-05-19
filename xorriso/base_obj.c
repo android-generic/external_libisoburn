@@ -121,6 +121,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
    m->initial_wdx[0]= 0;
  m->no_rc= 0;
  m->argument_emulation= 0;
+ m->current_interpreter= 0;
 
  m->rc_filename_count= Xorriso_rc_nuM;
  for(i=0;i<m->rc_filename_count-1;i++)
