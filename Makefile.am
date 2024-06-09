@@ -297,7 +297,13 @@ EXTRA_DIST = \
 	xorriso/changelog.txt \
 	xorriso/xorriso_buildstamp_none.h \
 	xorriso/README_gnu_xorriso \
+	xorriso/make_xorriso_standalone.sh \
 	xorriso/make_docs.sh \
+	xorriso/unite_html_b_line.c \
+	xorriso/convert_man_to_html.sh \
+	xorriso/man_xorriso_to_html.sh \
+	xorriso/man_xorrisofs_to_html.sh \
+	xorriso/man_xorrecord_to_html.sh \
 	releng/README \
 	releng/auto_cxx \
 	releng/auto_isocontent \
