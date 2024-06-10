@@ -338,7 +338,6 @@ info_TEXINFOS = \
 # EXTRA_TEXINFOS = xorriso-dd-target/xorriso-dd-target.texi
 
 EXTRA_DIST = \
-	xorriso.pc.in \
 	version.h.in \
 	README \
 	AUTHORS \
@@ -349,6 +348,12 @@ EXTRA_DIST = \
 	xorriso/changelog.txt \
 	xorriso/xorriso_buildstamp_none.h \
 	xorriso/make_docs.sh \
+	xorriso/make_xorriso_standalone.sh \
+	xorriso/unite_html_b_line.c \
+	xorriso/convert_man_to_html.sh \
+	xorriso/man_xorriso_to_html.sh \
+	xorriso/man_xorrisofs_to_html.sh \
+	xorriso/man_xorrecord_to_html.sh \
 	$(man_MANS) \
 	doc/susp_aaip_2_0.txt \
 	doc/susp_aaip_isofs_names.txt \
@@ -362,6 +367,7 @@ EXTRA_DIST = \
 	frontend/xorriso_broker.sh \
 	frontend/grub-mkrescue-sed.sh \
 	xorriso-dd-target/xorriso-dd-target \
+	test/merge_debian_isos \
 	libisofs/aaip-os-dummy.c \
 	libisofs/aaip-os-linux.c \
 	libisofs/aaip-os-freebsd.c \
