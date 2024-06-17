@@ -380,7 +380,7 @@ File: xorrisofs.info,  Node: SetProduct,  Next: SetCompl,  Prev: SetInsert,  Up:
      So it is still possible to mount the first session and to find the
      start blocks of the further sessions.
      The price is 64 KiB extra space consumption.  If -partition_offset
-     is non-zero, then it is 128 KiB plus twice the partition setup.
+     is non-zero, then it is 128 KiB plus twice the partition offset.
 --no-emul-toc
      Do not write a second superblock with the first session into
      random-access files.
@@ -2531,29 +2531,29 @@ Node: Options6762
 Node: Loading7489
 Node: SetInsert9530
 Node: SetProduct15465
-Node: SetCompl21036
-Node: SetExtras23628
-Node: SetHide35237
-Node: ImageId37236
-Node: Bootable41518
-Node: SystemArea47804
-Node: Charset67532
-Node: Jigdo68557
-Node: Miscellaneous73527
-Node: Examples75172
-Node: ExSimple75666
-Node: ExGraft76149
-Node: ExMkisofs77449
-Node: ExGrowisofs79257
-Node: ExIncBackup80447
-Node: ExIncBckAcc83623
-Node: ExBootable85328
-Node: Files89510
-Node: Environ90605
-Node: Seealso91478
-Node: Bugreport92129
-Node: Legal92722
-Node: CommandIdx93619
-Node: ConceptIdx110757
+Node: SetCompl21037
+Node: SetExtras23629
+Node: SetHide35238
+Node: ImageId37237
+Node: Bootable41519
+Node: SystemArea47805
+Node: Charset67533
+Node: Jigdo68558
+Node: Miscellaneous73528
+Node: Examples75173
+Node: ExSimple75667
+Node: ExGraft76150
+Node: ExMkisofs77450
+Node: ExGrowisofs79258
+Node: ExIncBackup80448
+Node: ExIncBckAcc83624
+Node: ExBootable85329
+Node: Files89511
+Node: Environ90606
+Node: Seealso91479
+Node: Bugreport92130
+Node: Legal92723
+Node: CommandIdx93620
+Node: ConceptIdx110758
 
 End Tag Table

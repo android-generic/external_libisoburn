@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.7, May 07, 2024"
+.TH XORRISOFS 1 "Version 1.5.7, Jun 17, 2024"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -392,7 +392,7 @@ then the second superblock will not be overwritten. So it is still possible to
 mount the first session and to find the start blocks of the further sessions.
 .br
 The price is 64 KiB extra space consumption. If \-partition_offset is non\-zero,
-then it is 128 KiB plus twice the partition setup.
+then it is 128 KiB plus twice the partition offset.
 .TP
 \fB--no-emul-toc\fR
 Do not write a second superblock with the first session into random\-access
