@@ -1295,6 +1295,8 @@ int isoburn_report_iso_error(int iso_error_code, char msg_text[], int os_errno,
                  0= do not return anything in info (do not even touch it)
                  1= copy volume id to info (info needs 33 bytes)
                  2= do not touch info (caller will copy 64 kB header to it)
+                 3= copy creation time to info (info needs 18 bytes)
+                 4= copy modification time to info (info needs 18 bytes)
                bit14= -reserved -
                bit15= -reserved-
    @return 1 seems to be a valid ISO image , 0 format not recognized, <0 error
@@ -1315,7 +1317,7 @@ int isoburn_read_iso_head_parse(unsigned char *data,
  info_mode= flag&255;
  if(info_mode==0) {
    ;
- } else if(info_mode==1) {
+ } else if(info_mode==1) { /* Volume Id */
    strncpy(info, (char *) (data+40), 32);
    info[32]= 0;
    for(i= strlen(info)-1; i>=0; i--)
@@ -1325,6 +1327,12 @@ int isoburn_read_iso_head_parse(unsigned char *data,
        info[i]= 0;
  } else if(info_mode==2) {
    ;
+ } else if(info_mode == 3) { /* Creation Time */
+   strncpy(info, (char *) (data + 813), 17);
+   info[17]= 0;
+ } else if(info_mode == 4) { /* Modification Time */
+   strncpy(info, (char *) (data + 830), 17);
+   info[17]= 0;
  } else {
    isoburn_msgs_submit(NULL, 0x00060000,
                "Program error: Unknown info mode with isoburn_read_iso_head()",

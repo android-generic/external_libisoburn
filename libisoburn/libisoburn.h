@@ -730,7 +730,7 @@ void isoburn_toc_disc_free(struct isoburn_toc_disc *disc);
 
 /** Try whether the data at the given address look like a ISO 9660
     image header and obtain its alleged size. Depending on the info mode
-    one other string of text information can be retrieved too.
+    one string of text information or data can be retrieved too.
     @since 0.1.6
     @param d     The drive with the medium to inspect
     @param lba   The block number from where to read
@@ -740,7 +740,14 @@ void isoburn_toc_disc_free(struct isoburn_toc_disc *disc);
                  0= do not return anything in info (do not even touch it)
                  1= copy volume id to info (info needs 33 bytes)
                  2= @since 0.2.2 :
-                    copy 64 kB header to info (needs 65536 bytes) 
+                    copy 64 kB header to info (needs 65536 bytes) .
+                    No trailing zero gets appended.
+                 3= @since 1.5.8 :
+                    copy creation time to info (info needs 18 bytes).
+                    info[16] is the binary timezone offset x 15 minutes east
+                 4= @since 1.5.8 :
+                    copy modification time to info (info needs 18 bytes).
+                    info[16] is the binary timezone offset x 15 minutes east
                 bit12= @since 1.5.6 :
                        Read even if the start of multi-session emulation 
                        yielded a read error
