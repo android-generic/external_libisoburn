@@ -3018,6 +3018,14 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
+ is_default= (xorriso->toc_info_type == 1);
+ sprintf(line, "-toc_info_type %s%s\n",
+         xorriso->toc_info_type == 3 ? "creation_time" :
+         xorriso->toc_info_type == 4 ? "modification_time" : "volid",
+         xorriso->toc_time_form == 0 ? "_gmt" : "");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+
  is_default= (xorriso->mount_opts_flag == 0);
   sprintf(line,"-mount_opts %s\n",
           xorriso->mount_opts_flag & 1 ? "shared" : "exclusive");

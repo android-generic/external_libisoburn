@@ -2,7 +2,7 @@
 /* xorriso - libisoburn higher level API which creates, loads, manipulates
              and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2023 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1216,7 +1216,7 @@ int Xorriso_lst_destroy_all(struct Xorriso_lsT **lstring, int flag);
    Xorriso_eval_problem_status()
    One should follow its eventual advice to abort.
 
-   Commands with a varying number of arguments get then passed like
+   Commands with a varying number of arguments get them passed like
    Xorriso_interpreter(). E.g.:
      int Xorriso_option_add(struct XorrisO *xorriso, int argc, char **argv,
                             int *idx, int flag);
@@ -2144,6 +2144,11 @@ int Xorriso_option_temp_mem_limit(struct XorrisO *xorriso, char *size,
 */
 /* @since 0.1.0 */
 int Xorriso_option_toc(struct XorrisO *xorriso, int flag);
+
+/* Command -toc_info_type */
+/* @since 1.5.8 */
+int Xorriso_option_toc_info_type(struct XorrisO *xorriso, char *mode,
+                                 int flag);
 
 /* Command -toc_of */
 /* @since 1.2.6 */
