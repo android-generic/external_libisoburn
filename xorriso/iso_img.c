@@ -1163,13 +1163,11 @@ int Xorriso_mount(struct XorrisO *xorriso, char *dev, int adr_mode,
    drive= dinfo[0].drive;
  }
 
- if(adr_mode == 4 && strlen(adr_pt) <= 80) {
-   ret= Xorriso__bourne_to_reg(adr_pt, adr_data, 0);
-   if(ret == 1) {
-     params_flag|= 4;
-     adr_pt= adr_data;
-   }
- }
+ ret= Xorriso_prepare_load_search(xorriso, "-mount", adr_mode, adr_pt,
+                                  adr_data, &params_flag, 0);
+ if(ret <= 0)
+   goto ex;
+ adr_pt= adr_data;
  ret= isoburn_get_mount_params_v2(drive, adr_mode, adr_pt, &lba, &track,
                                   &session, volid, params_flag);
  Xorriso_process_msg_queues(xorriso,0);
