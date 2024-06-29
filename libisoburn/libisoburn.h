@@ -552,6 +552,14 @@ void isoburn_disc_erase(struct burn_drive *drive, int fast);
                     3= adr_value itself is the lba to be used
                     4= start lba of last session with volume id
                        given by adr_value
+                    @since 1.5.8 :
+                    5= start lba of last session with modification time
+                       exactly as given by adr_value. adr_value is seconds
+                       since 1970 GMT (i.e. time_t as decimal number string)
+                    6= start lba of last session with modification time
+                       not after adr_value (seconds after 1970 GMT)
+                    7= start lba of first session with modification time
+                       not before adr_value (seconds after 1970 GMT)
     @param adr_value A string describing the value to be eventually used.
     @param flag Bitfield for control purposes.
                 bit0= @since 0.2.2
@@ -560,6 +568,8 @@ void isoburn_disc_erase(struct burn_drive *drive, int fast);
                       at adr_value-16 and eventually adjust setting. 
                 bit1= insist in seeing a disc object with at least one session
                 bit2= with adr_mode 4: use adr_value as regular expression
+                      with adr_mode 5 to 7: use creation time rather than
+                                            modification time
 */
 int isoburn_set_msc1(struct burn_drive *d, int adr_mode, char *adr_value,
                      int flag);
@@ -784,6 +794,14 @@ int isoburn_read_iso_head_v2(struct burn_drive *d, off_t lba,
                     3= adr_value itself is the lba to be used
                     4= start lba of last session with volume id
                        given by adr_value
+                    @since 1.5.8 :
+                    5= start lba of last session with modification time
+                       exactly as given by adr_value. adr_value is seconds
+                       since 1970 GMT (i.e. time_t as decimal number string)
+                    6= start lba of last session with modification time
+                       not after adr_value (seconds after 1970 GMT)
+                    7= start lba of first session with modification time
+                       not before adr_value (seconds after 1970 GMT)
     @param adr_value A string describing the value to be eventually used.
     @param lba       returns the block address of the entity, -1 means invalid
     @param track     returns the track number of the entity, -1 means invalid
@@ -791,6 +809,8 @@ int isoburn_read_iso_head_v2(struct burn_drive *d, off_t lba,
     @param volid     returns the volume id of the entity if it is a ISO session
     @param flag      Bitfield for control purposes.
                      bit2= with adr_mode 4: use adr_value as regular expression
+                           with adr_mode 5 to 7: use creation time rather than
+                                                 modification time
     @return          <=0 error , 1 ok, ISO session, 2 ok, not an ISO session
 */
 int isoburn_get_mount_params(struct burn_drive *d,
