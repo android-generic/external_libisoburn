@@ -2198,8 +2198,9 @@ int isoburn_set_msc1(struct burn_drive *d, int adr_mode, char *adr_value,
  struct isoburn_toc_session **sessions= NULL;
  struct isoburn_toc_track **tracks= NULL;
  static char mode_names[][20]= {"auto", "session", "track", "lba", "volid",
-                                "at_time", "not_after", "not_before"};
- static int max_mode_names= 7;
+                                "at_time", "not_after", "not_before",
+                                "before", "after"};
+ static int max_mode_names= 9;
  regex_t re;
  regmatch_t match[1];
  enum burn_disc_status s;
@@ -2227,7 +2228,7 @@ not_found:;
      if(adr_mode<0 || adr_mode>max_mode_names)
        goto unknown_mode;
      sprintf(msg, "Failed to find \"%s\" \"%s%s\"", mode_names[adr_mode],
-                  adr_mode >= 5 && adr_mode <= 7 ? "=" : "",
+                  adr_mode >= 5 && adr_mode <= 9 ? "=" : "",
                   strlen(adr_value)<=80 ?  adr_value : "-oversized-string-");
      isoburn_msgs_submit(o, 0x00060000, msg, 0, "FAILURE", 0);
      ret= 0; goto ex;
@@ -2287,7 +2288,7 @@ not_found:;
      if(ret==2)
        o->fabricated_msc1-= 16;
    }
- } else if(adr_mode >= 4 && adr_mode <= 7) {
+ } else if(adr_mode >= 4 && adr_mode <= 9) {
    /* search for volume id that is equal to adr_value */
    if(adr_mode == 4 && (flag & 4)) {
      ret= regcomp(&re, adr_value, 0);
@@ -2314,7 +2315,7 @@ not_found:;
        ret= isoburn_toc_track_get_emul_v2(tracks[0], &lba, &size, volid, 0);
        if(ret < 0)
      continue;
-       if(ret == 0 || (adr_mode >= 5 && adr_mode <= 7)) {
+       if(ret == 0 || (adr_mode >= 5 && adr_mode <= 9)) {
          isoburn_get_track_lba(tracks[0], &lba, 0);
          info_type= (adr_mode == 4 ? 1 : 3 + !!(flag & 4));
          ret= isoburn_read_iso_head_v2(d, lba, &size, volid, info_type);
@@ -2343,6 +2344,14 @@ not_found:;
      continue;
          } else if(adr_mode == 7) {
            if(seconds >= (time_t) adr_num) {
+             best_lba= lba;
+             goto take_best_lba;
+           }
+         } else if(adr_mode == 8) {
+           if(seconds >= (time_t) adr_num)
+     continue;
+         } else if(adr_mode == 9) {
+           if(seconds > (time_t) adr_num) {
              best_lba= lba;
              goto take_best_lba;
            }
