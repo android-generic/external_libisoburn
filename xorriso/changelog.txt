@@ -20990,7 +20990,7 @@ Initialized a variable which has complicated ways of getting set
 libisoburn/burn_wrap.c
 Bug fix: Size assessment of ISO images smaller than 32 KiB yielded random values
 
-19 May 2024  []
+19 May 2024  [2c608c9]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -21019,22 +21019,110 @@ Updated change log and web page
 * The maximum number of appended GPT partitions was increased from 4 to 8
 
 
-[]
+2024.05.19.204636  [7e4a714]
 xorriso/xorriso_private.h
 xorriso/base_obj.c
+xorriso/parse_exec.c
 xorriso/emulators.c
 xorriso/iso_tree.c
->>> Suppressed warnings about non existing boot equipment files if mkisofs
-    emulation
-    new struct XorrisO member .active_emulation, set by Xorriso_genisofs and
-    Xorriso_cdrskin
-     
+Suppressed warnings about non existing boot equipment files when
+mkisofs emulation is active
+
+09 Jun 2024  [e4bcfa4]
+xorriso/make_xorriso_standalone.sh
+Using locally installed autotools files instead of libisoburn files
+when generating a GNU xorriso tarball
+
+09 Jun 2024  [fad0413]
+Makefile.am
+Included in libisoburn tarball the software needed to produce GNU xorriso
+
+10 Jun 2024  [67e5e48]
+xorriso/xorriso_makefile_am.txt
+Included in GNU xorriso tarball the software needed to produce GNU xorriso
+from library sources. Fixed rarely used "make dist" of GNU xorriso tarball.
+
+17 Jun 2024  [25743e4]
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Fixed a wrong word in man xorrisofs
+
+2024.06.28.065555  [9222d38]
+xorriso/misc_funct.c
+Added YYYY_MM_DD_HHMMSS to the decodable forms of timestamps
+
+2024.06.28.135605  [2306175]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+New info return modes 3 "Creation Time" and 4 "Modification Time"
+with isoburn_read_iso_head() and isoburn_read_iso_head_v2()
+
+2024.06.28.144204  [7f1abc4]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/parse_exec.c
+xorriso/opts_p_z.c
+xorriso/drive_mgt.c
+xorriso/iso_img.c
+xorriso/text_io.c
+xorriso/misc_funct.h
+xorriso/misc_funct.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New command -toc_info_type
+
+2024.06.29.162751  [9ea7656]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+New address modes 5 to 7 for isoburn_set_msc1(), isoburn_get_mount_params(),
+isoburn_get_mount_params_v2()
+
+2024.06.29.212258  [2e4b824]
+libisoburn/libisoburn.h
+libisoburn/burn_wrap.c
+New address modes 8 and 9 for isoburn_set_msc1(), isoburn_get_mount_params(),
+isoburn_get_mount_params_v2()
+
+2024.06.29.213042  [5133b9c]
+xorriso/parse_exec.h
+xorriso/parse_exec.c
+xorriso/opts_d_h.c
+xorriso/drive_mgt.c
+xorriso/iso_img.c
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New entities "at_time", "before", "after", "not_after", "not_before" for
+commands -load, -mount, -mount_cmd, -session_string, -truncate_overwritable
+
+30 Jun 2024  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.7 - 2024.06.29.213042
+* New command -toc_info_type
+* New info return modes 3 "Creation Time" and 4 "Modification Time"
+  with isoburn_read_iso_head() and isoburn_read_iso_head_v2()
+* New entities "at_time", "before", "after", "not_after", "not_before" for
+  commands -load, -mount, -mount_cmd, -session_string, -truncate_overwritable
+* New address modes 5 to 9 for isoburn_set_msc1(), isoburn_get_mount_params(),
+  isoburn_get_mount_params_v2()
 
 
->>> Date: Sat, 23 Mar 2024 17:43:48 +0800
->>> From: Eric Long <i@hack3r.moe>
->>> To: scdbackup@gmx.net
->>> Subject: libisoburn: Please update config.{sub,guess} in release tarball
+  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.7 - 
+
 
   []
 ChangeLog
