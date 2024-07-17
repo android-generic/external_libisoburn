@@ -882,6 +882,7 @@ int isoburn_ropt_new(struct isoburn_read_opts **new_o, int flag)
  o->noaaip= 1;
  o->noacl= 1;
  o->noea= 1;
+ o->lfa_flags= 0;
  o->noino= 1;
  o->nomd5= 1;
  o->preferjoliet= 0;
@@ -983,6 +984,7 @@ int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext)
  o->map_mode= (ext >> 12) & 3;
  o->do_joliet_map= !!(ext & 16384);
  o->joliet_map_mode= !!(ext & 32768);
+ o->lfa_flags= !!(ext & (1 << 16));
  return(1);
 }
 

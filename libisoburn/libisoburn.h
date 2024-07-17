@@ -438,9 +438,13 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                         (depending on media type and drive this might
                          help or it might make the resulting toc even worse)
                   bit4= do not emulate table of content on overwritable media
-                  bit5= ignore ACL from external filesystems
+                  bit5= ignore ACL from external filesystems.
+                        This can later be overriden by isoburn_read_image()
+                        according to its isoburn_read_opts.
                   bit6= ignore POSIX Extended Attributes from external
                         filesystems (xattr)
+                        This can later be overriden by isoburn_read_image()
+                        according to its isoburn_read_opts.
                   bit7= pretend read-only profile and scan for table of content
                   bit8= re-assess already acquired (*drive_infos)[0] rather
                         than acquiring adr
@@ -452,6 +456,12 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                  bit10= if not bit6: accept all xattr namespaces from external
                                      filesystems, not only "user.".
                         @since 1.5.0
+                 bit11= do not ignore Linux-like file attributes (chattr) from
+                        external filesystems. See occurences of "lfa_flags"
+                        and "chattr" in libisofs.h.
+                        This can later be overriden by isoburn_read_image()
+                        according to its isoburn_read_opts.
+                        @since 1.5.8
     @return       1 = success , 0 = drive not found , <0 = other error
 
     Please excuse the typo "aquire" in the function name.
@@ -941,10 +951,12 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
                      @since 0.3.4
                      Do not obtain ACL from external filesystem objects (e.g.
                      local filesystem files).
+                     This overrides the setting by isoburn_drive_aquire().
                bit7= noea
                      @since 0.3.4
-                     Do not obtain XFS-style Extended Attributes from external
-                     filesystem objects (e.g.  local filesystem files).
+                     Do not obtain XFS-style Extended Attributes (xattr) from
+                     external filesystem objects (e.g. local filesystem files).
+                     This overrides the setting by isoburn_drive_aquire().
                bit8= noino
                      @since 0.4.0
                      Do not load eventual inode numbers from RRIP entry PX,
@@ -988,6 +1000,11 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
                                     record (not suitable for writing them to
                                     a new ISO filesystem)
                      1 = stripped:  strip off trailing ";1" or ".;1"
+              bit16= lfa_flags
+                     Obtain Linux file attribute flags (chattr) from
+                     external filesystem objects (e.g. local filesystem files).
+                     This overrides the setting by isoburn_drive_aquire().
+                     @since 1.5.8
 
     @return    1 success, <=0 failure
 */
@@ -1008,6 +1025,7 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
 #define isoburn_ropt_map_lowercase ( 2048 | 12288 )
 #define isoburn_ropt_joliet_unmapped  ( 16384 | 0)
 #define isoburn_ropt_joliet_stripped  ( 16384 | 32768)
+#define isoburn_ropt_lfa_flags        (1 << 16)
 
 int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext);
 int isoburn_ropt_get_extensions(struct isoburn_read_opts *o, int *ext);
