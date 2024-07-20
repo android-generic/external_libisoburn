@@ -2266,7 +2266,7 @@ int Xorriso_option_write_type(struct XorrisO *xorriso, char *mode, int flag)
 }
 
 
-/* Option -xattr "on"|"off" */
+/* Option -xattr "on"|"any"|"off" */
 int Xorriso_option_xattr(struct XorrisO *xorriso, char *mode, int flag)
 {
  int ret;

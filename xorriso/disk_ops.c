@@ -1160,6 +1160,7 @@ int Xorriso_findx_action(struct XorrisO *xorriso, struct FindjoB *job,
  gid_t group= 0;
  time_t date= 0;
  mode_t mode_or= 0, mode_and= ~1;
+ uint64_t chattr_flags;
  char *target, *text_2, *wdi_mem= NULL, *disk_prefix, *iso_path= NULL;
  char *basename;
  struct FindjoB *subjob;
@@ -1168,7 +1169,8 @@ int Xorriso_findx_action(struct XorrisO *xorriso, struct FindjoB *job,
  Xorriso_alloc_meM(iso_path, char, SfileadrL);
 
  action= Findjob_get_action_parms(job, &target, &text_2, &user, &group,
-                                &mode_and, &mode_or, &type, &date, &subjob, 0);
+                                  &mode_and, &mode_or, &type, &date, &subjob,
+                                  &chattr_flags, 0);
  if(action<0)
    action= 0;
  if(action==15 || action==16 || action==18 || action==19 || action==20) {

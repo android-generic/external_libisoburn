@@ -173,7 +173,26 @@ struct XorrisO { /* the global context of xorriso */
                                 namespaces, not only "user."
                        if bit3: export to local filesystem all xattr
                                 namespaces, not only "user."
+                bit11= read lfa_flags (chattr) from local file objects and
+                       write them into the ISO filesystem
+                bit12= restore lfa_flags when restoring file
+                bit13= do not restore known superuser lfa_flags
+                bit14= restore only known lfa_flags
               */
+
+ int lfa_flags_setting;   /* Current settings of command -lfa_flags
+                                 bit0= on
+                                 bit1= auto_su
+                             bit11-14= at the end of the command these bits
+                                       get put into .do_aaip if bit0 is on.
+                                       Else the lfa bits of do_aaip will be set
+                                       to 0.
+                          */
+ int lfa_flags_default; /* Default for lfa_flags_setting */
+
+ uint64_t lfa_restore_mask;   /* At most the flag bits which are set here will
+                                 be restored when a file gets restored to disk
+                              */
 
  int do_md5;  /* bit0= read MD5 array
                  bit1= write session MD5

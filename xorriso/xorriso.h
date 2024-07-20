@@ -1359,6 +1359,13 @@ int Xorriso_option_changes_pending(struct XorrisO *xorriso, char *state,
 /* @since 0.3.0 */
 int Xorriso_option_charset(struct XorrisO *xorriso, char *name, int flag);
 
+/* Commands -chattr alias -chattri and -chattr_r alias -chattr_ri */
+/* @param flag   bit0=recursive -chattr_r
+*/
+/* @since 1.5.8 */
+int Xorriso_option_chattri(struct XorrisO *xorriso, char *chattr_text,
+                           int argc, char **argv, int *idx, int flag);
+
 /* Command -check_md5 and -check_md5_r
    @param flag bit0= issue summary message
                bit1= do not reset pacifier, no final pacifier message
@@ -1622,10 +1629,14 @@ int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag);
      Xorriso_option_acl(xorriso, "on", 0);
      Xorriso_option_xattr(xorriso, "any", 0);
      Xorriso_option_md5(xorriso, "on", 0);
+     Xorriso_option_lfa_flags(xorriso,
+                              "default:on:restore_mask=aAcCdDijmPsStTux", 0);
 */
 /* @since 0.4.0 */
 /* xattr "any"
    @since 1.5.0
+   lfa_flags "default:on:restore_mask=aAcCdDijmPsStTux"
+   @since 1.5.8
 */
 
 /* Command -fs */
@@ -1698,6 +1709,10 @@ int Xorriso_option_joliet_map(struct XorrisO *xorriso, char *mode, int flag);
 int Xorriso_option_launch_frontend(struct XorrisO *xorriso,
                                    int argc, char **argv, int *idx, int flag);
 
+/* Command -lfa_flags */
+/* @sice 1.5.8 */
+int Xorriso_option_lfa_flags(struct XorrisO *xorriso, char *mode, int flag);
+
 /* Command -list_arg_sorting */
 /* @since 1.2.2 */
 int Xorriso_option_list_arg_sorting(struct XorrisO *xorriso, int flag);
@@ -1745,10 +1760,13 @@ int Xorriso_option_logfile(struct XorrisO *xorriso, char *channel,
 /* Command -ls  alias -lsi   and -lsl  alias -lsli
        and -lsd alias -lsdi  and -lsdl alias -lsdli
        and -du  alias -dui   and -dus  alias -dusi
+       and -lsattr alias -lsattr  and -lsattrd alias -lsattrdi
    @param flag bit0= long format (-lsl , -du, not -dus, not -ls)
                bit1= do not expand patterns but use literally
                bit2= -du rather than -ls
                bit3= list directories as themselves (-lsd)  
+               bit4= -lsattr rather than -ls
+                     @since 1.5.8
 */
 /* @since 0.1.0 */
 int Xorriso_option_lsi(struct XorrisO *xorriso, int argc, char **argv,

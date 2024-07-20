@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2020 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -915,6 +915,8 @@ int Xorriso_list_extras(struct XorrisO *xorriso, char *mode, int flag)
    Xorriso_result(xorriso, 0);
    sprintf(xorriso->result_line, "Local xattr  : -xattr\n");
    Xorriso_result(xorriso, 0);
+   sprintf(xorriso->result_line, "Local chattr : -lfa_flags\n");
+   Xorriso_result(xorriso, 0);
    sprintf(xorriso->result_line, "Jigdo files  : -jigdo\n");
    Xorriso_result(xorriso, 0);
    sprintf(xorriso->result_line, "zisofs       : -zisofs\n");
@@ -931,11 +933,13 @@ int Xorriso_list_extras(struct XorrisO *xorriso, char *mode, int flag)
          "List of xorriso extra features. yes = enabled , no = disabled\n");
  Xorriso_list_extras_result(xorriso, mode, "list_extras", 0);
 
- ret= iso_local_attr_support(3);
+ ret= iso_local_attr_support(7);
  sprintf(xorriso->result_line, "Local ACL    : %s\n", ret & 1 ? "yes" : "no");
  Xorriso_list_extras_result(xorriso, mode, "acl", 0);
  sprintf(xorriso->result_line, "Local xattr  : %s\n", ret & 2 ? "yes" : "no");
  Xorriso_list_extras_result(xorriso, mode, "xattr", 0);
+ sprintf(xorriso->result_line, "Local chattr : %s\n", ret & 4 ? "yes" : "no");
+ Xorriso_list_extras_result(xorriso, mode, "lfa_flags", 0);
  
  sprintf(xorriso->result_line, "Jigdo files  : %s\n",
 #ifdef Xorriso_with_libjtE

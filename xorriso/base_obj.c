@@ -146,7 +146,17 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_iso1999= 0;
  m->ecma119_map= 1;
  m->joliet_map= 1;
+ /* off:read:restore:restore_su_auto:restore_only_known */
+ m->lfa_flags_default= 2 | (11 << 11);
+ if(geteuid() != 0) {
+   /* do not restore known superuser lfa_flags */
+   m->lfa_flags_default|= (1 << 13);
+ }
+ m->lfa_flags_setting= m->lfa_flags_default;
+ m->lfa_restore_mask= ~((uint64_t) 0);
  m->do_aaip= 0;
+ if(m->lfa_flags_setting & 1)
+   m->do_aaip|= m->lfa_flags_setting & (15 << 11);
  m->do_md5= 64;
  m->no_emul_toc= 0;
  m->do_old_empty= 0;
