@@ -614,15 +614,15 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      Alias of -rr_reloc_dir "/.rr_moved"
 --for_backup
      Enable all options which improve backup fidelity:
-     --acl, --xattr-any, --md5, --hardlinks.
+     --acl, --xattr-any, --md5, --hardlinks, --lfa_flags.
      If you later restore a backup with xattr from non-user namespaces,
      then make sure that the target operating system and filesystem know
      what these attributes mean.  Possibly you will need administrator
      privileges to record or restore such attributes.  At recording
      time, xorriso will try to tolerate missing privileges and just
      record what is readable.
-     Option -xattr after option -for_backup excludes non-user attributes
-     from being recorded.
+     Option --xattr after option --for_backup excludes non-user
+     attributes from being recorded.
 --acl
 
      Enable recording and loading of ACLs from GNU/Linux or FreeBSD (see
@@ -642,6 +642,15 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      attributes in all namespaces.  This might need administrator
      privileges, even if the owner of the disk file tries to read the
      attributes.
+--lfa_flags
+
+     Enable recording and loading of Linux file attributes as described
+     in man 1 chattr.
+     Disable restoring of such attributes just in case that the mkisofs
+     emulation gets ended and files get restored to disk.  If restoring
+     of the attributes is desired in this case, execute xorriso command
+     -lfa_flags "restore" with possibly appended mode texts like
+     ":restore_mask=aAcCdDijmPsStTux".
 --md5
 
      Enable recording of MD5 checksums for the overall ISO image and for
@@ -1975,7 +1984,8 @@ Other programs which produce ISO 9660 images
 Programs which burn sessions to optical media
      growisofs(1), cdrecord(1), wodim(1), cdrskin(1), xorriso(1)
 ACL and xattr
-     getfacl(1), setfacl(1), getfattr(1), setfattr(1)
+     getfacl(1), setfacl(1), getfattr(1), setfattr(1) lsattr(1),
+     chattr(1)
 MD5 checksums
      md5sum(1)
 On FreeBSD some commands differ:
@@ -2051,10 +2061,11 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --grub2-boot-info Patch El Torito boot image: Bootable.     (line 109)
 * --grub2-mbr Install modern GRUB2 MBR:  SystemArea.          (line  81)
 * --grub2-sparc-core SUN SPARC core file: SystemArea.         (line 325)
-* --hardlinks Recording of hardlink relations: SetExtras.     (line 130)
+* --hardlinks Recording of hardlink relations: SetExtras.     (line 139)
+* --lfa_flags Recording of Linux file attributes: SetExtras.  (line 122)
 * --mbr-force-bootable Enforce MBR bootable/active flag: SystemArea.
                                                               (line 148)
-* --md5 Recording of MD5 checksums:      SetExtras.           (line 122)
+* --md5 Recording of MD5 checksums:      SetExtras.           (line 131)
 * --modification-date set ISO image timestamps: ImageId.      (line  70)
 * --no-emul-toc no table-of-content emulation: SetProduct.    (line  41)
 * --norock disable Rock Ridge production: SetExtras.          (line  28)
@@ -2070,7 +2081,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line 143)
 * --quoted_path_list read pathspecs from disk file: SetInsert.
                                                               (line  12)
-* --scdbackup_tag Recording of MD5 checksum: SetExtras.       (line 138)
+* --scdbackup_tag Recording of MD5 checksum: SetExtras.       (line 147)
 * --set_all_file_dates set all file timestamps: SetExtras.    (line  35)
 * --sort-weight set block address sorting weight: SetProduct. (line  45)
 * --sort-weight-list set block address sorting weight: SetProduct.
@@ -2148,15 +2159,15 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  29)
 * -hard-disk-boot El Torito boot image emulation: Bootable.   (line  83)
 * -help list supported options:          Miscellaneous.       (line  21)
-* -hfs-bless HFS+ blessing ppc_bootdir:  SetExtras.           (line 221)
-* -hfs-bless-by HFS+ blessing:           SetExtras.           (line 211)
-* -hfsplus enable production of HFS+ partition: SetExtras.    (line 164)
-* -hfsplus-block-size set APM block size: SetExtras.          (line 201)
+* -hfs-bless HFS+ blessing ppc_bootdir:  SetExtras.           (line 230)
+* -hfs-bless-by HFS+ blessing:           SetExtras.           (line 220)
+* -hfsplus enable production of HFS+ partition: SetExtras.    (line 173)
+* -hfsplus-block-size set APM block size: SetExtras.          (line 210)
 * -hfsplus-block-size set HFS+ allocation block size: SetExtras.
-                                                              (line 197)
+                                                              (line 206)
 * -hfsplus-file-creator-type HFS+ creator-type attribute: SetExtras.
-                                                              (line 208)
-* -hfsplus-serial-no set HFS+ serial number: SetExtras.       (line 193)
+                                                              (line 217)
+* -hfsplus-serial-no set HFS+ serial number: SetExtras.       (line 202)
 * -hide keep matching files invisible in ISO tree: SetHide.   (line   8)
 * -hide-hfsplus keep matching files invisible in HFS+ tree: SetHide.
                                                               (line  25)
@@ -2187,7 +2198,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -isohybrid-mbr Install ISOLINUX isohybrid MBR: SystemArea.  (line  87)
 * -iso_mbr_part_type Set type of ISO MBR partition: SystemArea.
                                                               (line 129)
-* -J enable production of Joliet directory tree: SetExtras.   (line 147)
+* -J enable production of Joliet directory tree: SetExtras.   (line 156)
 * -jigdo-checksum-algorithm set data file checksum algorithm: Jigdo.
                                                               (line  42)
 * -jigdo-exclude add exclusion pattern for checksum file: Jigdo.
@@ -2203,9 +2214,9 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -jigdo-template-compress choose compression algorithm: Jigdo.
                                                               (line  83)
 * -joliet enable production of Joliet directory tree: SetExtras.
-                                                              (line 151)
-* -joliet-long allow longer Joliet names: SetExtras.          (line 153)
-* -joliet-utf16 use UTF-16 with Joliet names: SetExtras.      (line 159)
+                                                              (line 160)
+* -joliet-long allow longer Joliet names: SetExtras.          (line 162)
+* -joliet-utf16 use UTF-16 with Joliet names: SetExtras.      (line 168)
 * -l allow 31 characters in ISO file names: SetCompl.         (line  56)
 * -log-file redirect stderr messages:    Miscellaneous.       (line  33)
 * -m exclude disk files from inserting:  SetInsert.           (line  41)
@@ -2387,14 +2398,14 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line 238)
 * GPT, _definition:                      SystemArea.          (line  13)
 * Group, for all files, -gid:            SetProduct.          (line  83)
-* HFS+, enables production:              SetExtras.           (line 164)
-* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 221)
-* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 211)
-* HFS+, set allocation block size:       SetExtras.           (line 197)
-* HFS+, set APM block size:              SetExtras.           (line 201)
+* HFS+, enables production:              SetExtras.           (line 173)
+* HFS+, issue blessing ppc_bootdir, -hfs-bless: SetExtras.    (line 230)
+* HFS+, issue blessing, -hfs-bless-by:   SetExtras.           (line 220)
+* HFS+, set allocation block size:       SetExtras.           (line 206)
+* HFS+, set APM block size:              SetExtras.           (line 210)
 * HFS+, set creator and type of file, -hfsplus-file-creator-type: SetExtras.
-                                                              (line 208)
-* HFS+, set serial number:               SetExtras.           (line 193)
+                                                              (line 217)
+* HFS+, set serial number:               SetExtras.           (line 202)
 * HFS+, _definition:                     Standards.           (line  32)
 * Hiding, by ISO RR path, -hide_iso_path: SetHide.            (line  31)
 * Hiding, from HFS+, -hide-hfsplus:      SetHide.             (line  25)
@@ -2457,16 +2468,18 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Jigdo Template Extraction, -jigdo-template-compress: Jigdo. (line  83)
 * Jigdo Template Extraction, -md5-list:  Jigdo.               (line  81)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
-* Joliet, allows longer names, -joliet-long: SetExtras.       (line 153)
-* Joliet, enable, -J, -joliet:           SetExtras.           (line 147)
+* Joliet, allows longer names, -joliet-long: SetExtras.       (line 162)
+* Joliet, enable, -J, -joliet:           SetExtras.           (line 156)
 * Joliet, _definition:                   Standards.           (line  21)
 * Links, follow on disk, -f, -follow-links: SetInsert.        (line  32)
-* Links, record and load hard links, --hardlinks: SetExtras.  (line 130)
+* Links, record and load hard links, --hardlinks: SetExtras.  (line 139)
+* Linux file attributes, record and load, --lfa_flags: SetExtras.
+                                                              (line 122)
 * MBR, GPT, append partition, -append_partition: SystemArea.  (line 208)
 * MBR, sectors per head, -partition_sec_hd: SystemArea.       (line 180)
 * MBR, sectors per head, -partition_sec_hd <1>: SystemArea.   (line 183)
 * MBR, _definition:                      SystemArea.          (line   9)
-* MD5, record and load, --md5:           SetExtras.           (line 122)
+* MD5, record and load, --md5:           SetExtras.           (line 131)
 * Message output, increase frequency, -gui: Miscellaneous.    (line  29)
 * Message output, redirect stderr, -log-file: Miscellaneous.  (line  33)
 * Message output, suppress, -quiet:      Miscellaneous.       (line  25)
@@ -2493,7 +2506,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  16)
 * Rock Ridge, disable production, --norock: SetExtras.        (line  28)
 * Rock Ridge, _definition:               Standards.           (line  14)
-* scdbackup, record checksum tag, --scdbackup_tag: SetExtras. (line 138)
+* scdbackup, record checksum tag, --scdbackup_tag: SetExtras. (line 147)
 * Session, select path, -M, -prev-session, -dev: Loading.     (line  11)
 * Session, set load and write address, -C, -cdrecord-params: Loading.
                                                               (line  25)
@@ -2502,7 +2515,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * System Id, set, -sysid:                ImageId.             (line  43)
 * Table-of-content, emulation off, --no-emul-toc: SetProduct. (line  41)
 * Table-of-content, emulation, --emul-toc: SetProduct.        (line  33)
-* UTF-16, for Joliet paths, -joliet-utf16: SetExtras.         (line 159)
+* UTF-16, for Joliet paths, -joliet-utf16: SetExtras.         (line 168)
 * Verbosity, high, -v, -verbose:         Miscellaneous.       (line  38)
 * Volume Id, set, -V, -volid:            ImageId.             (line  13)
 * Volume Set Id, set, -volset:           ImageId.             (line  25)
@@ -2533,27 +2546,27 @@ Node: SetInsert9530
 Node: SetProduct15465
 Node: SetCompl21037
 Node: SetExtras23629
-Node: SetHide35238
-Node: ImageId37237
-Node: Bootable41519
-Node: SystemArea47805
-Node: Charset67533
-Node: Jigdo68558
-Node: Miscellaneous73528
-Node: Examples75173
-Node: ExSimple75667
-Node: ExGraft76150
-Node: ExMkisofs77450
-Node: ExGrowisofs79258
-Node: ExIncBackup80448
-Node: ExIncBckAcc83624
-Node: ExBootable85329
-Node: Files89511
-Node: Environ90606
-Node: Seealso91479
-Node: Bugreport92130
-Node: Legal92723
-Node: CommandIdx93620
-Node: ConceptIdx110758
+Node: SetHide35680
+Node: ImageId37679
+Node: Bootable41961
+Node: SystemArea48247
+Node: Charset67975
+Node: Jigdo69000
+Node: Miscellaneous73970
+Node: Examples75615
+Node: ExSimple76109
+Node: ExGraft76592
+Node: ExMkisofs77892
+Node: ExGrowisofs79700
+Node: ExIncBackup80890
+Node: ExIncBckAcc84066
+Node: ExBootable85771
+Node: Files89953
+Node: Environ91048
+Node: Seealso91921
+Node: Bugreport92598
+Node: Legal93191
+Node: CommandIdx94088
+Node: ConceptIdx111299
 
 End Tag Table
