@@ -2771,9 +2771,10 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
      ret= Xorriso_setfacl(xorriso, (void *) node, show_path, target, text_2,0);
  } else if(action == 26) {
    ret= Xorriso_getfattr(xorriso, (void *) node, show_path, NULL, 0);
- } else if(action == 27) {
+ } else if(action == 27 || action == 62) {
    ret= Xorriso_path_setfattr(xorriso, (void *) node, show_path,
-                              target, strlen(text_2), text_2, 0);
+                              target, strlen(text_2), text_2,
+                              8 * (action == 62));
  } else if(action == 28) { /* set_filter */
    ret= Xorriso_set_filter(xorriso, (void *) node, show_path, target, 1 | 2);
  } else if(action == 29 || action == 52) { /* show_stream , show_stream_id */
@@ -3884,6 +3885,7 @@ int Xorriso_perform_acl_from_list(struct XorrisO *xorriso, char *file_path,
 
 /*
   @param flag   bit0= do not perform setfattr but only check input
+                bit3= Allow non-user attributes.
 */
 int Xorriso_path_setfattr(struct XorrisO *xorriso, void *in_node, char *path,
                         char *name, size_t value_length, char *value, int flag)
@@ -3892,7 +3894,7 @@ int Xorriso_path_setfattr(struct XorrisO *xorriso, void *in_node, char *path,
  size_t num_attrs= 1;
  char *name_pt;
 
- hflag= 2;
+ hflag= 2 | (flag & 8);
  name_pt= name;
  if(name[0] == 0) {
    sprintf(xorriso->info_text,
@@ -4680,7 +4682,10 @@ int Xorriso_decode_chattr_arg(struct XorrisO *xorriso, char *chattr_text,
 {
  int ret;
 
- if(chattr_text[0] == '=') {
+ *lfa_flags= 0;
+ if(strcmp(chattr_text, "--remove-lfa-flags") == 0) {
+   *operator= 4;
+ } else if(chattr_text[0] == '=') {
    *operator= 0;
  } else if(chattr_text[0] == '+') {
    *operator= 1;
@@ -4704,7 +4709,8 @@ int Xorriso_decode_chattr_arg(struct XorrisO *xorriso, char *chattr_text,
 /* @param in_node   if not NULL: the node to manipulate
    @path            if in_node is NULL: path to node
                     in any case: path to report with errors
-   @param operator  chattr operation mode 0='=', 1='+', 2='-' , 3='.'
+   @param operator  chattr operation mode 0='=', 1='+', 2='-' 
+                    non-chattr modes:     3='.', 4="--remove-lfa-flags"
    @param flag      bit0= use lfa_flags and operator rather than chattr_text
 */
 int Xorriso_set_lfa_flags(struct XorrisO *xorriso, void *in_node, char *path,
@@ -4728,6 +4734,16 @@ int Xorriso_set_lfa_flags(struct XorrisO *xorriso, void *in_node, char *path,
    if(ret <= 0)
      return(ret);
  }
+
+ if(operator == 4) {
+   ret= Xorriso_path_setfattr(xorriso, (void *) node, path,
+                              "-isofs.fa", (size_t) 0, "", 8);
+   if(ret <= 0)
+     return(ret);
+   Xorriso_set_change_pending(xorriso, 0);
+   return(1);
+ }
+
  if(operator == 0) {
    set_flags= lfa_flags;
  } else {
@@ -4755,4 +4771,25 @@ int Xorriso_set_lfa_flags(struct XorrisO *xorriso, void *in_node, char *path,
  return(1);
 }
 
+
+int Xorriso_remove_all_lfa_flags(struct XorrisO *xorriso, int flag)
+{
+ int ret;
+ struct FindjoB *job= NULL;
+ struct stat dir_stbuf;
+
+ ret= Findjob_new(&job, "/", 0);
+ if(ret<=0) {
+   Xorriso_no_findjob(xorriso, "xorriso", 0);
+   return(-1);
+ }
+ Findjob_set_action_text_2(job, 62, "-isofs.fa", "", 0);
+
+ ret= Xorriso_findi(xorriso, job, NULL, (off_t) 0, NULL, "/",
+                    &dir_stbuf, 0, 0);
+ Findjob_destroy(&job, 0);
+ if(ret <= 0)
+   return(ret);
+ return(1);
+}
 

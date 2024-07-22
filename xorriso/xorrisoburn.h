@@ -708,5 +708,8 @@ int Xorriso_set_lfa_flags(struct XorrisO *xorriso, void *in_node, char *path,
                           char *lfa_text, uint64_t lfa_flags, int operator,
                           int flag);
 
+int Xorriso_remove_all_lfa_flags(struct XorrisO *xorriso, int flag);
+
+
 #endif /* Xorrisoburn_includeD */
 

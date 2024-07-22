@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.7, Jul 20, 2024"
+.TH XORRISO 1 "Version 1.5.7, Jul 21, 2024"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1066,10 +1066,13 @@ storing them in the emerging ISO 9660 filesystem as AAIP data, importing
 them when an ISO filesystem gets loaded and bears such stored attributes,
 and comparing them during comparisons between files on disk and in ISO.
 .br
-Mode "no_read" disables processing of the attributes from disk files. If no
-other settings like \-acl "on" or \-xattr "on" require storing and importing
-of AAIP data, then previously recorded file attributes can get kept out of
-the next appended session.
+Mode "no_read" disables reading of the attributes from disk files and
+importing them when an ISO filesystem gets loaded. If other settings
+like \-acl "on" or \-xattr "on" require storing of AAIP data, then file
+attributes might still get stored in the emerging ISO. To surely exclude
+any file attributes, run before \-commit :
+.br
+  \-chattr_r \-\-remove\-lfa\-flags / \-\-
 .br
 Mode "restore" enables restoring of attributes when their file gets restored
 and comparing them during comparisons between files on disk and in ISO.
@@ -2011,11 +2014,16 @@ First letter '\-' causes the given attribute flags to be unset. All other
 attributes stay as they are. (Note that '\-' is also accepted as symbolic
 attribute letter which has no effect.)
 .br
+A special case is the mode string "\-\-remove\-lfa\-flags" which causes the
+Linux file attribute information to be removed from the file.
+The \-find test \-has_lfa_flags "\-" will then not match the file any more.
+.br
 First letter '.' causes all attribute flags except the given ones to be unset.
 The given ones stay as they are. This is not a feature of program chattr(1).
 .br
 First letter '=' causes the given attribute flags to be set. All other
-get unset.
+get unset. Mode "=\-" leads to all attribute flags being unset,
+but \-find test \-has_lfa_flags "\-" will match the file afterwards.
 .br
 Example: \-chattr +sDu /my/file /my/other_file \-\-
 .TP
