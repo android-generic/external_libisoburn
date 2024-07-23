@@ -3789,6 +3789,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    strcat(line, "on");
  else
    strcat(line, "off");
+ if(xorriso->lfa_flags_setting & 4)
+   strcat(line, ":auto_on");
  if(xorriso->lfa_flags_setting & (1 << 11))
    strcat(line, ":read");
  else
