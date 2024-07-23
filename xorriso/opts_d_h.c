@@ -1946,7 +1946,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Enable or disable processing of MD5 checksums.",
 "  -for_backup",
 "                 Shortcut for: -hardlinks on -acl on -xattr any -md5 on",
-"                         -lfa_flags default:on:restore_mask=aAcCdDijmPsStTux",
+"                 possibly: -lfa_flags default:on:restore_mask=aAcCdDijmPsStTux",
 "  -ecma119_map \"unmapped\"|\"stripped\"|\"uppercase\"|\"lowercase\"",
 "                 Choose conversion of file names if neither Rock Ridge",
 "                 nor Joliet is present in the loaded ISO session.",

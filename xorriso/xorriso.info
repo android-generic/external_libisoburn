@@ -1023,8 +1023,9 @@ activate them only after image loading.
      Enable all extra features which help to produce or to restore
      backups with highest fidelity of file properties.  Currently this
      is a shortcut for:
-     -hardlinks on -acl on -xattr any -md5 on -lfa_flags
-     default:on:restore_mask=aAcCdDijmPsStTux
+     -hardlinks on -acl on -xattr any -md5 on
+     and possibly:
+     -lfa_flags default:on:restore_mask=aAcCdDijmPsStTux
      If you restore a backup with xattr from non-user namespaces, then
      make sure that the target operating system and filesystem know what
      these attributes mean.  Possibly you will need administrator
@@ -1034,11 +1035,14 @@ activate them only after image loading.
      or preconditions will cause failure events.
      Command -xattr "user" after command -for_backup will exclude
      non-user attributes from being recorded or restored.
-     The -lfa_flags restore mask of -for_backup enables all known
-     settable attributes, except "F" which has special constraints which
-     xorriso cannot yet detect at restore time.  Command -lfa_flags
-     "restore_mask=" after -for_backup will enable all known settable
-     attributes.
+     The command -lfa_flags is executed by -for_backup only if the
+     underlying libisofs was compiled with support for Linux file
+     attributes, which is typically not the case on non-Linux systems.
+     If -lfa_flags is executed by -for_backup then the restore mask
+     enables all known settable attributes, except "F" which has special
+     constraints which xorriso cannot yet detect at restore time.
+     Command -lfa_flags "restore_mask=" after -for_backup will enable
+     all known settable attributes.
 -ecma119_map "stripped"|"unmapped"|"lowercase"|"uppercase"
      Choose the conversion of file names when a session gets loaded, if
      they stem neither from a Rock Ridge name nor from a Joliet name.
@@ -5915,11 +5919,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -assess_indev_features shows filesystem features: Inquiry.  (line  61)
 * -auto_charset learns character set from image: Loading.     (line 141)
 * -backslash_codes enables backslash conversion: Scripting.   (line  71)
-* -ban_stdio_write demands real drive:   Loading.             (line 415)
+* -ban_stdio_write demands real drive:   Loading.             (line 419)
 * -biblio_file sets biblio file name:    SetWrite.            (line 277)
 * -blank erases media:                   Writing.             (line  57)
 * -boot_image controls bootability:      Bootable.            (line  75)
-* -calm_drive reduces drive activity:    Loading.             (line 405)
+* -calm_drive reduces drive activity:    Loading.             (line 409)
 * -cd sets working directory in ISO:     Navigate.            (line   7)
 * -cdx sets working directory on disk:   Navigate.            (line  15)
 * -changes_pending overrides change status: Writing.          (line  12)
@@ -5955,12 +5959,12 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cp_rx copies file trees to disk:      Restore.             (line 131)
 * -cp_rx copies file trees to disk <1>:  Restore.             (line 139)
 * -cut_out inserts piece of data file or device: Insert.      (line 139)
-* -data_cache_size adjusts read cache size: Loading.          (line 431)
+* -data_cache_size adjusts read cache size: Loading.          (line 435)
 * -dev acquires one drive for input and output: AqDrive.      (line  12)
 * -devices gets list of drives:          Inquiry.             (line   7)
 * -device_links gets list of drives:     Inquiry.             (line  17)
 * -dialog enables dialog mode:           DialogCtl.           (line   7)
-* -disk_dev_ino fast incremental backup: Loading.             (line 325)
+* -disk_dev_ino fast incremental backup: Loading.             (line 329)
 * -disk_pattern controls pattern expansion: Insert.           (line  34)
 * -displacement compensate altered image start address: Loading.
                                                               (line 102)
@@ -5972,8 +5976,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dusx show directory size on disk:     Navigate.            (line  96)
 * -dux show directory size on disk:      Navigate.            (line  92)
 * -dvd_obs set write block size and end alignment: SetWrite.  (line 421)
-* -early_stdio_test classifies stdio drives: Loading.         (line 419)
-* -ecma119_map names w/o Rock Ridge, Joliet: Loading.         (line 298)
+* -early_stdio_test classifies stdio drives: Loading.         (line 423)
+* -ecma119_map names w/o Rock Ridge, Joliet: Loading.         (line 302)
 * -eject ejects drive tray:              Writing.             (line  50)
 * -end writes pending session and ends program: Scripting.    (line 151)
 * -errfile_log logs problematic disk files: Scripting.        (line 116)
@@ -5986,7 +5990,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -extract_cut copies file piece to disk: Restore.            (line 108)
 * -extract_l copies files to disk:       Restore.             (line 104)
 * -extract_single copies file to disk:   Restore.             (line 101)
-* -file_name_limit curbs length of file names: Loading.       (line 345)
+* -file_name_limit curbs length of file names: Loading.       (line 349)
 * -file_size_limit limits data file size: SetInsert.          (line   7)
 * -find traverses and alters ISO tree:   CmdFind.             (line   7)
 * -findx traverses disk tree:            Navigate.            (line  99)
@@ -6008,11 +6012,11 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -indev acquires a drive for input:     AqDrive.             (line  23)
 * -in_charset sets input character set:  Loading.             (line 136)
 * -iso_nowtime fixed "now" time for ISO 9660 objects: Loading.
-                                                              (line 319)
+                                                              (line 323)
 * -iso_rr_pattern controls pattern expansion: Manip.          (line  10)
 * -jigdo clears JTE or or adds parameter to JTE: Jigdo.       (line  37)
 * -joliet enables production of Joliet tree: SetWrite.        (line  10)
-* -joliet_map Joliet names:              Loading.             (line 311)
+* -joliet_map Joliet names:              Loading.             (line 315)
 * -launch_frontend starts frontend program at pipes: Frontend.
                                                               (line 141)
 * -lfa_flags controls handling of Linux file attributes: Loading.
@@ -6097,7 +6101,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
                                                               (line  57)
 * -rollback discards pending changes:    Writing.             (line   9)
 * -rollback_end ends program without writing: Scripting.      (line 154)
-* -rom_toc_scan searches for sessions:   Loading.             (line 377)
+* -rom_toc_scan searches for sessions:   Loading.             (line 381)
 * -rr_reloc_dir sets name of relocation directory: SetWrite.  (line 171)
 * -scdbackup_tag enables scdbackup checksum tag: Emulation.   (line 179)
 * -scsi_dev_family choose Linux device file type: AqDrive.    (line  95)
@@ -6175,7 +6179,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Appended partitions, MBR:              Bootable.            (line 480)
 * Automatic execution order, of arguments, -x: ArgSort.       (line  16)
 * Backslash Interpretation, _definition: Processing.          (line  57)
-* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 325)
+* Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 329)
 * Backup, enable features, -for_backup:  Loading.             (line 278)
 * Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 179)
 * Blank media, _definition:              Media.               (line  34)
@@ -6215,8 +6219,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Directory, delete, -rmdir:             Manip.               (line  29)
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, accessability, -drive_class:    AqDrive.             (line  43)
-* Drive, classify stdio, -early_stdio_test: Loading.          (line 419)
-* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 415)
+* Drive, classify stdio, -early_stdio_test: Loading.          (line 423)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 419)
 * Drive, eject tray, -eject:             Writing.             (line  50)
 * Drive, for input and output, -dev:     AqDrive.             (line  12)
 * Drive, for input, -indev:              AqDrive.             (line  23)
@@ -6224,7 +6228,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get drive list, -devices:       Inquiry.             (line   7)
 * Drive, get drive list, -device_links:  Inquiry.             (line  17)
 * Drive, list supported media, -list_profiles: Writing.       (line 163)
-* Drive, reduce activity, -calm_drive:   Loading.             (line 405)
+* Drive, reduce activity, -calm_drive:   Loading.             (line 409)
 * Drive, report SCSI commands, -scsi_log: Scripting.          (line 143)
 * Drive, write and eject, -commit_eject: Writing.             (line  53)
 * Drive, _definition:                    Drives.              (line   6)
@@ -6240,9 +6244,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Examples:                              Examples.            (line   6)
 * extattr, _definition:                  Extras.              (line  66)
 * File content, copy, -concat:           Restore.             (line 148)
-* File names, curb length, -file_name_limit: Loading.         (line 345)
-* File names, if Joliet is loaded:       Loading.             (line 311)
-* File names, if neither Rock Ridge nor Joliet: Loading.      (line 298)
+* File names, curb length, -file_name_limit: Loading.         (line 349)
+* File names, if Joliet is loaded:       Loading.             (line 315)
+* File names, if neither Rock Ridge nor Joliet: Loading.      (line 302)
 * Filesytem features, show, -assess_indev_features: Inquiry.  (line  61)
 * Filter, apply to file tree, -set_filter_r: Filter.          (line  84)
 * Filter, apply to file, -set_filter:    Filter.              (line  58)
@@ -6268,7 +6272,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * HFS+ serial number:                    Bootable.            (line 455)
 * hidden, set in ISO image, -hide:       Manip.               (line 204)
 * HP-PA boot sector, production:         Bootable.            (line 430)
-* Image reading, cache size, -data_cache_size: Loading.       (line 431)
+* Image reading, cache size, -data_cache_size: Loading.       (line 435)
 * Image, demand volume ID, -assert_volid: Loading.            (line 129)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
 * Image, filesystem to load, -read_fs:   Loading.             (line 120)
@@ -6320,7 +6324,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Jigdo Template Extraction, -jigdo:     Jigdo.               (line  37)
 * Jigdo Template Extraction, _definition: Jigdo.              (line   6)
 * LBA, _definition:                      Drives.              (line  17)
-* libisofs, fixed "now" time:            Loading.             (line 319)
+* libisofs, fixed "now" time:            Loading.             (line 323)
 * Linux device type, -scsi_dev_family:   AqDrive.             (line  95)
 * Linux file attributes, control handling, -lfa_flags: Loading.
                                                               (line 207)
@@ -6443,7 +6447,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * System area, _definition:              Bootable.            (line 227)
 * Table-of-content, choose info to show, -toc_info_type: Inquiry.
                                                               (line  49)
-* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 377)
+* Table-of-content, search sessions, -rom_toc_scan: Loading.  (line 381)
 * Table-of-content, show parts of, -toc_of: Inquiry.          (line  41)
 * Table-of-content, show, -toc:          Inquiry.             (line  27)
 * Timestamps, set in ISO image, -alter_date: Manip.           (line 166)
@@ -6503,48 +6507,48 @@ Node: Commands26634
 Node: ArgSort28311
 Node: AqDrive29805
 Node: Loading36962
-Node: Insert63079
-Node: SetInsert75274
-Node: Manip85448
-Node: CmdFind97112
-Node: Filter117915
-Node: Writing122537
-Node: SetWrite135031
-Node: Bootable166306
-Node: Jigdo197588
-Node: Charset202591
-Node: Exception205920
-Node: DialogCtl212049
-Node: Inquiry214651
-Node: Navigate227184
-Node: Verify236339
-Node: Restore247488
-Node: Emulation259695
-Node: Scripting270151
-Node: Frontend277934
-Node: Examples287560
-Node: ExDevices288738
-Node: ExCreate289399
-Node: ExDialog290699
-Node: ExGrowing291970
-Node: ExModifying292779
-Node: ExBootable293289
-Node: ExCharset293844
-Node: ExPseudo294740
-Node: ExCdrecord295667
-Node: ExMkisofs295987
-Node: ExGrowisofs297884
-Node: ExException299037
-Node: ExTime299495
-Node: ExIncBackup299953
-Node: ExRestore303979
-Node: ExRecovery304925
-Node: Files305497
-Node: Environ306831
-Node: Seealso307579
-Node: Bugreport308343
-Node: Legal308934
-Node: CommandIdx309946
-Node: ConceptIdx328275
+Node: Insert63321
+Node: SetInsert75516
+Node: Manip85690
+Node: CmdFind97354
+Node: Filter118157
+Node: Writing122779
+Node: SetWrite135273
+Node: Bootable166548
+Node: Jigdo197830
+Node: Charset202833
+Node: Exception206162
+Node: DialogCtl212291
+Node: Inquiry214893
+Node: Navigate227426
+Node: Verify236581
+Node: Restore247730
+Node: Emulation259937
+Node: Scripting270393
+Node: Frontend278176
+Node: Examples287802
+Node: ExDevices288980
+Node: ExCreate289641
+Node: ExDialog290941
+Node: ExGrowing292212
+Node: ExModifying293021
+Node: ExBootable293531
+Node: ExCharset294086
+Node: ExPseudo294982
+Node: ExCdrecord295909
+Node: ExMkisofs296229
+Node: ExGrowisofs298126
+Node: ExException299279
+Node: ExTime299737
+Node: ExIncBackup300195
+Node: ExRestore304221
+Node: ExRecovery305167
+Node: Files305739
+Node: Environ307073
+Node: Seealso307821
+Node: Bugreport308585
+Node: Legal309176
+Node: CommandIdx310188
+Node: ConceptIdx328517
 
 End Tag Table

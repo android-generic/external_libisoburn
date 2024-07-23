@@ -1637,7 +1637,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
      Xorriso_option_acl(xorriso, "on", 0);
      Xorriso_option_xattr(xorriso, "any", 0);
      Xorriso_option_md5(xorriso, "on", 0);
-     Xorriso_option_lfa_flags(xorriso, "default:on:no_restore", 0);
+     if(xorriso->lfa_flags_default & 8)
+       Xorriso_option_lfa_flags(xorriso, "default:on:no_restore", 0);
 
    } else if(strcmp(argpt, "-z")==0 ||
              strcmp(argpt, "-transparent-compression")==0) {
