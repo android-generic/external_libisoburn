@@ -1926,6 +1926,15 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           E.g.  look for files with both flags 'i' (immutable) and 'd'
           (no dump) set:
           -has_lfa_flags di
+     -has_some_lfa_flags_of flag_letters :
+
+          Similar to -has_lfa_flags but matching files which have Linux
+          file attributes attached and have at least one of the flags
+          set which correspond to the characters in the string
+          flag_letters.  The flag_letters string "-" never matches any
+          file.  E.g.  look for files which have 'i' or 'a' or both of
+          them set:
+          -has_some_lfa_flags_of ia
      -has_any_xattr :
           Matches files which have any xattr other than ACL.
      -has_md5 :
@@ -6524,44 +6533,44 @@ Node: Insert63843
 Node: SetInsert76038
 Node: Manip86212
 Node: CmdFind97876
-Node: Filter118679
-Node: Writing123301
-Node: SetWrite135795
-Node: Bootable167070
-Node: Jigdo198352
-Node: Charset203355
-Node: Exception206684
-Node: DialogCtl212813
-Node: Inquiry215415
-Node: Navigate227980
-Node: Verify237135
-Node: Restore248284
-Node: Emulation260491
-Node: Scripting270947
-Node: Frontend278841
-Node: Examples288467
-Node: ExDevices289645
-Node: ExCreate290306
-Node: ExDialog291606
-Node: ExGrowing292877
-Node: ExModifying293686
-Node: ExBootable294196
-Node: ExCharset294751
-Node: ExPseudo295647
-Node: ExCdrecord296574
-Node: ExMkisofs296894
-Node: ExGrowisofs298791
-Node: ExException299944
-Node: ExTime300402
-Node: ExIncBackup300860
-Node: ExRestore304886
-Node: ExRecovery305832
-Node: Files306404
-Node: Environ307738
-Node: Seealso308486
-Node: Bugreport309250
-Node: Legal309841
-Node: CommandIdx310853
-Node: ConceptIdx329182
+Node: Filter119126
+Node: Writing123748
+Node: SetWrite136242
+Node: Bootable167517
+Node: Jigdo198799
+Node: Charset203802
+Node: Exception207131
+Node: DialogCtl213260
+Node: Inquiry215862
+Node: Navigate228427
+Node: Verify237582
+Node: Restore248731
+Node: Emulation260938
+Node: Scripting271394
+Node: Frontend279288
+Node: Examples288914
+Node: ExDevices290092
+Node: ExCreate290753
+Node: ExDialog292053
+Node: ExGrowing293324
+Node: ExModifying294133
+Node: ExBootable294643
+Node: ExCharset295198
+Node: ExPseudo296094
+Node: ExCdrecord297021
+Node: ExMkisofs297341
+Node: ExGrowisofs299238
+Node: ExException300391
+Node: ExTime300849
+Node: ExIncBackup301307
+Node: ExRestore305333
+Node: ExRecovery306279
+Node: Files306851
+Node: Environ308185
+Node: Seealso308933
+Node: Bugreport309697
+Node: Legal310288
+Node: CommandIdx311300
+Node: ConceptIdx329629
 
 End Tag Table

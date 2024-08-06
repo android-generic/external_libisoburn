@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Aug 05, 2024"
+@c man .TH XORRISO 1 "Version 1.5.7, Aug 06, 2024"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2658,6 +2658,16 @@ attribute set, but not a file with no Linux file attributes attached.
 E.g. look for files with both flags 'i' (immutable) and 'd' (no dump) set:
 @*
  -has_lfa_flags di
+@*
+@item -has_some_lfa_flags_of flag_letters :
+@*
+Similar to -has_lfa_flags but matching files which have Linux file attributes
+attached and have at least one of the flags set which correspond to the
+characters in the string flag_letters. The flag_letters string "-" never
+matches any file.
+E.g. look for files which have 'i' or 'a' or both of them set:
+@*
+ -has_some_lfa_flags_of ia
 @*
 @item -has_any_xattr :
 Matches files which have any xattr other than ACL.

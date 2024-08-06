@@ -58,6 +58,7 @@ struct ExprtesT {
   27= -size off_t *arg1 int *arg2 (0=test for equal, -1=smaller, 1=larger,
                                    -2=smaller_or_equal , 2=larger_or_equal)
   28= -has_lfa_flags uint64_t *arg1 (Linux file attribute flag bits)
+  29= -has_some_lfa_flags_of  uint64_t *arg1
  */
  int test_type;
 
