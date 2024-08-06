@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Jul 23, 2024"
+@c man .TH XORRISO 1 "Version 1.5.7, Aug 05, 2024"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1344,6 +1344,10 @@ Mode "restore_su" enables restoring of the attributes "iaj" which are only
 changeable by the bearer of superuser capabilities. "no_restore_su" disables
 restoring of these attributes. "restore_su_auto" enables it only if the
 effective user id is 0.
+@*
+The attribute "i" (for "immutable") gets restored to directories only if they
+have been created freshly by the same file restoring xorriso command.
+A directory which already existed on disk will not be made immutable.
 @*
 Mode "restore_only_known" restricts restoring to the known settable attribute
 flags "aAcCdDFijmPsStTux". "restore_unknown" enables the attempt to restore
@@ -5464,11 +5468,14 @@ drive can be "indev" or "outdev" to indicate already acquired drives,
 or it can be the path of a not yet acquired drive.
 Prefix "stdio:" for non-MMC drives is not mandatory.
 @*
-For entity and id, see also command -load. They must be either "sbsector" with
-the superblock sector address as id,
-or "track" with a track number as id, or "session" with a session number,
-or "volid" with a search pattern for the volume id, or "auto" with which
-any text as id mounts the first track of the last session.
+See command @command{-load} for the meaning of entity and id.
+@*
+Entities are: "auto", "session", "track", "lba", "sbsector", "volid",
+"at_time", "before", "not_after", "after", and "not_before".
+@*
+Each is to be used with its appropriate kind of id string: "auto",
+session number, track number, block number, search expression for volume id,
+or time string.
 @*
 path will be used as mount point and must already exist as a directory on disk.
 @*
@@ -6735,6 +6742,9 @@ Code "codes" lists them. They share names with related commands
 "acl" tells whether xorriso has an adapter for local filesystems ACLs.
 @*
 "xattr" tells whether xorriso has an adapter for local filesystems EA.
+@*
+"lfa_flags" tells whether xorriso has an adapter for local Linux file
+attributes (see man 1 chattr).
 @*
 "jigdo" tells whether production of Jigdo files is possible.
 @*

@@ -2919,7 +2919,9 @@ int Xorriso_warn_if_not_bootcat(struct XorrisO *xorriso, char *prefix,
    @param in_node  if not NULL and not flag bit1: omit path resolution
    @param flag     bit1= path is disk_path
                    bit5= in case of symbolic link on disk: inquire link target
-   @return  <0 = ok , 0= no lfa_flags at node , <0 = libisofs error
+   @return  >0 = ok ,
+             0 = no lfa_flags at node or disk file,
+            <0 = libisofs error
 */
 int Xorriso_get_lfa_flags(struct XorrisO *xorriso, void *in_node, char *path,
                           uint64_t *lfa_flags, int *max_bit, int flag)
@@ -2959,6 +2961,8 @@ from_disk:;
                             os_errno, "WARNING", 1);
    return(-1);
  }
- return(1);
+ if(ret == 1 || ret == 2)
+   return(1);
+ return(0);
 }
 

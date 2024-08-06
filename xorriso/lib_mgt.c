@@ -448,6 +448,8 @@ int Xorriso_report_iso_error(struct XorrisO *xorriso, char *victim,
 
  Xorriso_alloc_meM(sfe, char, 6 * SfileadrL);
 
+ Xorriso_process_msg_queues(xorriso, 0);
+
  if(sorry_sev<0)
    Xorriso__text_to_sev("SORRY", &sorry_sev, 0);
 

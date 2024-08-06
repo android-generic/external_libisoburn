@@ -107,7 +107,7 @@ int Xorriso_transfer_properties(struct XorrisO *xorriso, struct stat *stbuf,
                                 "Error when obtaining file attribute flags",
                                 os_errno, "FAILURE", 1 | 2);
        ret= 0; goto ex;
-     } else if(ret > 0) {
+     } else if(ret == 1 || ret == 2) {
        ret= iso_node_set_lfa_flags(node, lfa_flags, 0);
        if(ret < 0) {
          Xorriso_process_msg_queues(xorriso, 0);
