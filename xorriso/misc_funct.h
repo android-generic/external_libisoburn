@@ -110,6 +110,7 @@ char *Xorriso__hide_mode_text(int hide_mode, int flag);
 /* @return 0=truncated, 1=ok
 */
 int Xorriso__to_upper(char *in, char *out, int out_size, int flag);
+int Xorriso__to_lower(char *in, char *out, int out_size, int flag);
 
 /* @param flag bit0= prepend target_prefix even if source_prefix does not get
                      removed

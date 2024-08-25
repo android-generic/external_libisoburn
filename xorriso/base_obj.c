@@ -154,6 +154,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  }
  m->lfa_flags_setting= m->lfa_flags_default;
  m->lfa_restore_mask= ~((uint64_t) 0);
+ strcpy(m->lfa_restore_err_sev, "sorry");
  m->do_aaip= 0;
  if(m->lfa_flags_setting & 1)
    m->do_aaip|= m->lfa_flags_setting & (15 << 11);

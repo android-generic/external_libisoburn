@@ -3783,7 +3783,9 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
- is_default= (xorriso->lfa_flags_setting == xorriso->lfa_flags_default);
+ is_default= (xorriso->lfa_flags_setting == xorriso->lfa_flags_default) &&
+             (xorriso->lfa_restore_mask == ~((uint64_t) 0)) &&
+             strcmp(xorriso->lfa_restore_err_sev, "sorry") == 0;
  strcpy(line, "-lfa_flags ");
  if(xorriso->lfa_flags_setting & 1)
    strcat(line, "on");
@@ -3815,6 +3817,10 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  else
    strcat(line, ":restore_unknown");
  strcat(line, "\n");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+
+ sprintf(line, "-lfa_flags restore_error=%s\n", xorriso->lfa_restore_err_sev);
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
