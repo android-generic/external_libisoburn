@@ -2460,8 +2460,9 @@ int Xorriso_estimate_file_size(struct XorrisO *xorriso, struct FindjoB *job,
 
 
 /* @param flag  bit0= do not compare but print input and back converted name
+                bit1= if node is NULL: this is a directory
 */
-int Xorriso_test_outchar(struct XorrisO *xorriso, void *node_pt,
+int Xorriso_test_outchar(struct XorrisO *xorriso, void *node_pt, char *in_name,
                          int name_space, int flag)
 {
  IsoNode *node;
@@ -2485,14 +2486,20 @@ int Xorriso_test_outchar(struct XorrisO *xorriso, void *node_pt,
    ret= -1; goto ex;
  }
 
- if(iso_node_get_type(node) == LIBISO_DIR)
-   name_space |= 256;
- name_space|= 512; /* no error messages */
-
- name= (char *) iso_node_get_name(node);
+ if(node == NULL) {
+   if(flag & 2)
+     name_space|= 256;
+   name= in_name;
+ } else {
+   if(iso_node_get_type(node) == LIBISO_DIR)
+     name_space|= 256;
+   name= (char *) iso_node_get_name(node);
+ }
  if(name == NULL) {
    ret= 1; goto ex;
  }
+ name_space|= 512; /* no error messages */
+
  ret= isoburn_conv_name_chars(sopts, name, strlen(name), &result, &result_len,
                               name_space);
  if(ret <= 0) {
@@ -2940,7 +2947,7 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
    ret= 1;
    
  } else if(action == 50) { /* print_outname */
-   ret= Xorriso_test_outchar(xorriso, (void *) node, type, 1);
+   ret= Xorriso_test_outchar(xorriso, (void *) node, "", type, 1);
    if(ret <= 0)
      return(ret);
 
@@ -3111,7 +3118,7 @@ return:
  off_t start_lba;
  uint64_t lfa_flags, node_flags;
  void *arg1, *arg2;
- char ft, *decision, md5[16], bless_code[17];
+ char ft, *decision, md5[16], bless_code[17], *acl_text= NULL;
  regmatch_t name_match;
  off_t damage_start, damage_end, size, *section_sizes= NULL, size_arg;
  void *xinfo_dummy;
@@ -3128,8 +3135,9 @@ return:
 
  if(node == NULL) {
    switch(ftest->test_type) {
-   case 0: case 1: case 2: case 4: case 11: case 12: case 13:
-   case 22: case 23: case 25: case 26: case 28: case 29:
+   case 0: case 1: case 2: case 4: case 5: case 6:
+   case 11: case 12: case 13: case 14: case 16: case 20: case 21:
+   case 22: case 23: case 25: case 26: case 27: case 28: case 29:
      /* Tests which need no node parameter or can work without it */
    break;
    default:
@@ -3143,6 +3151,7 @@ return:
    value= 0;
 
  break; case 1: /* -name *arg1 (regex in *arg2) */
+test_name:;
    if (ftest->boss->use_pattern) {
       ret= regexec(arg2, name, 1, &name_match, 0);
       value= !ret;
@@ -3225,7 +3234,23 @@ return:
    }
 
  break; case 5: /* -has_acl */
-   ret = Xorriso_getfacl(xorriso, (void *) node, "", NULL, 2);
+   if(node == NULL) {
+     value= 0;
+     ret= Xorriso_local_getfacl(xorriso, path, &acl_text, 16);
+     if(acl_text != NULL)
+       Xorriso_local_getfacl(xorriso, "", &acl_text, 1 << 15);
+     if(ret == 1) {
+       value= 1;
+     } else if(S_ISDIR(stbuf->st_mode)) {
+       ret= Xorriso_local_getfacl(xorriso, path, &acl_text, 1 | 16);
+       if(acl_text != NULL)
+         Xorriso_local_getfacl(xorriso, "", &acl_text, 1 << 15);
+       if(ret == 1)
+         value= 1;
+     }
+   } else {
+     ret= Xorriso_getfacl(xorriso, (void *) node, "", NULL, 2);
+   }
    if(ret <= 0) {
      value= -1;
      Xorriso_process_msg_queues(xorriso, 0);
@@ -3235,8 +3260,9 @@ return:
 
  break; case 6: /* -has_xattr */
         case 14: /* -has_any_xattr */
-   ret = Xorriso_getfattr(xorriso, (void *) node, "", NULL,
-                          64 | (8 * (ftest->test_type == 14)));
+   ret = Xorriso_getfattr(xorriso, (void *) node, path, NULL,
+                        (2 * (node == NULL)) | (8 * (ftest->test_type == 14)) |
+                        64 | 128);
    if(ret < 0) {
      value= -1;
      Xorriso_process_msg_queues(xorriso, 0);
@@ -3297,8 +3323,12 @@ return:
    value= (ret > 0);
 
  break; case 16: /* -disk_name *arg1 (regex in *arg2) */
-   value= !! Exprtest_match_disk_name(xorriso, ftest, node,
-                                      2 * (ftest->boss->use_pattern));
+   if(node == NULL) {
+     goto test_name;
+   } else {
+     value= !! Exprtest_match_disk_name(xorriso, ftest, node,
+                                        2 * (ftest->boss->use_pattern));
+   }
 
  break; case 17: /* -hidden int *arg1 */
    value= 1;
@@ -3338,11 +3368,16 @@ return:
    }
 
  break; case 20: /* -disk_path */
-   value= !! Exprtest_match_disk_name(xorriso, ftest, node,
-                                      1 | 2 * (ftest->boss->use_pattern));
+   if(node == NULL) {
+     value= (strcmp(path, ftest->arg1) == 0);
+   } else {
+     value= !! Exprtest_match_disk_name(xorriso, ftest, node,
+                                        1 | 2 * (ftest->boss->use_pattern));
+   }
 
  break; case 21: /* -bad_outname */
-   ret= Xorriso_test_outchar(xorriso, node, *((int *) arg1), 0);
+   ret= Xorriso_test_outchar(xorriso, node, name, *((int *) arg1),
+                             2 * !!S_ISDIR(stbuf->st_mode));
    if(ret < 0) {
      value= -1;
      goto ex;
@@ -3371,12 +3406,16 @@ return:
  break; case 27: /* -size */
    size_arg= *((off_t *) arg1);
    size_mode= *((int *) arg2);
-   ret= Xorriso__get_file_size(node, &size, 0);
-   if(ret <= 0) {
-     if(ret < 0)
-       Xorriso_process_msg_queues(xorriso, 0);
-     value= 0;
-     goto ex;
+   if(node == NULL) {
+     size= stbuf->st_size;
+   } else {
+     ret= Xorriso__get_file_size(node, &size, 0);
+     if(ret <= 0) {
+       if(ret < 0)
+         Xorriso_process_msg_queues(xorriso, 0);
+       value= 0;
+       goto ex;
+     }
    }
    if(size_mode == 0) {
      value= (size == size_arg);
