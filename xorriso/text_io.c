@@ -3806,6 +3806,15 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
  strcpy(line, "-lfa_flags ");
+ if(xorriso->lfa_flags_setting & (1 << 15))
+   strcat(line, "import_only_settable");
+ else
+   strcat(line, "import_non_settable");
+ strcat(line, "\n");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+
+ strcpy(line, "-lfa_flags ");
  if(xorriso->lfa_flags_setting & (1 << 13))
    strcat(line, "no_restore_su");
  else

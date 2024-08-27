@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Aug 07, 2024"
+@c man .TH XORRISO 1 "Version 1.5.7, Aug 27, 2024"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1334,13 +1334,23 @@ any file attributes, run before -commit :
 @*
   -chattr_r --remove-lfa-flags / --
 @*
+Mode "import_non_settable" enables obtaining of non-settable attributes from
+disk and attaching of attributes to files in the emerging ISO image even if
+all attribute flags are zero.
+@*
+Mode "import_only_settable" causes non-settable attributes ("eEhINVZ") to be
+ignored when file objects get read from disk. If the remaining attribute flags
+are all zero, then no attribute information gets attached to the file in the
+ISO. This saves storage and eases finding of non-trivial attributes in the
+ISO image.
+@*
 Mode "restore" enables restoring of attributes when their file gets restored
 and comparing them during comparisons between files on disk and in ISO.
 Several modes below modify the behavior during restoring of attributes.
 @*
 Mode "no_restore" disables restoring of attributes.
 @*
-Mode "restore_su" enables restoring of the attributes "iaj" which are only
+Mode "restore_su" enables restoring of the attributes "aij" which are only
 changeable by the bearer of superuser capabilities. "no_restore_su" disables
 restoring of these attributes. "restore_su_auto" enables it only if the
 effective user id is 0.
@@ -1362,11 +1372,19 @@ like "off" does. Example:
 @*
   -lfa_flags restore_mask=SdCiaj
 @*
+Mode "restore_error=" sets the behavior for the event that restoring of
+attribute flags to the local filesystem fails. Available are the
+keyword "silent" and the severities from "all" to "fatal".
+"silent" and severity "all" suppress any error messages and abort
+considerations caused by restore attemps of attribute flags. Else the error
+message is issued with the given severity. Then it depends on the setting
+of command -abort_on whether restoring goes on or gets aborted.
+@*
 Mode "default" reinstates the default settings:
 @*
   -lfa_flags off:read:restore:restore_su_auto:restore_only_known
 @*
-  -lfa_flags restore_mask=
+  -lfa_flags restore_mask=:restore_error=sorry
 @*
 Use "default:on" to get default settings with enabled processing.
 @c man .TP
@@ -2137,7 +2155,7 @@ and re-enables -disk_pattern expansion.
 @kindex -overwrite   enables overwriting in ISO
 @cindex Insert, enable overwriting, -overwrite
 Allow or disallow overwriting of existing files in the
-ISO image by files with the same name.
+ISO image or in the local filesystem by files with the same name.
 @*
 With setting "off", name collisions with at least one non-directory file
 cause FAILURE events. Collisions of two directories lead to merging of their
@@ -2148,7 +2166,8 @@ existing file types get treated with -rm before the new file gets added.
 Setting "on" enables automatic -rm_r. I.e. a non-directory can replace an
 existing directory and all its subordinates.
 @*
-If restoring of files is enabled, then the overwrite rule applies to the
+If restoring of files to the disk filesystem is enabled by -osirrox, then the
+overwrite rule applies to the
 target file objects on disk as well, but "on" is downgraded to "nondir".
 @c man .TP
 @item -split_size number["k"|"m"]
@@ -5140,6 +5159,8 @@ or an important resource failed unexpectedly.
 "UPDATE" A pacifier message during long running operations.
 @*
 "DEBUG" A message which would only interest the program developers.
+@*
+"ERRFILE" A filename for the -errfile_log if it is enabled.
 @*
 "ALL" The lower end of the severity spectrum.
 @table @asis

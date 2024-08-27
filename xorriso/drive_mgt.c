@@ -285,6 +285,8 @@ int Xorriso_make_read_options(struct XorrisO *xorriso,
    ext|= isoburn_ropt_noea; 
  if(xorriso->do_aaip & (1 << 11))
    ext|= isoburn_ropt_lfa_flags; 
+ if(xorriso->do_aaip & (1 << 15))
+   ext|= isoburn_ropt_lfa_only_settable; 
  if(xorriso->ino_behavior & 1)
    ext|= isoburn_ropt_noino;
  if(!(xorriso->do_md5 & 1))
@@ -477,6 +479,8 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
    }
    if(xorriso->do_aaip & (1 << 11))
      aquire_flag|= 1 << 11;
+   if(xorriso->do_aaip & (1 << 15))
+     aquire_flag|= 1 << 15;
    if(flag & 128)
      aquire_flag|= 256;
    burn_preset_device_open(xorriso->drives_exclusive |
