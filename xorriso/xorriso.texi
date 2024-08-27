@@ -1436,7 +1436,9 @@ highest fidelity of file properties. Currently this is a shortcut for:
 @*
 and possibly:
 @*
-  -lfa_flags default:on:restore_mask=aAcCdDijmPsStTux
+  -lfa_flags default:on:import_only_settable
+@*
+  -lfa_flags restore_mask=aAcCdDijmPsStTux
 @*
 If you restore a backup with xattr from non-user namespaces, then make sure
 that the target operating system and filesystem know what these attributes
