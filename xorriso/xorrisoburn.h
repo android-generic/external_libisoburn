@@ -422,6 +422,9 @@ int Xorriso_auto_driveadr(struct XorrisO *xorriso, char *adr, char *result,
 int Xorriso_getfacl(struct XorrisO *xorriso, void *node,
                     char *path, char **acl_text, int flag);
 
+int Xorriso_report_acl_header(struct XorrisO *xorriso, char *path,
+                              uid_t uid, gid_t gid, int flag);
+
 int Xorriso_getfattr(struct XorrisO *xorriso, void *in_node, char *path,
                      char **attr_text, int flag);
 
@@ -601,10 +604,11 @@ int Xorriso_preparer_string(struct XorrisO *xorriso, char xorriso_id[129],
 int Xorriso_jigdo_interpreter(struct XorrisO *xorriso, char *aspect, char *arg,
                               int flag);
 
-
 int Xorriso_estimate_file_size(struct XorrisO *xorriso, struct FindjoB *job,
                       char *basename, mode_t st_mode, off_t st_size, int flag);
 
+int Xorriso_test_outchar(struct XorrisO *xorriso, void *node_pt, char *in_name,
+                         int name_space, int flag);
 
 int Xorriso_clone_tree(struct XorrisO *xorriso, void *boss_iter,
                        char *origin, char *dest, int flag);
