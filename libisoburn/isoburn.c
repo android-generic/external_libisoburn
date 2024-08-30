@@ -985,6 +985,7 @@ int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext)
  o->do_joliet_map= !!(ext & 16384);
  o->joliet_map_mode= !!(ext & 32768);
  o->lfa_flags= !!(ext & (1 << 16));
+ o->lfa_only_settable= !!(ext & (1 << 17));
  return(1);
 }
 
@@ -996,7 +997,8 @@ int isoburn_ropt_get_extensions(struct isoburn_read_opts *o, int *ext)
        ((!!o->noaaip) << 5) | ((!!o->noacl) << 6) | ((!!o->noea) << 7) |
        ((!!o->noino) << 8) | ((o->nomd5 & 3) << 9) |
        ((!!o->do_ecma119_map) << 11) | ((o->map_mode & 3) << 12) |
-       ((!!o->do_joliet_map) << 14) | ((!!o->joliet_map_mode) << 15);
+       ((!!o->do_joliet_map) << 14) | ((!!o->joliet_map_mode) << 15) |
+       ((!!o->lfa_flags) << 16) | ((!!o->lfa_only_settable) << 17);
  return(1);
 }
 

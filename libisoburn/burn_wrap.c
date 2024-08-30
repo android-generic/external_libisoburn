@@ -346,6 +346,9 @@ int isoburn_is_intermediate_dvd_rw(struct burn_drive *d, int flag)
                bit10= if not bit6: accept all xattr namespaces from external 
                                    filesystems, not only "user.".
                bit11= load lfa_flags (chattr) from external filesystems
+               bit15= ignore non-settable lfa_flags when importing files from
+                      disk and do not record "isofs.fa" if the other flags
+                      are all zero
 */ 
 static int isoburn_welcome_media(struct isoburn **o, struct burn_drive *d,
                                  int flag)
@@ -391,7 +394,8 @@ static int isoburn_welcome_media(struct isoburn **o, struct burn_drive *d,
  (*o)->msgs_submit_flag= libisoburn_default_msgs_submit_flag;
  iso_image_set_ignore_aclea((*o)->image,
                             ((flag >> 5 ) & 3) | ((!!(flag & 1024)) << 3) |
-                            ((!!(flag & (1 << 11))) << 2));
+                            ((!!(flag & (1 << 11))) << 2) |
+                            ((!!(flag & (1 << 15))) << 5));
 
 #ifdef Hardcoded_cd_rW
  /* <<< A70929 : hardcoded CD-RW with fabricated -msinfo */
@@ -544,6 +548,9 @@ ex:
                bit10= if not bit6: accept all xattr namespaces from external
                                    filesystems, not only "user.".
                bit11= load lfa_flags (chattr) from external filesystems
+               bit15= ignore non-settable lfa_flags when importing files from
+                      disk and do not record "isofs.fa" if the other flags
+                      are all zero
 */
 int isoburn_drive_aquire(struct burn_drive_info *drive_infos[],
                          char *adr, int flag)
@@ -570,8 +577,8 @@ int isoburn_drive_aquire(struct burn_drive_info *drive_infos[],
    goto ex;
  drive_grabbed= 1;
  ret= isoburn_welcome_media(&o, (*drive_infos)[0].drive,
-                   (flag & (8 | 16 | 32 | 64 | 128 | 512 | 1024 | (1 << 11))) |
-                   !!(flag & 2));
+      (flag & (8 | 16 | 32 | 64 | 128 | 512 | 1024 | (1 << 11) | ( 1 << 15))) |
+      !!(flag & 2));
  if(ret<=0)
    goto ex;
 

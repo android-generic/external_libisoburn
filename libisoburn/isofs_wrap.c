@@ -354,7 +354,8 @@ create_blank_image:;
    goto create_blank_image;
  }
  iso_image_set_ignore_aclea(o->image, read_opts->noacl | (read_opts->noea << 1)
-                                      | (read_opts->lfa_flags << 2));
+                                      | (read_opts->lfa_flags << 2)
+                                      | (read_opts->lfa_only_settable << 5));
 
  /* Important: do not return until iso_read_opts_free() */
 
