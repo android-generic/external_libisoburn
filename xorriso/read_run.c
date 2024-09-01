@@ -2934,7 +2934,7 @@ int Xorriso_extract_boot_images(struct XorrisO *xorriso, char *disk_dir_path,
      sprintf(xorriso->info_text,
              "-extract_boot_images: File already exists on disk: ");
      Text_shellsafe(eff_path, xorriso->info_text, 1);
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, errno, "FAILURE", 0);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
  continue;
    }
    ret= Xorriso_read_file_data(xorriso, NULL, NULL, eff_path,
