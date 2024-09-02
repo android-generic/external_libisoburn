@@ -590,7 +590,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "drive_access","dummy","dvd_obs","early_stdio_test","ecma119_map","eject",
     "extract_boot_images",
     "iso_nowtime","iso_rr_pattern","file_name_limit","follow","format","fs",
-    "gid","grow_blindly","hardlinks",
+    "genisoimage_completion", "gid", "grow_blindly", "hardlinks",
     "hfsplus","history","indev","in_charset","joliet","joliet_map",
     "lfa_flags",
     "list_delimiter","list_extras","list_profiles","local_charset",
@@ -1448,6 +1448,10 @@ next_command:;
  } else if(strcmp(cmd,"fs")==0) {
    (*idx)++;
    ret= Xorriso_option_fs(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd, "genisoimage_completion")==0) {
+   (*idx)++;
+   ret= Xorriso_option_genisoimage_completion(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"getfacl")==0 || strcmp(cmd,"getfacli")==0) {
    ret= Xorriso_option_getfacli(xorriso, argc, argv, idx, 0);   

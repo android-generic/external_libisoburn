@@ -3930,6 +3930,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  strcat(line, "\n");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
+
+ is_default= (xorriso->genisoimage_completion == 0);
+ sprintf(line, "-genisoimage_completion %s\n",
+         xorriso->genisoimage_completion ? "on" : "off");
+ if(!(is_default && no_defaults))
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
  
  is_default= 1;
  if(xorriso->drive_blacklist != NULL || xorriso->drive_whitelist != NULL ||

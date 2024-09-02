@@ -651,7 +651,9 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-appended_part_as_gpt", "-appended_part_as_apm", "--mbr-force-bootable",
     "--gpt-iso-bootable", "--gpt-iso-not-ro",
     "-part_like_isohybrid", "--zisofs-version-2", "--zisofs2-susp-z2",
-    "--zisofs2-susp-zf",
+    "--zisofs2-susp-zf", "-dvd-audio", "-dvd-hybrid", "-long-rr-time",
+    "-no-long-rr-time", "-short-rr-time", "-ignore-error", "-data-change-warn",
+    "-genisoimage_completion", 
     ""
  };
  static char arg1_options[][41]= {
@@ -693,6 +695,8 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "--grub2-sparc-core", "--sort-weight-list", "--sort-weight-patterns",
     "-hppa-hdrversion", "-file_name_limit", "--set_all_file_dates",
     "--gpt_disk_guid", "-iso_mbr_part_type", "-eltorito-platform",
+    "-modification-date", "-N", "-omit-version-number", "-new-dir-mode",
+    "-nobak", "-no-bak", "-no-limit-pathtables", "", "",
     ""
  };
  static char arg2_options[][41]= {
@@ -785,16 +789,132 @@ no_volunteer:;
 }
 
 
-int Xorriso_genisofs_add_boot(struct XorrisO *xorriso, int flag)
+/* Try to match unrecognized options as start piece of original
+   genisoimage options. But not the cdrecord or xorrisofs options which are
+   not supported by genisoimage. (cdrecord does no option completion.)
+   @param flag bit0= do not issue error messages
+*/
+int Xorriso_genisomage_opt_completion(struct XorrisO *xorriso, char *option,
+                                      const char **found, int flag)
 {
- int ret;
+ static char genisoimage_options[][41]= {
+   "-abstract", "-A", "-appid", "-allow-leading-dots", "-ldots",
+   "-allow-lowercase", "-allow-multidot", "-biblio", "-cache-inodes",
+   "-no-cache-inodes", "-b", "-eltorito-boot", "-eltorito-alt-boot",
+   "-B", "-sparc-boot", "-G",
+   "-hard-disk-boot", "-no-emul-boot", "-no-boot",
+   "-boot-load-seg", "-boot-load-size", "-boot-info-table", "-C",
+   "-cdrecord-params", "-c", "-eltorito-catalog", "-check-oldnames",
+   "-check-session", "-copyright", "-d", "-omit-period", "-D",
+   "-disable-deep-relocation", "-data-change-warn", "-debug",
+   "-dir-mode", "-dvd-video", "-f",
+   "-follow-links", "-file-mode", "-gid", "-gui", "-graft-points",
+   "-hide", "-hide-list", "-hidden", "-hidden-list", "-hide-joliet",
+   "-hide-joliet-list", "-hide-joliet-trans-tbl", "-hide-rr-moved",
+   "-input-charset", "-output-charset",
+   "-iso-level", "-J", "-joliet-long", "-jcharset", "-l",
+   "-full-iso9660-filenames", "-L", "-log-file", "-m",
+   "-exclude-list", "-max-iso9660-filenames", "-M", "-dev",
+   "-N", "-omit-version-number", "-new-dir-mode",
+   "-nobak", "-no-bak",
+   "-force-rr", "-no-rr", "-no-split-symlink-components",
+   "-no-split-symlink-fields", "-o", "-pad", "-no-pad", "-path-list", "-P",
+   "-publisher", "-p", "-preparer",
+   "-print-size", "-quiet", "-R", "-rock",
+   "-r", "-rational-rock", "-relaxed-filenames", "-root", 
+   "-old-root", "-s", "-sectype", "-sort",
+   "-sparc-label", "-split-output", "-stream-media-size", "-stream-file-name",
+   "-sunx86-boot", "-sunx86-label", "-sysid", "-T", "-translation-table",
+   "-transparent-compression", "-table-name", "-ucs-level", "-udf",
+   "-uid", "-use-fileversion", "-U",
+   "-untranslated-filenames", "-no-iso-translate", "-V", "-volset",
+   "-volset-size", "-volset-seqno", "-v", "-verbose", "-x", "-XA", "-xa",
+   "-z", "-hfs", "-apple", "-map", "-magic",
+   "-hfs-creator", "-hfs-type", "-probe", "-no-desktop", "-mac-name",
+   "-boot-hfs-file", "-part", "-auto", "-cluster-size", "-hide-hfs",
+   "-hide-hfs-list", "-hfs-volid", "-icon-position", "-root-info",
+   "-prep-boot", "-chrp-t", "-input-hfs-charset", "-output-hfs-charset",
+   "-hfs-unlock", "-hfs-bless", "-hfs-parms", "--cap", "--netatalk",
+   "--double", "--ethershare", "--ushare", "--exchange", "--sgi", "--xinet",
+   "--macbin", "--single", "--dave", "--sfm", "--osx-double", "--osx-hfs",
+   "-alpha-boot", "-hppa-bootloader", "-hppa-cmdline", "-hppa-kernel-32",
+   "-hppa-kernel-64", "-hppa-ramdisk", "-mips-boot", "-mipsel-boot",
+   "-jigdo-jigdo", "-jigdo-template", "-jigdo-min-file-size",
+   "-jigdo-force-md5", "-jigdo-exclude", "-jigdo-map", "-md5-list",
+   "-jigdo-template-compress", "-chrp-boot", "-checksum_algorithm_template",
+   "-checksum_algorithm_iso",
+   ""
+ };
+ int i, j, l, count= 0;
+ char *opt, *orig_opt;
 
- if(xorriso->boot_img_size_default && xorriso->boot_image_emul == 0)
-   xorriso->boot_img_full_size= 1;
- ret= Xorriso_attach_boot_image(xorriso, 0);
- if(ret <= 0)
-   xorriso->boot_image_bin_path[0]= 0;
- return(ret);
+ /* search in genisoimage_options, ignoring leading dashes,
+    count and memorize matches */;
+
+ *found= "";
+ for(j= 0; option[j] != 0; j++)
+   if(option[j] != '-')
+ break;
+ opt= option + j;
+ l= strlen(opt);
+ if(l == 0)
+   goto failure;
+ for(i= 0; genisoimage_options[i][0] != 0; i++) {
+   for(j= 0; genisoimage_options[i][j] != 0; j++)
+     if(genisoimage_options[i][j] != '-')
+   break;
+   orig_opt= genisoimage_options[i] + j;
+   if(strncmp(opt, orig_opt, l) == 0) {
+     count++;
+     *found= genisoimage_options[i];
+   }
+ }
+ if(count == 1) {
+   return(1);
+ } else if(count == 0) {
+   *found= option;
+   if(flag & 1)
+     goto failure;
+   sprintf(xorriso->info_text,
+           "No completion candidate for unrecognized option: %s", option);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+ } else {
+   *found= option;
+   if(flag & 1)
+     goto failure;
+   sprintf(xorriso->info_text,
+           "Too many candidates for unrecognized option: %s", option);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+   sprintf(xorriso->info_text, "List of genisoimage completion candidates:\n");
+           Xorriso_info(xorriso, 1 | 2);
+
+   /* List all candidates */
+   strcpy(xorriso->info_text, "    ");
+   for(i= 0; genisoimage_options[i][0] != 0; i++) {
+     for(j= 0; genisoimage_options[i][j] != 0; j++)
+       if(genisoimage_options[i][j] != '-')
+     break;
+     orig_opt= genisoimage_options[i] + j;
+     if(strncmp(opt, orig_opt, l) == 0) {
+       if(strlen(xorriso->info_text) + strlen(genisoimage_options[i] + 3)
+          > 72) {
+         strcat(xorriso->info_text, "\n");
+         Xorriso_info(xorriso, 1 | 2);
+         strcpy(xorriso->info_text, "    ");
+         strcat(xorriso->info_text, genisoimage_options[i]);
+       } else {
+         if(strlen(xorriso->info_text) > 4)
+           strcat(xorriso->info_text, " , ");
+         strcat(xorriso->info_text, genisoimage_options[i]);
+       }
+     }
+   }
+   strcat(xorriso->info_text, "\n");
+   Xorriso_info(xorriso, 1 | 2);
+ }
+failure:;
+ *found= option;
+ return(0);
 }
 
 
@@ -862,6 +982,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  --quoted_path_list FILE     File with list of quoted pathnames to process",
 "  -print-size                 Print estimated filesystem size and exit",
 "  -quiet                      Run quietly",
+"  -genisoimage_completion     Enable completion of genisoimage options",
 "  -gui                        Switch behaviour for GUI",
 "  -R, -rock                   Generate Rock Ridge directory information",
 "  -r, -rational-rock          Generate rationalized Rock Ridge directory information",
@@ -1125,8 +1246,9 @@ int Xorriso_genisofs_strip_dash(struct XorrisO *xorriso, char *arg_in,
 
 
 /* Interprets a string of single-char options which have no parameters
-   @param flag bit0=check whether string is ok
-               bit1=this is pass 1
+   @param flag bit0= check whether string is ok
+               bit1= this is pass 1
+               bit2= do not issue error messages
    @return with flag bit0: 0=no , 1=yes, 2= with bit1: non-pass-1 options seen
            else          : 1 = ok , <= 0 indicates error
 */
@@ -1207,6 +1329,8 @@ int Xorriso_genisofs_fused_options(struct XorrisO *xorriso, char *whom,
  continue;
      Xorriso_option_zisofs(xorriso, "by_magic=on", 0);
    } else {
+     if(flag & 4)
+       {ret= 0; goto ex;}
      sprintf(xorriso->info_text, "-as %s: Unsupported option -%c", whom, *cpt);
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      ret= 0; goto ex;
@@ -1214,6 +1338,72 @@ int Xorriso_genisofs_fused_options(struct XorrisO *xorriso, char *whom,
  }
  ret= 1; 
 ex:;
+ return(ret);
+}
+
+
+/*
+   @param flag bit0= do not issue error messages
+   @return <=0= error ,
+           1= known option , 2= fused options , 3= completed option
+           4= completion is not enabled
+*/
+int Xorriso_genisofs_eff_opt(struct XorrisO *xorriso, char *whom, char *option,
+                             const char **found, int flag)
+{
+ int ret, count,dummy;
+ char *argv[1], ra_text[80];
+
+ *found= option;
+
+ if(!xorriso->genisoimage_completion)
+   return(4);
+
+ /* Check whether option is known */
+ argv[0]= option;
+ ret= Xorriso_genisofs_count_args(xorriso, 1, argv, &count, 0);
+ if(ret > 0) {
+   *found= option;
+   return(1);
+ }
+
+ /* Xorriso_genisofs_fused_options() shall take over if all letters in the
+    unknown option are single-letter options without parameter.
+
+    genisoimage interprets known single letter options as fused,
+    eats further arguments if these options expect parameters,
+    and then tries completion with the rest.
+    cdrecord interprets known single letter options as fused only
+    if they do not expect parameters (like -m or -o). No options completion
+    happens.
+ */
+ ret= Xorriso_genisofs_fused_options(xorriso, whom, option,
+                                     &dummy, &dummy, &dummy, ra_text,
+                                     ((flag & 1) << 2) | 1);
+ if(ret > 0) {
+   *found= option;
+   return(2);
+ }
+
+ /* If not known: try to get it by completion of original mkisofs and
+                  genisoimage options
+ */
+ ret= Xorriso_genisomage_opt_completion(xorriso, option, found, flag & 1);
+ if(ret > 0)
+   return(3);
+ return(0);
+}
+
+
+int Xorriso_genisofs_add_boot(struct XorrisO *xorriso, int flag)
+{
+ int ret;
+
+ if(xorriso->boot_img_size_default && xorriso->boot_image_emul == 0)
+   xorriso->boot_img_full_size= 1;
+ ret= Xorriso_attach_boot_image(xorriso, 0);
+ if(ret <= 0)
+   xorriso->boot_image_bin_path[0]= 0;
  return(ret);
 }
 
@@ -1372,7 +1562,7 @@ wrong_id:;
 }
 
 
-/* micro emulation of mkisofs */
+/* mini emulation of mkisofs */
 int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
                      int argc, char **argv, int flag)
 {
@@ -1381,7 +1571,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  int was_failure= 0, fret, lower_r= 0, zero= 0;
  int dir_mode= -1, file_mode= -1, count, partition_number;
  int allow_dir_id_ext= -1, mem_current_interpreter;
- int root_seen= 0, do_md5_mem, option_d= 0, arg_count;
+ int root_seen= 0, do_md5_mem, option_d= 0, arg_count, dummy;
  mode_t mode_and, mode_or;
  int with_boot_image= 0, with_cat_path= 0, with_emul_toc= 0;
  int old_root_md5= 1, old_root_dev= 0, old_root_ino= 1, sort_file_pattern= 0;
@@ -1393,7 +1583,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  char *old_root= NULL, *argpt, *hargv[1];
  char *boot_path, partno_text[24], *iso_rr_pt, *disk_pt, *rpt, *wpt;
  char *rm_merge_args[3], *rr_reloc_dir_pt= NULL;
- char *sort_weight_args[4], *bless_args[6], *sa_path;
+ char *sort_weight_args[4], *bless_args[6], *sa_path, dummy_text[80];
+ const char *eff_option;
 
  struct stat stbuf;
 
@@ -1409,8 +1600,27 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  Xorriso_alloc_meM(sort_file, char, SfileadrL);
 
  for(i= 0; i<argc; i++) {
-   if(strcmp(argv[i], "-log-file") == 0 ||
-      strcmp(argv[i], "--log-file") == 0 ) {
+   if(argv[i][0] != '-')
+ continue;
+   ret= Xorriso_genisofs_eff_opt(xorriso, whom, argv[i], &eff_option, 0);
+   if(ret <= 0) {
+     was_failure= 1;
+     fret= Xorriso_eval_problem_status(xorriso, ret, 1 | 2);
+     if(fret < 0)
+       {ret= 0; goto ex;}
+ continue;
+   } else if(strcmp(argv[i], eff_option) != 0) {
+      sprintf(xorriso->info_text,
+              "-as %s option %s completed to: %s", whom, argv[i], eff_option);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+   }
+   argpt= (char *) eff_option;
+   if(strcmp(eff_option, "-genisoimage_completion") == 0 ||
+      strcmp(eff_option, "--genisoimage_completion") == 0) {
+     xorriso->genisoimage_completion= 1;
+
+   } else if(strcmp(eff_option, "-log-file") == 0 ||
+      strcmp(eff_option, "--log-file") == 0) {
      if(i + 1 >= argc)
        goto not_enough_args;
      i+= 1;
@@ -1434,6 +1644,21 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
        sprintf(xorriso->info_text, "Revoked stderr message redirection");
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
      }
+   } else {
+     if(argv[i][0] == '-') {
+       if(strcmp(argpt, argv[i]) == 0) {
+         ret= Xorriso_genisofs_fused_options(xorriso, whom, argv[i] + 1,
+                                        &dummy, &dummy, &dummy, dummy_text, 1);
+       } else {
+         ret= 0;
+       }
+       if(ret <= 0) {
+         hargv[0]= argv[i];
+         ret= Xorriso_genisofs_count_args(xorriso, 1, hargv, &count, 1);
+         if(ret > 0)
+           i+= count; /* skip eventual arguments of known option */
+       }
+     }
    }
  }
 
@@ -1455,7 +1680,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
    with_cat_path= -1;
  adr[0]= indev[0]= msc[0]= old_root[0]= sort_file[0]= 0;
  for(i= 0; i<argc; i++) {
-   ret= Xorriso_genisofs_strip_dash(xorriso, argv[i], &argpt, 0);
+   Xorriso_genisofs_eff_opt(xorriso, whom, argv[i], &eff_option, 1);
+   ret= Xorriso_genisofs_strip_dash(xorriso, (char *) eff_option, &argpt, 0);
    if(ret <= 0)
      goto ex;
    ret= Xorriso_genisofs_ignore(xorriso, whom, argpt, &i, 1);
@@ -1463,7 +1689,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  continue;
    if(strcmp(argpt, "-version")==0) {
      sprintf(xorriso->result_line,
-"mkisofs 2.01-Emulation Copyright (C) 2019 see libburnia-project.org xorriso\n"
+"mkisofs 2.01-Emulation Copyright (C) 2024 see libburnia-project.org xorriso\n"
             );
      fd= xorriso->dev_fd_1;
      if(fd<0)
@@ -1673,7 +1899,8 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
      i++;
      Xorriso_option_file_name_limit(xorriso, argv[i], 0);
    } else {
-     if(argv[i][0] == '-') {
+     if(argv[i][0] == '-' && strcmp(argv[i], argpt) == 0) {
+       /* Was not an incomplete genisoimage option */
        ret= Xorriso_genisofs_fused_options(xorriso, whom, argv[i] + 1,
                               &option_d, &iso_level, &lower_r, ra_text, 1 | 2);
        if(ret != 1)
@@ -1805,7 +2032,8 @@ illegal_c:;
    sprintf(xorriso->info_text, "-as %s: %s",
            whom, Text_shellsafe(argv[i], sfe, 0));
    Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
-   ret= Xorriso_genisofs_strip_dash(xorriso, argv[i], &argpt, 0);
+   Xorriso_genisofs_eff_opt(xorriso, whom, argv[i], &eff_option, 1);
+   ret= Xorriso_genisofs_strip_dash(xorriso, (char *) eff_option, &argpt, 0);
    if(ret <= 0)
      goto ex;
    ret= Xorriso_genisofs_ignore(xorriso, whom, argpt, &i, 0);
@@ -1850,8 +2078,6 @@ illegal_c:;
        goto not_enough_args;
      /* Memorize command until all pathspecs are processed */
      delay_opt_list[delay_opt_count++]= i;
-     if(argv[i] != argpt)
-       delay_opt_list[delay_opt_count - 1]|= 1u<<31;
      i+= arg_count;
    } else if(strcmp(argpt, "-hfsplus") == 0) {
      /* was already handled in first argument scan */;
@@ -1885,7 +2111,7 @@ illegal_c:;
      if(i+1>=argc) {
 not_enough_args:;
        sprintf(xorriso->info_text, "-as %s: Not enough arguments to option %s",
-               whom, argv[i]);
+               whom, argpt);
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        ret= 0; goto ex;
      }
@@ -2006,8 +2232,6 @@ not_enough_args:;
              strcmp(argpt, "-isohybrid-apm-hfsplus")==0 ||
              strcmp(argpt, "-part_like_isohybrid")==0) {
      delay_opt_list[delay_opt_count++]= i;
-     if(argv[i] != argpt)
-       delay_opt_list[delay_opt_count - 1]|= 1u<<31;
    } else if(strcmp(argpt, "-b") == 0 ||
              strcmp(argpt, "-eltorito-boot") == 0 ||
              strcmp(argpt, "-eltorito-platform") == 0 ||
@@ -2036,16 +2260,12 @@ not_enough_args:;
      if(i+1>=argc)
        goto not_enough_args;
      delay_opt_list[delay_opt_count++]= i;
-     if(argv[i] != argpt)
-       delay_opt_list[delay_opt_count - 1]|= 1u<<31;
      i++;
 
    } else if(strcmp(argpt, "-hide_iso_path") == 0) {
      if(i + 2 >= argc)
        goto not_enough_args;
      delay_opt_list[delay_opt_count++]= i;
-     if(argv[i] != argpt)
-       delay_opt_list[delay_opt_count - 1]|= 1u<<31;
      i+= 2;
 
    } else if(strncmp(argpt, "--modification-date=", 20)==0) {
@@ -2375,9 +2595,17 @@ rr_reloc_dir:;
      if(ret <= 0)
        goto problem_handler_2;
 
-   } else if(argpt[0]=='-' && argpt[1]!=0) {
-     ret= Xorriso_genisofs_fused_options(xorriso, whom, argv[i] + 1,
+   } else if(strcmp(eff_option, "-genisoimage_completion") == 0) {
+     /* was already handled before this loop */;
+
+   } else if(argpt[0]=='-') {
+     if(strcmp(argpt, argv[i]) == 0) {
+       /* Was not an incomplete genisoimage option */
+       ret= Xorriso_genisofs_fused_options(xorriso, whom, argv[i] + 1,
                                   &option_d, &iso_level, &lower_r, ra_text, 1);
+     } else {
+       ret= 0;
+     }
      if(ret == 1) {
        ret= Xorriso_genisofs_fused_options(xorriso, whom, argv[i] + 1,
                                   &option_d, &iso_level, &lower_r, ra_text, 0);
@@ -2538,11 +2766,11 @@ problem_handler_2:;
  /* After all pathspecs are added: perform delayed options, mostly boot related
  */
  for(j= 0; j < delay_opt_count; j++) {
-   i= delay_opt_list[j] & ~(1u << 31);
-   if(delay_opt_list[j] & (1u << 31))
-     argpt= argv[i] + 1;
-   else
-     argpt= argv[i];
+   i= delay_opt_list[j];
+   Xorriso_genisofs_eff_opt(xorriso, whom, argv[i], &eff_option, 1);
+   ret= Xorriso_genisofs_strip_dash(xorriso, (char *) eff_option, &argpt, 0);
+   if(ret <= 0)
+     goto ex;
    if(strcmp(argpt, "-no-emul-boot")==0) {
      xorriso->boot_image_emul= 0;
      xorriso->boot_emul_default= 0;

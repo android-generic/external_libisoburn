@@ -4991,6 +4991,24 @@ said programs trigger comparable actions.
      APPI (-application_id) , PUBL (-publisher) , SYSI (-system_id) ,
      VOLI (-volid) , VOLS (-volset_id)
      Any other lines will be silently ignored.
+-genisoimage_completion "on"|"off"
+     Enable or disable the completion of genisoimage options during -as
+     mkisofs emulation.
+     If enabled by "on", then unrecognized option arguments which begin
+     by a dash '-' get compared against the known genisoimage options,
+     like program genisoimage does unconditionally (and undocumentedly).
+     If the given argument matches the beginning of exactly one
+     genisoimage option, then it gets replaced by that option.  Option
+     arguments which consist entirely of a leading dash and letters out
+     of "dDfJlNRrTUvz" are not matched but rather interpreted as usual,
+     i.e.  as multiple options with leading dash and each single letter.
+     If no genisoimage option is found or more than one are found, then
+     a SORRY message is issued and the argument stays as is.
+     If disabled by "off", no completion of options happens.  Like with
+     enabled completion, option arguments which consist entirely of
+     letters out of "dDfJlNRrTUvz" are not matched but rather
+     interpreted as multiple arguments with leading dash and each single
+     letter.
 -pacifier behavior_code
      Control behavior of UPDATE pacifiers during write operations.  The
      following behavior codes are defined:
@@ -6086,6 +6104,8 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -format formats media:                 Writing.             (line  87)
 * -for_backup acl,xattr,hardlinks,md5,lfa_flags: Loading.     (line 304)
 * -fs sets size of fifo:                 SetWrite.            (line 500)
+* -genisoimage_completion completion of genisoimage options: Emulation.
+                                                              (line 166)
 * -getfacl shows ACL in ISO image:       Navigate.            (line  60)
 * -getfacl_r shows ACL in ISO image:     Navigate.            (line  66)
 * -getfattr shows xattr in ISO image:    Navigate.            (line  69)
@@ -6152,7 +6172,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -outdev acquires a drive for output:   AqDrive.             (line  29)
 * -out_charset sets output character set: SetWrite.           (line 306)
 * -overwrite enables overwriting in ISO: SetInsert.           (line 140)
-* -pacifier controls pacifier text form: Emulation.           (line 166)
+* -pacifier controls pacifier text form: Emulation.           (line 184)
 * -padding sets amount or mode of image padding: SetWrite.    (line 528)
 * -page set terminal geometry:           DialogCtl.           (line  18)
 * -paste_in copies file into disk file:  Restore.             (line 142)
@@ -6191,7 +6211,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -rollback_end ends program without writing: Scripting.      (line 156)
 * -rom_toc_scan searches for sessions:   Loading.             (line 408)
 * -rr_reloc_dir sets name of relocation directory: SetWrite.  (line 171)
-* -scdbackup_tag enables scdbackup checksum tag: Emulation.   (line 179)
+* -scdbackup_tag enables scdbackup checksum tag: Emulation.   (line 197)
 * -scsi_dev_family choose Linux device file type: AqDrive.    (line  95)
 * -scsi_log reports SCSI commands:       Scripting.           (line 145)
 * -session_log logs written sessions:    Scripting.           (line 136)
@@ -6269,7 +6289,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Backslash Interpretation, _definition: Processing.          (line  57)
 * Backup, enable fast incremental, -disk_dev_ino: Loading.    (line 356)
 * Backup, enable features, -for_backup:  Loading.             (line 304)
-* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 179)
+* Backup, scdbackup checksum tag, -scdbackup: Emulation.      (line 197)
 * Blank media, _definition:              Media.               (line  34)
 * Blank, format, Immed bit, -use_immed_bit: SetWrite.         (line 478)
 * Blind growing, _definition:            Methods.             (line  41)
@@ -6328,7 +6348,9 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Emulation, .mkisofsrc, -read_mkisofsrc: Emulation.          (line 155)
 * Emulation, cdrecord, -as:              Emulation.           (line 120)
 * Emulation, mkisofs, -as:               Emulation.           (line  17)
-* Emulation, pacifier form, -pacifier:   Emulation.           (line 166)
+* Emulation, options completion, -genisoimage_completion: Emulation.
+                                                              (line 166)
+* Emulation, pacifier form, -pacifier:   Emulation.           (line 184)
 * Examples:                              Examples.            (line   6)
 * extattr, _definition:                  Extras.              (line  66)
 * File content, copy, -concat:           Restore.             (line 148)
@@ -6612,31 +6634,31 @@ Node: Navigate230200
 Node: Verify241417
 Node: Restore252566
 Node: Emulation264773
-Node: Scripting275229
-Node: Frontend283123
-Node: Examples292749
-Node: ExDevices293927
-Node: ExCreate294588
-Node: ExDialog295888
-Node: ExGrowing297159
-Node: ExModifying297968
-Node: ExBootable298478
-Node: ExCharset299033
-Node: ExPseudo299929
-Node: ExCdrecord300856
-Node: ExMkisofs301176
-Node: ExGrowisofs303073
-Node: ExException304226
-Node: ExTime304684
-Node: ExIncBackup305142
-Node: ExRestore309168
-Node: ExRecovery310114
-Node: Files310686
-Node: Environ312020
-Node: Seealso312768
-Node: Bugreport313532
-Node: Legal314123
-Node: CommandIdx315135
-Node: ConceptIdx333464
+Node: Scripting276349
+Node: Frontend284243
+Node: Examples293869
+Node: ExDevices295047
+Node: ExCreate295708
+Node: ExDialog297008
+Node: ExGrowing298279
+Node: ExModifying299088
+Node: ExBootable299598
+Node: ExCharset300153
+Node: ExPseudo301049
+Node: ExCdrecord301976
+Node: ExMkisofs302296
+Node: ExGrowisofs304193
+Node: ExException305346
+Node: ExTime305804
+Node: ExIncBackup306262
+Node: ExRestore310288
+Node: ExRecovery311234
+Node: Files311806
+Node: Environ313140
+Node: Seealso313888
+Node: Bugreport314652
+Node: Legal315243
+Node: CommandIdx316255
+Node: ConceptIdx334729
 
 End Tag Table
