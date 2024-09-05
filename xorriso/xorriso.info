@@ -1052,7 +1052,7 @@ activate them only after image loading.
      -hardlinks on -acl on -xattr any -md5 on
      and possibly:
      -lfa_flags default:on:import_only_settable
-     -lfa_flags restore_mask=aAcCdDijmPsStTux
+     -lfa_flags restore_mask=aAcdDijmPsStTux
      If you restore a backup with xattr from non-user namespaces, then
      make sure that the target operating system and filesystem know what
      these attributes mean.  Possibly you will need administrator
@@ -1066,10 +1066,10 @@ activate them only after image loading.
      underlying libisofs was compiled with support for Linux file
      attributes, which is typically not the case on non-Linux systems.
      If -lfa_flags is executed by -for_backup then the restore mask
-     enables all known settable attributes, except "F" which has special
-     constraints which xorriso cannot yet detect at restore time.
-     Command -lfa_flags "restore_mask=" after -for_backup will enable
-     all known settable attributes.
+     enables all known settable attributes, except "C" and "F" which
+     have special constraints which xorriso cannot yet detect at restore
+     time.  Command -lfa_flags "restore_mask=" after -for_backup will
+     enable all known settable attributes.
 -ecma119_map "stripped"|"unmapped"|"lowercase"|"uppercase"
      Choose the conversion of file names when a session gets loaded, if
      they stem neither from a Rock Ridge name nor from a Joliet name.
@@ -6617,48 +6617,48 @@ Node: Commands26634
 Node: ArgSort28311
 Node: AqDrive29805
 Node: Loading36962
-Node: Insert64966
-Node: SetInsert77161
-Node: Manip87397
-Node: CmdFind99517
-Node: Filter120839
-Node: Writing125461
-Node: SetWrite137955
-Node: Bootable169230
-Node: Jigdo200512
-Node: Charset205515
-Node: Exception208844
-Node: DialogCtl215033
-Node: Inquiry217635
-Node: Navigate230200
-Node: Verify241417
-Node: Restore252566
-Node: Emulation264773
-Node: Scripting276349
-Node: Frontend284243
-Node: Examples293869
-Node: ExDevices295047
-Node: ExCreate295708
-Node: ExDialog297008
-Node: ExGrowing298279
-Node: ExModifying299088
-Node: ExBootable299598
-Node: ExCharset300153
-Node: ExPseudo301049
-Node: ExCdrecord301976
-Node: ExMkisofs302296
-Node: ExGrowisofs304193
-Node: ExException305346
-Node: ExTime305804
-Node: ExIncBackup306262
-Node: ExRestore310288
-Node: ExRecovery311234
-Node: Files311806
-Node: Environ313140
-Node: Seealso313888
-Node: Bugreport314652
-Node: Legal315243
-Node: CommandIdx316255
-Node: ConceptIdx334729
+Node: Insert64975
+Node: SetInsert77170
+Node: Manip87406
+Node: CmdFind99526
+Node: Filter120848
+Node: Writing125470
+Node: SetWrite137964
+Node: Bootable169239
+Node: Jigdo200521
+Node: Charset205524
+Node: Exception208853
+Node: DialogCtl215042
+Node: Inquiry217644
+Node: Navigate230209
+Node: Verify241426
+Node: Restore252575
+Node: Emulation264782
+Node: Scripting276358
+Node: Frontend284252
+Node: Examples293878
+Node: ExDevices295056
+Node: ExCreate295717
+Node: ExDialog297017
+Node: ExGrowing298288
+Node: ExModifying299097
+Node: ExBootable299607
+Node: ExCharset300162
+Node: ExPseudo301058
+Node: ExCdrecord301985
+Node: ExMkisofs302305
+Node: ExGrowisofs304202
+Node: ExException305355
+Node: ExTime305813
+Node: ExIncBackup306271
+Node: ExRestore310297
+Node: ExRecovery311243
+Node: Files311815
+Node: Environ313149
+Node: Seealso313897
+Node: Bugreport314661
+Node: Legal315252
+Node: CommandIdx316264
+Node: ConceptIdx334738
 
 End Tag Table

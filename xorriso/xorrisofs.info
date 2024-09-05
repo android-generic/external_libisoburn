@@ -653,7 +653,7 @@ File: xorrisofs.info,  Node: SetExtras,  Next: SetHide,  Prev: SetCompl,  Up: Op
      emulation gets ended and files get restored to disk.  If restoring
      of the attributes is desired in this case, execute xorriso command
      -lfa_flags "restore" with possibly appended mode texts like
-     ":restore_mask=aAcCdDijmPsStTux".
+     ":restore_mask=aAcdDijmPsStTux".
 --md5
 
      Enable recording of MD5 checksums for the overall ISO image and for
@@ -2567,27 +2567,27 @@ Node: SetInsert9530
 Node: SetProduct15465
 Node: SetCompl21037
 Node: SetExtras23629
-Node: SetHide35887
-Node: ImageId37886
-Node: Bootable42168
-Node: SystemArea48454
-Node: Charset68182
-Node: Jigdo69207
-Node: Miscellaneous74177
-Node: Examples76773
-Node: ExSimple77267
-Node: ExGraft77750
-Node: ExMkisofs79050
-Node: ExGrowisofs80858
-Node: ExIncBackup82048
-Node: ExIncBckAcc85224
-Node: ExBootable86929
-Node: Files91111
-Node: Environ92206
-Node: Seealso93079
-Node: Bugreport93756
-Node: Legal94349
-Node: CommandIdx95246
-Node: ConceptIdx112606
+Node: SetHide35886
+Node: ImageId37885
+Node: Bootable42167
+Node: SystemArea48453
+Node: Charset68181
+Node: Jigdo69206
+Node: Miscellaneous74176
+Node: Examples76772
+Node: ExSimple77266
+Node: ExGraft77749
+Node: ExMkisofs79049
+Node: ExGrowisofs80857
+Node: ExIncBackup82047
+Node: ExIncBckAcc85223
+Node: ExBootable86928
+Node: Files91110
+Node: Environ92205
+Node: Seealso93078
+Node: Bugreport93755
+Node: Legal94348
+Node: CommandIdx95245
+Node: ConceptIdx112605
 
 End Tag Table

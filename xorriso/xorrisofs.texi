@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.5.7, Aug 30, 2024"
+@c man .TH XORRISOFS 1 "Version 1.5.7, Sep 05, 2024"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -995,7 +995,7 @@ man 1 chattr.
 Disable restoring of such attributes just in case that the mkisofs emulation
 gets ended and files get restored to disk. If restoring of the attributes is
 desired in this case, execute xorriso command -lfa_flags "restore" with
-possibly appended mode texts like ":restore_mask=aAcCdDijmPsStTux".
+possibly appended mode texts like ":restore_mask=aAcdDijmPsStTux".
 @c man .TP
 @item @minus{}@minus{}md5
 @kindex @minus{}@minus{}md5   Recording of MD5 checksums
