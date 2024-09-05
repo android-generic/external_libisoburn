@@ -1639,6 +1639,11 @@ int Xorriso_option_follow(struct XorrisO *xorriso, char *mode, int flag);
    @since 1.5.8
 */
 
+/* Command -for_backup */
+/* (available as command since 0.4.0, but not as API call) */
+/* @since 1.5.8 */
+int Xorriso_option_for_backup(struct XorrisO *xorriso, int flag);
+
 /* Command -fs */
 /* @since 0.1.0 */
 int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag);

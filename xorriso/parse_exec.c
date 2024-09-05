@@ -1432,14 +1432,7 @@ next_command:;
    ret= Xorriso_option_follow(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"for_backup")==0) {
-   Xorriso_option_hardlinks(xorriso, "on", 0);
-   Xorriso_option_acl(xorriso, "on", 0);
-   Xorriso_option_xattr(xorriso, "any", 0);
-   Xorriso_option_md5(xorriso, "on", 0);
-   if(xorriso->lfa_flags_default & 8)
-     Xorriso_option_lfa_flags(xorriso,
-           "default:on:import_only_settable:restore_mask=aAcCdDijmPsStTux", 0);
-   ret= 1;
+   ret= Xorriso_option_for_backup(xorriso, 0);
 
  } else if(strcmp(cmd,"format")==0) {
    (*idx)++;

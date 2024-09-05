@@ -377,6 +377,7 @@ isoburn_toc_disc_get_sectors_v2;
 isoburn_toc_session_get_sectors_v2;
 isoburn_toc_track_get_emul_v2;
 Xorriso_option_chattri;
+Xorriso_option_for_backup;
 Xorriso_option_genisoimage_completion;
 Xorriso_option_lfa_flags;
 } LIBISOBURN1;

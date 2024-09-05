@@ -1661,6 +1661,20 @@ sorry_ex:
 }
 
 
+/* Command -for_backup */
+int Xorriso_option_for_backup(struct XorrisO *xorriso, int flag)
+{
+ Xorriso_option_hardlinks(xorriso, "on", 0);
+ Xorriso_option_acl(xorriso, "on", 0);
+ Xorriso_option_xattr(xorriso, "any", 0);
+ Xorriso_option_md5(xorriso, "on", 0);
+ if(xorriso->lfa_flags_default & 8)
+   Xorriso_option_lfa_flags(xorriso,
+           "default:on:import_only_settable:restore_mask=aAcCdDijmPsStTux", 0);
+ return(1);
+}
+
+
 /* Option -fs */
 int Xorriso_option_fs(struct XorrisO *xorriso, char *size, int flag)
 {
