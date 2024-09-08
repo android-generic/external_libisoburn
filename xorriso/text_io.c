@@ -3829,7 +3829,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
- sprintf(line, "-lfa_flags restore_error=%s\n", xorriso->lfa_restore_err_sev);
+ sprintf(line, "-lfa_flags restore_error=%s", xorriso->lfa_restore_err_sev);
+ if(xorriso->lfa_flags_setting & (1 << 16))
+   strcat(line, ":restore_single");
+ else
+   strcat(line, ":no_restore_single");
+ strcat(line, "\n");
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
