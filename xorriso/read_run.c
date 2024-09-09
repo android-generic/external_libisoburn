@@ -436,45 +436,61 @@ uint64_t Xorriso__lfa_bits(char *lfa_text)
 }
 
 
-int Xorriso_set_local_chattr_i(struct XorrisO *xorriso, char *disk_path,
+/* @param flag bit0= set i
+               bit1= set a
+*/
+int Xorriso_set_local_chattr_ia(struct XorrisO *xorriso, char *disk_path,
                                int flag)
 {
  int ret, max_bit= 31, os_errno;
- static uint64_t lfa_i= 0xffffffff;
+ uint64_t lfa_flags= 0;
+ static uint64_t lfa_i= 0xffffffff, lfa_a= 0;
 
- if(lfa_i == 0xffffffff)
+ if(lfa_i == 0xffffffff) {
    lfa_i= Xorriso__lfa_bits("i");
-
- ret= iso_local_set_lfa_flags(disk_path, lfa_i, max_bit, lfa_i, &os_errno, 4);
- ret= Xorriso_report_chattr_outcome(xorriso, disk_path, lfa_i, lfa_i,
-                                    ret, os_errno, 0);
+   lfa_a= Xorriso__lfa_bits("a");
+ }
+ if(flag & 1)
+  lfa_flags|= lfa_i;
+ if(flag & 2)
+  lfa_flags|= lfa_a;
+ if(lfa_flags == 0)
+   return(1);
+ ret= Xorriso_local_set_lfa_flags(xorriso, disk_path, lfa_flags, max_bit,
+                                  lfa_flags, &os_errno, 0);
  if(ret <= 0)
    return(ret);
  return(1);
 }
 
 
-/* If present and enabled: restore chattr i */
-int Xorriso_restore_chattr_i(struct XorrisO *xorriso, IsoNode *node,
+/* If present and enabled: restore chattr i and/or a */
+int Xorriso_restore_chattr_ia(struct XorrisO *xorriso, IsoNode *node,
                              char *disk_path, int flag)
 {
  int ret, max_bit;
- uint64_t lfa_flags, mask;
- static uint64_t lfa_i= 0xffffffff;
+ uint64_t lfa_flags, mask, chattr_flag= 0;
+ static uint64_t lfa_i= 0xffffffff, lfa_a= 0;
 
- if(lfa_i == 0xffffffff)
+ if(lfa_i == 0xffffffff) {
    lfa_i= Xorriso__lfa_bits("i");
+   lfa_a= Xorriso__lfa_bits("a");
+ }
 
  if((xorriso->do_aaip & (1 << 12))) {
    mask= iso_util_get_effective_lfa_mask(xorriso->lfa_restore_mask,
                                     (!!(xorriso->do_aaip & (1 << 13))) |
                                     ((!!(xorriso->do_aaip & (1 << 14))) << 1));
-   if(!(mask & lfa_i))
+   if(!(mask & (lfa_i | lfa_a)))
      return(2);
    ret= iso_node_get_lfa_flags(node, &lfa_flags, &max_bit, 0);
    if(ret > 0) {
-     if(lfa_flags & lfa_i) {
-       ret= Xorriso_set_local_chattr_i(xorriso, disk_path, 0);
+     if(lfa_flags & lfa_i)
+       chattr_flag|= 1;
+     if(lfa_flags & lfa_a)
+       chattr_flag|= 2;
+     if(chattr_flag) {
+       ret= Xorriso_set_local_chattr_ia(xorriso, disk_path, chattr_flag);
        if(ret <= 0)
          return(ret);
        return(1);
@@ -552,13 +568,13 @@ int Xorriso_restore_timestamps(struct XorrisO *xorriso, char *disk_path,
 /* @param flag bit0= minimal transfer: access permissions only
                bit1= keep directory open: keep owner, allow rwx for owner
                      and push directory onto xorriso->perm_stack
-   @return  1=ok , 2=ok, lfa "i" pushed to permstack, <=0 error
+   @return  1=ok , 2=ok, lfa "i" and/or "a" pushed to permstack, <=0 error
 */
 int Xorriso_restore_properties(struct XorrisO *xorriso, char *disk_path,
                                 IsoNode *node, int flag)
 {
  int ret, is_dir= 0, errno_copy= 0, local_attrs_set= 0, i, err_count;
- int lfa_i_pushed= 0;
+ int lfa_ia_pushed= 0;
  mode_t mode;
  uid_t uid, disk_uid;
  gid_t gid, disk_gid;
@@ -568,12 +584,13 @@ int Xorriso_restore_properties(struct XorrisO *xorriso, char *disk_path,
  int *errnos= NULL;
  uint64_t lfa_flags= 0, mask= 0, push_mask= 0;
  int max_bit, os_errno;
- static uint64_t lfa_C= 0xffffffff, lfa_i= 0, lfa_F= 0;
+ static uint64_t lfa_C= 0xffffffff, lfa_i= 0, lfa_a= 0, lfa_F= 0;
 
  if(lfa_C == 0xffffffff) {
    lfa_C= Xorriso__lfa_bits("C");
    lfa_F= Xorriso__lfa_bits("F");
    lfa_i= Xorriso__lfa_bits("i");
+   lfa_a= Xorriso__lfa_bits("a");
  }
 
  ret= lstat(disk_path, &stbuf);
@@ -670,9 +687,10 @@ cannot_set_xattr:;
      if(is_dir)
        mask&= ~lfa_F;
      push_mask= mask;
-     /* Do not set lfa_flag 'i' of a directory here. It would be too early. */
+     /* Do not set lfa_flags 'i' or 'a' of a directory here.
+        It would be too early. */
      if(is_dir)
-       mask&= ~lfa_i;
+       mask&= ~(lfa_i | lfa_a);
    }
  }
 
@@ -682,7 +700,8 @@ cannot_set_xattr:;
    if(ret<=0)
      {ret= 0; goto ex;}
    ret= Permstack_push(&(xorriso->perm_stack), disk_path, &stbuf,
-                       !!(lfa_flags & push_mask & lfa_i));
+                       (!!(lfa_flags & push_mask & lfa_i)) |
+                       ((!!(lfa_flags & push_mask & lfa_a)) << 2));
    if(ret<=0) {
      Xorriso_msgs_submit(xorriso, 0, disk_path, 0, "ERRFILE", 0);
      strcpy(xorriso->info_text,
@@ -690,7 +709,7 @@ cannot_set_xattr:;
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FATAL", 0);
      {ret= -1; goto ex;}
    }
-   lfa_i_pushed= !!(lfa_flags & push_mask & lfa_i);
+   lfa_ia_pushed= !!(lfa_flags & push_mask & (lfa_i | lfa_a));
    mode|= S_IRUSR|S_IWUSR|S_IXUSR;
  }
  ret= chmod(disk_path, mode);
@@ -751,7 +770,7 @@ cannot_set_perm:;
    }
  }
 
- ret= 1 + !!lfa_i_pushed;
+ ret= 1 + !!lfa_ia_pushed;
 ex:;
  iso_node_get_attrs(node, &num_attrs, &names, &value_lengths, &values,1 << 15);
  if(errnos != NULL)
@@ -1954,7 +1973,7 @@ int Xorriso_restore_tree(struct XorrisO *xorriso, IsoDir *dir,
  int dir_create= 0, node_register= 0, do_node_count= 0, normal_mode= 0;
  int target_was_no_dir, dir_is_new;
  struct stat *stack_stbufpt;
- int lfa_i_pushed= 0, stack_immutable;
+ int lfa_ia_pushed= 0, stack_chattr;
 
  perm_stack_mem= xorriso->perm_stack;
  switch((flag >> 7) & 3) {
@@ -2182,15 +2201,15 @@ much_too_long:;
    if(source_is_dir) {
      /* Restore exact access permissions of directory */
      hret= Permstack_peek(&(xorriso->perm_stack), perm_stack_mem, xorriso,
-                          disk_path, &stack_stbufpt, &stack_immutable, 0);
-     if(hret == 1 && (stack_immutable & 1))
-       lfa_i_pushed= 1;
+                          disk_path, &stack_stbufpt, &stack_chattr, 0);
+     if(hret == 1 && (stack_chattr & (1 | 4)))
+       lfa_ia_pushed= 1;
      hret= Permstack_pop(&(xorriso->perm_stack), perm_stack_mem, xorriso,
                          !!(flag&64));
      if(hret<=0 && hret<ret)
        ret= hret;
-     if(dir_is_new && !(dir_create || lfa_i_pushed)) {
-       hret= Xorriso_restore_chattr_i(xorriso, node, disk_path, 0);
+     if(dir_is_new && !(dir_create || lfa_ia_pushed)) {
+       hret= Xorriso_restore_chattr_ia(xorriso, node, disk_path, 0);
        if(hret <= 0 && hret < ret)
          ret= hret;
      }
@@ -2272,7 +2291,7 @@ int Xorriso_restore(struct XorrisO *xorriso,
  struct stat stbuf;
  struct PermiteM *perm_stack_mem;
  struct stat *stack_stbufpt;
- int lfa_i_pushed= 0, stack_immutable;
+ int lfa_ia_pushed= 0, stack_chattr;
 
  perm_stack_mem= xorriso->perm_stack;
 
@@ -2479,15 +2498,15 @@ attach_source:;
       So pop earlier than normal.
    */
    hret= Permstack_peek(&(xorriso->perm_stack), perm_stack_mem, xorriso,
-                        disk_path, &stack_stbufpt, &stack_immutable, 0);
-   if(hret == 1 && (stack_immutable & 1))
-     lfa_i_pushed= 1;
+                        disk_path, &stack_stbufpt, &stack_chattr, 0);
+   if(hret == 1 && (stack_chattr & (1 | 4)))
+     lfa_ia_pushed= 1;
    hret= Permstack_pop(&(xorriso->perm_stack), perm_stack_mem, xorriso,
                        2 | !!(flag&64));
    if(hret <= 0 && hret < ret)
      ret= hret;
-   if(!lfa_i_pushed) {
-     hret= Xorriso_restore_chattr_i(xorriso, node, disk_path, 0);
+   if(!lfa_ia_pushed) {
+     hret= Xorriso_restore_chattr_ia(xorriso, node, disk_path, 0);
      if(hret <= 0 && hret < ret)
        ret= hret;
      if(ret <= 0)
