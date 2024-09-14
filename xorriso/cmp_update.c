@@ -1006,9 +1006,10 @@ overwrite:;
      added_overwrote= 1;
    }
 
- } else if(compare_result&(4|16|32|256|512|1024|(1<<19)|(1<<20)|(1<<22))) {
+ } else if(compare_result &
+           (4|16|32|256|512|1024|(1<<19)|(1<<20)|(1<<22) | (1 << 26))) {
    /* access permissions, user id, group id, mtime, atime, ctime, ACL, xattr,
-      dev_ino missing */
+      dev_ino missing, lfa_flags */
 
    if(flag & 1)
      goto overwrite;
