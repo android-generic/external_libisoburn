@@ -489,7 +489,8 @@ int Xorriso_compare_2_files(struct XorrisO *xorriso, char *disk_adr,
  /* lfa_flags */
  if(xorriso->do_aaip & (3 << 11)) {
    ret= Xorriso_get_lfa_flags(xorriso, NULL, disk_adr, &lfa_flags1, &max_bit,
-                              2 | ((flag & (1 << 28)) >> 23));
+                              2 | ((flag & (1 << 28)) >> 23) |
+                              ((!!(xorriso->do_aaip & (1 << 15))) << 7));
    if(ret < 0)
      goto ex;
    ret= Xorriso_get_lfa_flags(xorriso, NULL, iso_adr, &lfa_flags2, &max_bit,
