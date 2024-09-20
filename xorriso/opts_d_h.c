@@ -1952,7 +1952,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                [:\"emul_wide\"|\"emul_narrow\"]",
 "                 Enable scanning for ISO sessions on read-only drives/media",
 "                 and on overwritable media with emulated TOC.",
-"  -calm_drive \"in\"|\"out\"|\"all\"|\"on\"|\"off\"",
+"  -calm_drive \"in\"|\"out\"|\"all\"|\"on\"|\"off\"|\"leave\"",
 "                 Reduce drive noise until it gets actually used again.",
 "  -assert_volid pattern severity",
 "                 Accept input image only if its volume id matches pattern.",

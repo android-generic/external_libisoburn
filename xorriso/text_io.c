@@ -3708,8 +3708,12 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso, filter, fp, flag & 2);
 
- is_default= (xorriso->do_calm_drive & 1);
- sprintf(line,"-calm_drive %s\n", xorriso->do_calm_drive & 1 ? "on" : "off");
+ is_default= ((xorriso->do_calm_drive & 3) == 1);
+ if(xorriso->do_calm_drive & 2) {
+   sprintf(line, "-calm_drive leave\n");
+ } else {
+   sprintf(line,"-calm_drive %s\n", xorriso->do_calm_drive & 1 ? "on" : "off");
+ }
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 

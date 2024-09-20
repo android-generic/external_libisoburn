@@ -1565,13 +1565,21 @@ int Xorriso_option_calm_drive(struct XorrisO *xorriso, char *which, int flag)
  else if(strcmp(which,"out")==0)
    gu_flag= 2;
  else if(strcmp(which,"on")==0) {
+   xorriso->do_calm_drive&= ~2;
    xorriso->do_calm_drive|= 1;
  } else if(strcmp(which,"off")==0) {
-   xorriso->do_calm_drive&= ~1;
+   xorriso->do_calm_drive&= ~3;
  } else if(strcmp(which,"revoke")==0) {
    gu_flag= 7;
- } else
+ } else if(strcmp(which, "leave") == 0) {
+   xorriso->do_calm_drive&= ~1;
+   xorriso->do_calm_drive|= 2;
+ } else {
+   /* "all" and any unrecognized which-parameter */
    gu_flag= 3;
+ }
+ if((gu_flag & 3) == 0)
+   return(1);
  ret= Xorriso_drive_snooze(xorriso, gu_flag);
  return(ret);
 }
@@ -1835,8 +1843,9 @@ int Xorriso_option_chattri(struct XorrisO *xorriso, char *chattr_text,
      /* Try out whether this file is suitable for chattr */
      ret= Xorriso_set_lfa_flags(xorriso, NULL, optv[i], chattr_text,
                                 lfa_flags, operator, 1 | 8);
-     if(ret <= 0 || ret == 2)
+     if(ret <= 0)
        goto partial_failure;
+
      ret= Findjob_new(&job, optv[i], 0);
      if(ret<=0) {
        Xorriso_no_findjob(xorriso, "-chattr_r", 0);

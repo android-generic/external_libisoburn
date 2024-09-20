@@ -1185,16 +1185,22 @@ activate them only after image loading.
      continue up to the end of the medium.  This may be useful after
      copying a medium with -check_media patch_lba0=on when not the last
      session was loaded.
--calm_drive "in"|"out"|"all"|"revoke"|"on"|"off"
-     Reduce drive noise until it is actually used again.  Some drives
-     stay alert for substantial time after they have been used for
-     reading.  This reduces the startup time for the next drive
-     operation but can be loud and waste energy if no i/o with the drive
-     is expected to happen soon.
+-calm_drive "in"|"out"|"all"|"revoke"|"on"|"off"|"never"
+     Control reduction of drive noise until it is actually used again.
+     Some drives stay alert for substantial time after they have been
+     used for reading or writing.  This reduces the startup time for the
+     next drive operation but can be loud and waste energy if no i/o
+     with the drive is expected to happen soon.
      Modes "in", "out", "all" immediately calm down -indev, -outdev, or
-     both, respectively.  Mode "revoke" immediately alerts both.  Mode
-     "on" causes -calm_drive to be performed automatically after each
-     -dev, -indev, and -outdev.  Mode "off" disables this.
+     both, respectively.  Mode "revoke" immediately alerts both drives.
+     Mode "on" causes calming to be performed automatically after each
+     -dev, -indev, and -outdev.  Mode "off" disables this but still
+     automatically calms a drive when it is given up without ejecting.
+     Mode "leave" disables all automatic drive calming so that the
+     drives might stay alert even after the end of the xorriso program
+     run.
+     Drives will slow down on their own after some time of inactivity.
+     This usually happens in several steps.
 -ban_stdio_write
      Allow for writing only the usage of MMC optical drives.  Disallow
      to write the result into files of nearly arbitrary type.  Once set,
@@ -6033,7 +6039,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -assess_indev_features shows filesystem features: Inquiry.  (line  61)
 * -auto_charset learns character set from image: Loading.     (line 141)
 * -backslash_codes enables backslash conversion: Scripting.   (line  73)
-* -ban_stdio_write demands real drive:   Loading.             (line 454)
+* -ban_stdio_write demands real drive:   Loading.             (line 460)
 * -biblio_file sets biblio file name:    SetWrite.            (line 277)
 * -blank erases media:                   Writing.             (line  57)
 * -boot_image controls bootability:      Bootable.            (line  75)
@@ -6073,7 +6079,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -cp_rx copies file trees to disk:      Restore.             (line 131)
 * -cp_rx copies file trees to disk <1>:  Restore.             (line 139)
 * -cut_out inserts piece of data file or device: Insert.      (line 139)
-* -data_cache_size adjusts read cache size: Loading.          (line 470)
+* -data_cache_size adjusts read cache size: Loading.          (line 476)
 * -dev acquires one drive for input and output: AqDrive.      (line  12)
 * -devices gets list of drives:          Inquiry.             (line   7)
 * -device_links gets list of drives:     Inquiry.             (line  17)
@@ -6090,7 +6096,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -dusx show directory size on disk:     Navigate.            (line  96)
 * -dux show directory size on disk:      Navigate.            (line  92)
 * -dvd_obs set write block size and end alignment: SetWrite.  (line 421)
-* -early_stdio_test classifies stdio drives: Loading.         (line 458)
+* -early_stdio_test classifies stdio drives: Loading.         (line 464)
 * -ecma119_map names w/o Rock Ridge, Joliet: Loading.         (line 337)
 * -eject ejects drive tray:              Writing.             (line  50)
 * -end writes pending session and ends program: Scripting.    (line 153)
@@ -6335,8 +6341,8 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Directory, delete, -rmdir:             Manip.               (line  29)
 * disk_path, _definition:                Insert.              (line   6)
 * Drive, accessability, -drive_class:    AqDrive.             (line  43)
-* Drive, classify stdio, -early_stdio_test: Loading.          (line 458)
-* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 454)
+* Drive, classify stdio, -early_stdio_test: Loading.          (line 464)
+* Drive, demand real MMC, -ban_stdio_write: Loading.          (line 460)
 * Drive, eject tray, -eject:             Writing.             (line  50)
 * Drive, for input and output, -dev:     AqDrive.             (line  12)
 * Drive, for input, -indev:              AqDrive.             (line  23)
@@ -6390,7 +6396,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * HFS+ serial number:                    Bootable.            (line 455)
 * hidden, set in ISO image, -hide:       Manip.               (line 211)
 * HP-PA boot sector, production:         Bootable.            (line 430)
-* Image reading, cache size, -data_cache_size: Loading.       (line 470)
+* Image reading, cache size, -data_cache_size: Loading.       (line 476)
 * Image, demand volume ID, -assert_volid: Loading.            (line 129)
 * Image, discard pending changes, -rollback: Writing.         (line   9)
 * Image, filesystem to load, -read_fs:   Loading.             (line 120)
@@ -6625,48 +6631,48 @@ Node: Commands26634
 Node: ArgSort28311
 Node: AqDrive29805
 Node: Loading36962
-Node: Insert65464
-Node: SetInsert77659
-Node: Manip87895
-Node: CmdFind100015
-Node: Filter121337
-Node: Writing125959
-Node: SetWrite138453
-Node: Bootable169728
-Node: Jigdo201010
-Node: Charset206013
-Node: Exception209342
-Node: DialogCtl215531
-Node: Inquiry218133
-Node: Navigate230698
-Node: Verify241915
-Node: Restore253064
-Node: Emulation265271
-Node: Scripting276847
-Node: Frontend284741
-Node: Examples294367
-Node: ExDevices295545
-Node: ExCreate296206
-Node: ExDialog297506
-Node: ExGrowing298777
-Node: ExModifying299586
-Node: ExBootable300096
-Node: ExCharset300651
-Node: ExPseudo301547
-Node: ExCdrecord302474
-Node: ExMkisofs302794
-Node: ExGrowisofs304691
-Node: ExException305844
-Node: ExTime306302
-Node: ExIncBackup306760
-Node: ExRestore310786
-Node: ExRecovery311732
-Node: Files312304
-Node: Environ313638
-Node: Seealso314386
-Node: Bugreport315150
-Node: Legal315741
-Node: CommandIdx316753
-Node: ConceptIdx335227
+Node: Insert65841
+Node: SetInsert78036
+Node: Manip88272
+Node: CmdFind100392
+Node: Filter121714
+Node: Writing126336
+Node: SetWrite138830
+Node: Bootable170105
+Node: Jigdo201387
+Node: Charset206390
+Node: Exception209719
+Node: DialogCtl215908
+Node: Inquiry218510
+Node: Navigate231075
+Node: Verify242292
+Node: Restore253441
+Node: Emulation265648
+Node: Scripting277224
+Node: Frontend285118
+Node: Examples294744
+Node: ExDevices295922
+Node: ExCreate296583
+Node: ExDialog297883
+Node: ExGrowing299154
+Node: ExModifying299963
+Node: ExBootable300473
+Node: ExCharset301028
+Node: ExPseudo301924
+Node: ExCdrecord302851
+Node: ExMkisofs303171
+Node: ExGrowisofs305068
+Node: ExException306221
+Node: ExTime306679
+Node: ExIncBackup307137
+Node: ExRestore311163
+Node: ExRecovery312109
+Node: Files312681
+Node: Environ314015
+Node: Seealso314763
+Node: Bugreport315527
+Node: Legal316118
+Node: CommandIdx317130
+Node: ConceptIdx335604
 
 End Tag Table
