@@ -1110,6 +1110,22 @@ void isoburn_drive_release(struct burn_drive *drive, int eject)
 }
 
 
+int isoburn_drive_release_v2(struct burn_drive *drive, int flag)
+{
+ int ret;
+ struct isoburn *o;
+
+ ret= isoburn_find_emulator(&o, drive, 0);
+ if(ret < 0)
+   return(0);
+ if(o!=NULL) {
+   isoburn_destroy(&o, 0);
+ }
+ ret= burn_drive_release_v2(drive, flag & 0x17);
+ return(ret);
+}
+
+
 void isoburn_finish(void)
 {
  isoburn_destroy_all(&isoburn_list_start, 0);

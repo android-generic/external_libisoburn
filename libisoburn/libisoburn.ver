@@ -367,6 +367,7 @@ LIBISOBURN1_1.5.8 {
 isoburn_attach_start_lba_v2;
 isoburn_disc_get_msc1_v2;
 isoburn_disc_track_lba_nwa_v2;
+isoburn_drive_release_v2;
 isoburn_get_attached_start_lba_v2;
 isoburn_get_mount_params_v2;
 isoburn_igopt_get_data_start_v2;

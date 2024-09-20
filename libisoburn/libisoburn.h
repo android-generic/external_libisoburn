@@ -2961,6 +2961,22 @@ int isoburn_sync_after_write(struct burn_drive *input_drive,
 void isoburn_drive_release(struct burn_drive *drive, int eject);
 
 
+/** Release an acquired drive like with isoburn_drive_release() but with
+    additional options.
+    Wrapper for: burn_drive_release_v2()
+    @since 1.5.8
+    @param drive  The drive to release.
+    @param flag   Bitfield for control purposes:
+                  bit0-2= mode
+                          0= unlock
+                          1= unlock+eject
+                          2= leave locked
+                    bit4= do not calm drive
+    @return 1 means success, <=0 means failure
+*/
+int isoburn_drive_release_v2(struct burn_drive *drive, int flag);
+
+
 /** Shutdown all three libraries.
     Wrapper for : iso_finish() and burn_finish().
     @since 0.1.0
