@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.7, Oct 06, 2024"
+.TH XORRISO 1 "Version 1.5.7, Oct 10, 2024"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -5114,6 +5114,10 @@ an unset flag.
 .br
 The given files will get a line printed even if they have no Linux file
 attributes attached. In this case all flags will be shown as '\-'.
+.TP
+\fB\-lsattrd\fR iso_rr_pattern [***]
+Like \-lsattr but listing the directory attributes if the iso_rr_path leads to
+a directory, rather than the attributes of the files in the directory.
 .TP
 \fB\-du\fR iso_rr_pattern [***]
 Recursively list size of directories and files in the ISO image

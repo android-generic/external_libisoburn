@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Oct 06, 2024"
+@c man .TH XORRISO 1 "Version 1.5.7, Oct 10, 2024"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -5825,6 +5825,12 @@ an unset flag.
 @*
 The given files will get a line printed even if they have no Linux file
 attributes attached. In this case all flags will be shown as '-'.
+@c man .TP
+@item -lsattrd iso_rr_pattern [***]
+@kindex -lsattrd   shows Linux directory attributes in ISO image
+@cindex Linux directory attributes, show in ISO image, -lsattrd
+Like -lsattr but listing the directory attributes if the iso_rr_path leads to
+a directory, rather than the attributes of the files in the directory.
 @c man .TP
 @item -du iso_rr_pattern [***]
 @kindex -du   show directory size in ISO image
