@@ -833,7 +833,7 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
        do_eject= 0;
      }
      if(drive!=NULL)
-       isoburn_drive_release_v2(drive, (do_eject << 1) | no_calm);
+       isoburn_drive_release_v2(drive, do_eject ? 1 : no_calm);
      if(dinfo!=NULL)
        burn_drive_info_free(dinfo);
    }
