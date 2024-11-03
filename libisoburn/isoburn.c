@@ -7,7 +7,7 @@
   Class core of libisoburn.
 
   Copyright 2007 - 2009 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-  Copyright 2007 - 2023 Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007 - 2024 Thomas Schmitt <scdbackup@gmx.net>
 
   Provided under GPL version 2 or later.
 */
@@ -883,6 +883,7 @@ int isoburn_ropt_new(struct isoburn_read_opts **new_o, int flag)
  o->noacl= 1;
  o->noea= 1;
  o->lfa_flags= 0;
+ o->projid= 0;
  o->noino= 1;
  o->nomd5= 1;
  o->preferjoliet= 0;
@@ -986,6 +987,7 @@ int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext)
  o->joliet_map_mode= !!(ext & 32768);
  o->lfa_flags= !!(ext & (1 << 16));
  o->lfa_only_settable= !!(ext & (1 << 17));
+ o->projid= !!(ext & (1 << 18));
  return(1);
 }
 

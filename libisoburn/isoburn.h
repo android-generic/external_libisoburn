@@ -340,8 +340,12 @@ struct isoburn_read_opts {
                                */
     /* ts C40826 */
     unsigned int lfa_only_settable:1;  /* Ignore non-settable flags from
-                                          from external filesystem objects
+                                          external filesystem objects
                                        */
+    /* ts C41010 */
+    unsigned int projid:1;   /* Read XFS-style project ids from
+                                external filesystem objects
+                              */
     /* ts A90508 */
     unsigned int noino:1;    /* Discard eventual PX inode numbers */
 

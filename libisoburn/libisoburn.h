@@ -462,6 +462,11 @@ int isoburn_drive_scan_and_grab(struct burn_drive_info *drive_infos[],
                         This can later be overriden by isoburn_read_image()
                         according to its isoburn_read_opts.
                         @since 1.5.8
+                 bit12= do not ignore XFS-style project ids from external
+                        filesystems.
+                        This can later be overriden by isoburn_read_image()
+                        according to its isoburn_read_opts.
+                        @since 1.5.8
                  bit15= ignore non-settable lfa_flags when importing files from
                         disk and do not record "isofs.fa" if the other flags
                         are all zero
@@ -1011,7 +1016,12 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
                      This overrides the setting by isoburn_drive_aquire().
                      @since 1.5.8
               bit17= lfa_only_settable
-                     gnore non-settable lfa_flags when importing files from
+                     Ignore non-settable lfa_flags when importing files from
+                     external filesystem objects (e.g. local filesystem files).
+                     This overrides the setting by isoburn_drive_aquire().
+                     @since 1.5.8
+              bit18= projid
+                     Obtain XFS-style project ids from
                      external filesystem objects (e.g. local filesystem files).
                      This overrides the setting by isoburn_drive_aquire().
                      @since 1.5.8
@@ -1036,6 +1046,7 @@ int isoburn_ropt_get_data_cache(struct isoburn_read_opts *o,
 #define isoburn_ropt_joliet_stripped  ( 16384 | 32768)
 #define isoburn_ropt_lfa_flags          (1 << 16)
 #define isoburn_ropt_lfa_only_settable  (1 << 17)
+#define isoburn_ropt_projid             (1 << 18)
 
 int isoburn_ropt_set_extensions(struct isoburn_read_opts *o, int ext);
 int isoburn_ropt_get_extensions(struct isoburn_read_opts *o, int *ext);
