@@ -584,6 +584,8 @@ int Xorriso_restore_properties(struct XorrisO *xorriso, char *disk_path,
  int *errnos= NULL;
  uint64_t lfa_flags= 0, mask= 0, push_mask= 0;
  int max_bit, os_errno;
+ uint32_t projid;
+ off_t off_t_projid;
  static uint64_t lfa_C= 0xffffffff, lfa_i= 0, lfa_a= 0, lfa_F= 0;
 
  if(lfa_C == 0xffffffff) {
@@ -767,6 +769,28 @@ cannot_set_perm:;
                                       !!(xorriso->do_aaip & (1 << 16)));
      if(ret <= 0)
        goto ex;
+   }
+ }
+
+ if(xorriso->do_aaip & (1 << 17)) {
+   ret= Xorriso_get_projid(xorriso, node, NULL, &projid, 0);
+   if(ret < 0)
+     goto ex;
+   ret= Numbermapper_map(xorriso->projid_mapper, (off_t) projid, &off_t_projid,
+                         0);
+   if(ret < 0)
+     goto ex;
+   projid= off_t_projid;
+   if(projid != 0 || (xorriso->do_aaip & (1 << 18))) {
+     ret= iso_local_set_projid(disk_path, projid, &os_errno, 0);
+     if(ret < 0) {
+       Xorriso_process_msg_queues(xorriso, 0);
+       strcpy(xorriso->info_text,
+              "Error with setting XFS-style project id for ");
+       Text_shellsafe(disk_path, xorriso->info_text, 1);
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+       {ret= 0; goto ex;}
+     }
    }
  }
 

@@ -192,6 +192,10 @@ struct XorrisO { /* the global context of xorriso */
                        are all zero
                 bit16= try to restore lfa_flags one-by-one if the whole set
                        fails possibly because of inappropriate attributes
+                bit17= read XFS-style project ids from local file objects and
+                       when loading ISO image, write them into the
+                       ISO filesystem, restore them when restoring file to disk
+                bit18= restore project id 0, too
               */
 
  int lfa_flags_setting;   /* Current settings of command -lfa_flags
@@ -215,6 +219,8 @@ struct XorrisO { /* the global context of xorriso */
                                    lfa restore problems. "silent" and "all"
                                    suppress error messages.
                                 */
+
+ struct NumbermappeR *projid_mapper; /* For -projid map+N,M=R[,[S]] */
 
  int do_md5;  /* bit0= read MD5 array
                  bit1= write session MD5

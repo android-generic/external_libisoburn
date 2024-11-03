@@ -372,6 +372,24 @@ else
     echo "disabled Linux chattr(1) flags"
 fi
 
+dnl ts C41009
+AH_TEMPLATE([Libisofs_with_aaip_projiD],
+            [Define to use XFS-style project id capabilities])
+PROJID_DEF=
+AC_ARG_ENABLE(projid,
+[  --enable-projid      Enable processing of XFS-style project id, default=yes],
+               , enable_projid=yes)
+if test x"$enable_projid" = xyes; then
+    AC_CHECK_HEADER(linux/fs.h, PROJID_DEF="-DLibisofs_with_aaip_projiD",
+                    PROJID_DEF=)
+fi
+if test x"$PROJID_DEF" = x; then
+    echo "disabled XFS-style project id"
+else
+    AC_DEFINE([Libisofs_with_aaip_projiD], [])
+    echo "enabled  XFS-style project id"
+fi
+
 AH_TEMPLATE([Libisofs_with_zliB], [Define to use compression via zlib])
 AH_TEMPLATE([LIBJTE_WITH_ZLIB], [Allow libjte to use zlib])
 AC_ARG_ENABLE(zlib,

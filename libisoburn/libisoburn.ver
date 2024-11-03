@@ -380,6 +380,9 @@ isoburn_toc_track_get_emul_v2;
 Xorriso_option_chattri;
 Xorriso_option_for_backup;
 Xorriso_option_genisoimage_completion;
+Xorriso_option_get_projid;
 Xorriso_option_lfa_flags;
+Xorriso_option_projid;
+Xorriso_option_set_projid;
 } LIBISOBURN1;
 

@@ -159,6 +159,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->do_aaip= 0;
  if(m->lfa_flags_setting & 1)
    m->do_aaip|= m->lfa_flags_setting & (15 << 11);
+ m->projid_mapper= NULL;
  m->do_md5= 64;
  m->no_emul_toc= 0;
  m->do_old_empty= 0;
