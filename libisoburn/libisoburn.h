@@ -2142,6 +2142,61 @@ int isoburn_igopt_get_part_type_guid(struct isoburn_imgen_opts *opts,
                                      int num_entries, uint8_t guids[][16],
                                      int valids[]);
 
+/** Control whether the GPT partition table is allowed to leave some parts of
+    the emerging ISO image uncovered, whether the partition entries in the
+    GPT get sorted by their start block addresses, and whether partition 1
+    gets created to represent the ISO 9660 filesystem.
+    Default is that the partition entries get sorted and all gaps get filled
+    by additional GPT partition entries. Partition 1 is by default created for
+    the ISO filesystem if partition offset is 16, no partition 1 was created for
+    other reasons, and no other partition overlaps with the range from LBA 16 to
+    the end of the ISO 9660 filesystem.
+    Note that GPT for ISOLINUX isohybrid does not get gaps filled, anyways.
+    @since 1.5.8
+    @param opts
+           The option set to be inquired.
+    @param with_gaps
+           If 0, fill gaps.
+           If 1, do not fill gaps.
+    @param with_gaps_no_sort
+           In case that with_gaps is 1:
+           If 0, sort partitions by start block addresses.
+           If 1, do not sort partitions.
+    @param with_gaps_no_iso
+           In case that with_gaps is 1:
+           If 0, create partition 1 for the ISO filesystem if possible.
+           If 1, do not create partition for the ISO filesystem if not already
+           created for other reasons.
+    @return
+           <=0 = error, 1 = success
+ */
+int isoburn_igopt_set_gpt_with_gaps(struct isoburn_imgen_opts *opts,
+                                    int with_gaps, int with_gaps_no_sort,
+                                    int with_gaps_no_iso);
+
+/** Inquire the current settings made by isoburn_igopts_set_gpt_with_gaps().
+    @since 1.5.8
+    @param opts
+           The option set to be manipulated.
+    @param with_gaps
+           If 0, fill gaps.
+           If 1, do not fill gaps.
+    @param with_gaps_no_sort
+           In case that with_gaps is 1:
+           If 0, sort partitions by start block addresses.
+           If 1, do not sort partitions.
+    @param with_gaps_no_iso
+           In case that with_gaps is 1:
+           If 0, create partition 1 for the ISO filesystem if possible.
+           If 1, do not create partition for the ISO filesystem if not already
+           created for other reasons.
+    @return
+           <=0 = error, 1 = success
+ */
+int isoburn_igopt_get_gpt_with_gaps(struct isoburn_imgen_opts *opts,
+                                    int *with_gaps, int *with_gaps_no_sort,
+                                    int *with_gaps_no_iso);
+
 /** Control whether partitions created by iso_write_opts_set_partition_img()
     are to be represented in Apple Partition Map.
     @since 1.4.4

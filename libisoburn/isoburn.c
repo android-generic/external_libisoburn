@@ -572,6 +572,9 @@ int isoburn_make_iso_write_opts(struct isoburn *out_o,
  iso_write_opts_set_iso_mbr_part_type(wopts, opts->iso_mbr_part_type);
  iso_write_opts_set_iso_type_guid(wopts, opts->iso_gpt_type_guid, 
                                   opts->iso_gpt_flag & 1);
+ iso_write_opts_set_gpt_with_gaps(wopts, !!(opts->iso_gpt_flag & 2),
+                                         !!(opts->iso_gpt_flag & 4),
+                                         !!(opts->iso_gpt_flag & 8));
  iso_write_opts_set_disc_label(wopts, opts->ascii_disc_label);
 
  ret= 1;
@@ -1890,6 +1893,7 @@ int isoburn_igopt_set_part_type_guid(struct isoburn_imgen_opts *opts,
  return(1);
 }
 
+
 int isoburn_igopt_get_part_type_guid(struct isoburn_imgen_opts *opts,
                                      int num_entries, uint8_t guids[][16],
                                      int valids[])
@@ -1909,6 +1913,31 @@ int isoburn_igopt_get_part_type_guid(struct isoburn_imgen_opts *opts,
  }
  return(max_entry);
 }
+
+
+int isoburn_igopt_set_gpt_with_gaps(struct isoburn_imgen_opts *opts,
+                                    int with_gaps, int with_gaps_no_sort,
+                                    int with_gaps_no_iso)
+{
+ opts->iso_gpt_flag &= ~(2 | 4 | 8);
+ opts->iso_gpt_flag |= (!!with_gaps) << 1;
+ opts->iso_gpt_flag |= (!!with_gaps_no_sort) << 2;
+ opts->iso_gpt_flag |= (!!with_gaps_no_iso) << 3;
+ return(1);
+}
+
+
+int isoburn_igopt_get_gpt_with_gaps(struct isoburn_imgen_opts *opts,
+                                    int *with_gaps, int *with_gaps_no_sort,
+                                    int *with_gaps_no_iso)
+{
+ *with_gaps= !!(opts->iso_gpt_flag & 2);
+ *with_gaps_no_sort= !!(opts->iso_gpt_flag & 4);
+ *with_gaps_no_iso= !!(opts->iso_gpt_flag & 8);
+ return(1);
+}
+
+
 
 int isoburn_igopt_set_appended_as_apm(struct isoburn_imgen_opts *opts, int apm)
 {
