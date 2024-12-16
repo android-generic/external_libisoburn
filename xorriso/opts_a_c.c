@@ -1234,6 +1234,16 @@ interval_text_long:;
    if(was_ok)
      is_change= 1;
 
+ } else if(strncmp(treatpt, "appended_gpt_with_gaps=", 23) == 0) {
+   if(strcmp(treatpt + 23, "on") == 0) {
+     xorriso->iso_mbr_part_flag |= 2;
+   } else if(strcmp(treatpt + 23, "off") == 0) {
+     xorriso->iso_mbr_part_flag &= ~2;
+   } else
+     was_ok= 0;
+   if(was_ok)
+     is_change= 1;
+
  } else if(strncmp(treatpt, "gpt_disk_guid=", 14) == 0) {
    ret= Xorriso_parse_gpt_guid(xorriso, treatpt + 14, 0);
    if(ret <= 0)
