@@ -3031,7 +3031,7 @@ static int Xorriso_scan_report_lines(struct XorrisO *xorriso,
    }
    if(buf[0])
      Xorriso_record_cmd_linE
-   if(et_imgs[idx].ldsiz >= 0) {
+   if(et_imgs[idx].ldsiz >= 0 && et_imgs[idx].platform_id != 0xef) {
      if(mkisofs)
        sprintf(buf, "-boot-load-size %d", et_imgs[idx].ldsiz);
      else
