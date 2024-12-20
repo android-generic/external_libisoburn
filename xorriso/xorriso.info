@@ -3400,10 +3400,10 @@ Examples:
      for legacy BIOS is 2048 which matches the expectations of most BIOS
      boot images.  The special value "full" means the full size of the
      boot image file rounded up to a multiple of 2048 bytes.  Maximum is
-     33,552,384 bytes.  With EFI boot images the default is the full
-     image size.  Images which exceed the maximum size get size 0 or 1,
-     which means "up to the end of the device" according to the UEFI
-     specification.
+     33,552,384 bytes.  With EFI boot images the load size is always the
+     full image size.  Images which exceed the maximum size get size 0
+     or 1, which means "up to the end of the device" according to the
+     UEFI specification.
      *boot_info_table=on* causes address patching to bytes 8 to 63 of
      the boot image which is given by "any" "bin_path=".
      "boot_info_table=off" disables this patching.
@@ -6783,40 +6783,40 @@ Node: Filter125299
 Node: Writing129921
 Node: SetWrite142415
 Node: Bootable173847
-Node: Jigdo206572
-Node: Charset211575
-Node: Exception214904
-Node: DialogCtl221093
-Node: Inquiry223695
-Node: Navigate236390
-Node: Verify248443
-Node: Restore259592
-Node: Emulation271799
-Node: Scripting283375
-Node: Frontend291630
-Node: Examples301256
-Node: ExDevices302434
-Node: ExCreate303095
-Node: ExDialog304395
-Node: ExGrowing305666
-Node: ExModifying306475
-Node: ExBootable306985
-Node: ExCharset307540
-Node: ExPseudo308436
-Node: ExCdrecord309363
-Node: ExMkisofs309683
-Node: ExGrowisofs311580
-Node: ExException312733
-Node: ExTime313191
-Node: ExIncBackup313649
-Node: ExRestore317675
-Node: ExRecovery318621
-Node: Files319193
-Node: Environ320527
-Node: Seealso321275
-Node: Bugreport322075
-Node: Legal322666
-Node: CommandIdx323678
-Node: ConceptIdx342984
+Node: Jigdo206581
+Node: Charset211584
+Node: Exception214913
+Node: DialogCtl221102
+Node: Inquiry223704
+Node: Navigate236399
+Node: Verify248452
+Node: Restore259601
+Node: Emulation271808
+Node: Scripting283384
+Node: Frontend291639
+Node: Examples301265
+Node: ExDevices302443
+Node: ExCreate303104
+Node: ExDialog304404
+Node: ExGrowing305675
+Node: ExModifying306484
+Node: ExBootable306994
+Node: ExCharset307549
+Node: ExPseudo308445
+Node: ExCdrecord309372
+Node: ExMkisofs309692
+Node: ExGrowisofs311589
+Node: ExException312742
+Node: ExTime313200
+Node: ExIncBackup313658
+Node: ExRestore317684
+Node: ExRecovery318630
+Node: Files319202
+Node: Environ320536
+Node: Seealso321284
+Node: Bugreport322084
+Node: Legal322675
+Node: CommandIdx323687
+Node: ConceptIdx342993
 
 End Tag Table
