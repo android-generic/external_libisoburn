@@ -769,6 +769,10 @@ ATA and SATA drives on modern Linux refused to perform -rollback
 with -scsi_dev_family "sg" because libburn registered them as ATA
 without SCSI adress tuple
 </LI>
+<LI>
+Symbolic links with xattr could cause unusable ISO filesystems.
+Thanks Paul von Behren.
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -811,6 +815,21 @@ New command and -as mkisofs option -genisoimage_completion
 </LI>
 <LI>
 New parameter "leave" to command -calm_drive
+</LI>
+<LI>
+New commands -projid, -get_projid, -get_projid_r, -set_projid, -set_projid_r
+</LI>
+<LI>
+New -find test -has_projid, actions get_projid, set_projid, get_projid_minmax
+</LI>
+<LI>
+New -as mkisofs option --projid
+</LI>
+<LI>
+New -boot_image bootspec appended_gpt_with_gaps=
+</LI>
+<LI>
+New -as mkisofs option -appended_gpt_with_gaps
 </LI>
 <!-- 
 <LI>- none yet -</LI>
