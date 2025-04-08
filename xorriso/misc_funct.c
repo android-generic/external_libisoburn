@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -23,6 +23,9 @@
 #include <time.h>
 #include <sys/utsname.h>
 
+#ifdef HAVE_SYS_SELECT_H
+#include <sys/select.h>
+#endif
 
 #include "sfile.h"
 #include "misc_funct.h"
