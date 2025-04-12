@@ -15,6 +15,7 @@
 
 /* For ssize_t */
 #include <unistd.h>
+#include <sys/types.h>
 
 struct SpotlisT;          /* List of intervals with different read qualities */
 struct CheckmediajoB;     /* Parameters for Xorriso_check_media() */
