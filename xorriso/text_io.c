@@ -4526,8 +4526,7 @@ int Xorriso_launch_frontend(struct XorrisO *xorriso, int argc, char **argv,
        adrpt= reply_pipe_adr;
      ret= stat(adrpt, &stbuf);
      if(ret == -1) {
-       ret= mknod(adrpt, S_IFIFO | S_IRWXU | S_IRWXG | S_IRWXO | S_IRWXO,
-                  (dev_t) 0);
+       ret= mkfifo(adrpt, S_IRWXU | S_IRWXG | S_IRWXO | S_IRWXO);
        if(ret == -1) {
           sprintf(xorriso->info_text,
                   "-launch_frontend: Cannot create named pipe %s",
