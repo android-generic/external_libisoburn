@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.7, Dec 20, 2024"
+.TH XORRISOFS 1 "Version 1.5.7, Apr 24, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2308,6 +2308,7 @@ HOME is used to find xorriso and mkisofs startup files.
 .br
 MKISOFSRC may be used to point the program to a mkisofs startup file.
 .br
+.sp 1
 SOURCE_DATE_EPOCH belongs to the specs of reproducible\-builds.org.
 It is supposed to be either undefined or to contain a decimal number
 which tells the seconds since january 1st 1970. If it contains a number,
@@ -2319,6 +2320,19 @@ Further the "now" time for ISO nodes without disk source is then set to
 the SOURCE_DATE_EPOCH value.
 .br
 Startup files and program options can override the effect of SOURCE_DATE_EPOCH.
+.br
+Be aware that by default xorriso puts its version information into the
+Preparer Id field of the ISO 9660 Primary Volume Descriptor. This may be
+desired in order to clearly define which xorriso version has to be used for
+reproduction. But it may also be undesired because a wider range of xorriso
+versions shall not be excluded from an attempt of reproduction.
+.br
+Use option \-p with a text other than "@xorriso@" if you want to
+override the default at first production time. This option may also be used
+to explicitly set the preparer id as found in an ISO 9660 filesystem which 
+shall be reproduced by a different version of xorriso. The id can be inquired
+by the generic xorriso command \-pvd_info.
+.br
 .SS 
 .SH SEE ALSO
 .TP
@@ -2375,7 +2389,7 @@ Thomas Schmitt <scdbackup@gmx.net>
 .br
 for libburnia\-project.org
 .SH COPYRIGHT
-Copyright (c) 2011 \- 2024 Thomas Schmitt
+Copyright (c) 2011 \- 2025 Thomas Schmitt
 .br
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make use

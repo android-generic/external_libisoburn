@@ -4,7 +4,7 @@ xorriso.texi.
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem
 images with Rock Ridge extensions.
 
-   Copyright (C) 2007 - 2024 Thomas Schmitt
+   Copyright (C) 2007 - 2025 Thomas Schmitt
 
      Permission is granted to distribute this text freely.
 INFO-DIR-SECTION Archiving
@@ -287,7 +287,7 @@ character device.  E.g.
 By default xorriso will try to map the given address to /dev/hd* and
 /dev/sr*.  The command -scsi_dev_family can redirect the mapping from sr
 to scd or sg.  The latter does not suffer from the concurrency problems
-which plagued /dev/sr of Linux kernels since version 3 up to 5.5.  But
+which plagued /dev/sr of Linux kernels since version 2.6 up to 5.5.  But
 it does not yield the same addresses which are used by mount(8) or by
 open(2) for read(2).
 On FreeBSD the device files have names like
@@ -727,16 +727,16 @@ acquire the drive.
      By default, xorriso tries to map Linux drive addresses to /dev/sr*
      before they get opened for operating the drive.  This coordinates
      well with other use cases of optical drives, like mount(8).  But
-     since year 2010 all /dev/sr* share a global lock which allows only
-     one drive to process an SCSI command while all others have to wait
-     for its completion.  This yields awful throughput if more than one
-     drive is writing or reading simultaneously.  The global lock is not
-     applied to device files /dev/sg* and also not if the xorriso drive
-     address is prepended by "stdio:".
-     So for simultaneous burn runs on modern GNU/Linux it is advisable
-     to perform -scsi_dev_family "sg" before any -dev, -indev, or
-     -outdev.  The drive addresses may then well be given as /dev/sr*
-     but will nevertheless get used as the matching /dev/sg*.
+     between year 2010 and 2020 all /dev/sr* shared a global lock which
+     allowed only one drive to process an SCSI command while all others
+     had to wait for its completion.  This yieldied awful throughput if
+     more than one drive was writing or reading simultaneously.  The
+     global lock was never applied to device files /dev/sg* and also not
+     if the xorriso drive address is prepended by "stdio:".
+     So for simultaneous burn runs on GNU/Linux 2.6 to 5.5 it is
+     advisable to perform -scsi_dev_family "sg" before any -dev, -indev,
+     or -outdev.  The drive addresses may then well be given as
+     /dev/sr*, but will nevertheless get used as the matching /dev/sg*.
      If you decide so, consider to put the command into a global startup
      file like /etc/opt/xorriso/rc.
 -grow_blindly "off"|predicted_nwa
@@ -6055,8 +6055,19 @@ it is used as time value to set the default of -volume date "uuid", sets
 -boot_image "any" "gpt_disk_guid=" to "volume_date_uuid", -volume_date
 "all_file_dates" to "set_to_mtime", and -iso_nowtime to
 "=$SOURCE_DATE_EPOCH".
-Startup files and program options can override the effect of
+Startup files and program commands can override the effect of
 SOURCE_DATE_EPOCH.
+Be aware that by default xorriso puts its version information into the
+Preparer Id field of the ISO 9660 Primary Volume Descriptor.  This may
+be desired in order to clearly define which xorriso version has to be
+used for reproduction.  But it may also be undesired because a wider
+range of xorriso versions shall not be excluded from an attempt of
+reproduction.
+Use command -preparer_id with a text other than "@xorriso@" if you want
+to override the default at first production time.  This command may also
+be used to explicitly set the preparer id as found in an ISO 9660
+filesystem which shall be reproduced by a different version of xorriso.
+The id can be inquired by command -pvd_info.
 
 
 File: xorriso.info,  Node: Seealso,  Next: Bugreport,  Prev: Environ,  Up: Top
@@ -6115,7 +6126,7 @@ for libburnia-project.org
 15.2 Copyright
 ==============
 
-Copyright (c) 2007 - 2024 Thomas Schmitt
+Copyright (c) 2007 - 2025 Thomas Schmitt
 Permission is granted to distribute this text freely.  It shall only be
 modified in sync with the technical properties of 'xorriso'.  If you
 make use of the license to derive modified versions of 'xorriso' then
@@ -6768,55 +6779,55 @@ Node: Model3441
 Node: Media6344
 Node: Methods9265
 Node: Drives11851
-Node: Extras15803
-Node: Processing21905
-Node: Dialog25742
-Node: Commands27431
-Node: ArgSort29108
-Node: AqDrive30602
-Node: Loading37759
-Node: Insert68512
-Node: SetInsert80707
-Node: Manip90943
-Node: CmdFind103439
-Node: Filter125299
-Node: Writing129921
-Node: SetWrite142415
-Node: Bootable173847
-Node: Jigdo206581
-Node: Charset211584
-Node: Exception214913
-Node: DialogCtl221102
-Node: Inquiry223704
-Node: Navigate236399
-Node: Verify248452
-Node: Restore259601
-Node: Emulation271808
-Node: Scripting283384
-Node: Frontend291639
-Node: Examples301265
-Node: ExDevices302443
-Node: ExCreate303104
-Node: ExDialog304404
-Node: ExGrowing305675
-Node: ExModifying306484
-Node: ExBootable306994
-Node: ExCharset307549
-Node: ExPseudo308445
-Node: ExCdrecord309372
-Node: ExMkisofs309692
-Node: ExGrowisofs311589
-Node: ExException312742
-Node: ExTime313200
-Node: ExIncBackup313658
-Node: ExRestore317684
-Node: ExRecovery318630
-Node: Files319202
-Node: Environ320536
-Node: Seealso321284
-Node: Bugreport322084
-Node: Legal322675
-Node: CommandIdx323687
-Node: ConceptIdx342993
+Node: Extras15805
+Node: Processing21907
+Node: Dialog25744
+Node: Commands27433
+Node: ArgSort29110
+Node: AqDrive30604
+Node: Loading37784
+Node: Insert68537
+Node: SetInsert80732
+Node: Manip90968
+Node: CmdFind103464
+Node: Filter125324
+Node: Writing129946
+Node: SetWrite142440
+Node: Bootable173872
+Node: Jigdo206606
+Node: Charset211609
+Node: Exception214938
+Node: DialogCtl221127
+Node: Inquiry223729
+Node: Navigate236424
+Node: Verify248477
+Node: Restore259626
+Node: Emulation271833
+Node: Scripting283409
+Node: Frontend291664
+Node: Examples301290
+Node: ExDevices302468
+Node: ExCreate303129
+Node: ExDialog304429
+Node: ExGrowing305700
+Node: ExModifying306509
+Node: ExBootable307019
+Node: ExCharset307574
+Node: ExPseudo308470
+Node: ExCdrecord309397
+Node: ExMkisofs309717
+Node: ExGrowisofs311614
+Node: ExException312767
+Node: ExTime313225
+Node: ExIncBackup313683
+Node: ExRestore317709
+Node: ExRecovery318655
+Node: Files319227
+Node: Environ320561
+Node: Seealso322000
+Node: Bugreport322800
+Node: Legal323391
+Node: CommandIdx324403
+Node: ConceptIdx343709
 
 End Tag Table
