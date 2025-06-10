@@ -173,6 +173,7 @@ File: xorrisofs.info,  Node: Options,  Next: Examples,  Prev: Xorriso,  Up: Top
 * Charset::             Character sets
 * Jigdo::               Jigdo Template Extraction
 * Miscellaneous::       Miscellaneous options
+* Reproducible::        Reproducibility considerations
 
 
 File: xorrisofs.info,  Node: Loading,  Next: SetInsert,  Prev: Options,  Up: Options
@@ -1530,7 +1531,7 @@ counted as part of the ISO image.
      -checksum_algorithm_iso.
 
 
-File: xorrisofs.info,  Node: Miscellaneous,  Next: ExSimple,  Prev: Jigdo,  Up: Options
+File: xorrisofs.info,  Node: Miscellaneous,  Next: Reproducible,  Prev: Jigdo,  Up: Options
 
 5.12 Miscellaneous options
 ==========================
@@ -1590,6 +1591,52 @@ File: xorrisofs.info,  Node: Miscellaneous,  Next: ExSimple,  Prev: Jigdo,  Up: 
      Print to standard output a text that begins with
      "mkisofs 2.01-Emulation Copyright (C)"
      and to standard error the version information of xorriso.
+
+
+File: xorrisofs.info,  Node: Reproducible,  Next: Examples,  Prev: Miscellaneous,  Up: Options
+
+5.13 Reproducibility considerations
+===================================
+
+Stable versions of xorriso are prepared to produce in repeated runs from
+the same input files with the same file metadata and the same xorrisofs
+options the same ISO 9660 filesystem bytes.  The only exception are
+bytes which depend on the current time of the xorriso run.
+These time dependent values can be set to fixed values by the options
+--modification-date=, --gpt_disk_guid, and --set_all_file_dates.
+Instead of setting each of them, it is possible to influence them all by
+the environment variable SOURCE_DATE_EPOCH.
+SOURCE_DATE_EPOCH belongs to the specification of
+reproducible-builds.org.  It is supposed to be either undefined or to
+contain a decimal number which tells the seconds since january 1st 1970.
+If it contains a number, then it is used as time value to set the
+default of --modification-date=.  --gpt_disk_guid defaults to
+"modification-date".  The default of --set_all_file_dates is then
+"set_to_mtime".  Further the "now" time for ISO nodes without disk
+source is set to the SOURCE_DATE_EPOCH value.
+Startup files and xorrisofs options can override the effect of
+SOURCE_DATE_EPOCH.
+
+   Different versions of xorriso may or may not produce the same result
+from the same input and options.  Reproducibility may be prevented by
+bug fixes or feature enhancements between versions.
+xorriso puts its version information into the Preparer Id field of the
+ISO 9660 Primary Volume Descriptor by default.  This may be desired in
+order to clearly define which xorriso version has to be used for
+reproduction.  But it may also be undesired because a wider range of
+xorriso versions shall not be excluded from an attempt of reproduction.
+Use option -p with a text other than "@xorriso@" if you want to override
+the default at first production time.  This option may also be used to
+explicitly set the preparer id as found in an ISO 9660 filesystem which
+shall be reproduced by a different version of xorriso.  The preparer id
+can be inquired by xorriso command -pvd_info.
+
+   If reproducibility of xorrisofs results is desired, then the
+precautions - like setting SOURCE_DATE_EPOCH - should be done already
+with the original xorrisofs run.  All input files, the used xorrisofs
+options in exact sequence, the version of xorriso, and the possibly set
+SOURCE_DATE_EPOCH value should then be kept or recorded for later
+re-use.
 
 
 File: xorrisofs.info,  Node: Examples,  Next: Files,  Prev: Options,  Up: Top
@@ -2010,28 +2057,8 @@ File: xorrisofs.info,  Node: Environ,  Next: Seealso,  Prev: Files,  Up: Top
 The following environment variables influence the program behavior:
 HOME is used to find xorriso and mkisofs startup files.
 MKISOFSRC may be used to point the program to a mkisofs startup file.
-
-   SOURCE_DATE_EPOCH belongs to the specs of reproducible-builds.org.
-It is supposed to be either undefined or to contain a decimal number
-which tells the seconds since january 1st 1970.  If it contains a
-number, then it is used as time value to set the default of
---modification-date=.  --gpt_disk_guid defaults to "modification-date".
-The default of --set_all_file_dates is then "set_to_mtime".  Further the
-"now" time for ISO nodes without disk source is then set to the
-SOURCE_DATE_EPOCH value.
-Startup files and program options can override the effect of
-SOURCE_DATE_EPOCH.
-Be aware that by default xorriso puts its version information into the
-Preparer Id field of the ISO 9660 Primary Volume Descriptor.  This may
-be desired in order to clearly define which xorriso version has to be
-used for reproduction.  But it may also be undesired because a wider
-range of xorriso versions shall not be excluded from an attempt of
-reproduction.
-Use option -p with a text other than "@xorriso@" if you want to override
-the default at first production time.  This option may also be used to
-explicitly set the preparer id as found in an ISO 9660 filesystem which
-shall be reproduced by a different version of xorriso.  The id can be
-inquired by the generic xorriso command -pvd_info.
+SOURCE_DATE_EPOCH belongs to the specs of reproducible-builds.org.  See
+above paragraph "Reproducibility considerations".
 
 
 File: xorrisofs.info,  Node: Seealso,  Next: Bugreport,  Prev: Environ,  Up: Top
@@ -2617,32 +2644,33 @@ Node: Standards1573
 Node: Insert3878
 Node: Xorriso5724
 Node: Options6870
-Node: Loading7597
-Node: SetInsert9638
-Node: SetProduct15573
-Node: SetCompl21145
-Node: SetExtras23818
-Node: SetHide36210
-Node: ImageId38209
-Node: Bootable42491
-Node: SystemArea48924
-Node: Charset70235
-Node: Jigdo71260
-Node: Miscellaneous76230
-Node: Examples78826
-Node: ExSimple79320
-Node: ExGraft79803
-Node: ExMkisofs81103
-Node: ExGrowisofs82911
-Node: ExIncBackup84101
-Node: ExIncBckAcc87277
-Node: ExBootable88982
-Node: Files93164
-Node: Environ94259
-Node: Seealso95834
-Node: Bugreport96535
-Node: Legal97128
-Node: CommandIdx98025
-Node: ConceptIdx115531
+Node: Loading7652
+Node: SetInsert9693
+Node: SetProduct15628
+Node: SetCompl21200
+Node: SetExtras23873
+Node: SetHide36265
+Node: ImageId38264
+Node: Bootable42546
+Node: SystemArea48979
+Node: Charset70290
+Node: Jigdo71315
+Node: Miscellaneous76285
+Node: Reproducible78885
+Node: Examples81391
+Node: ExSimple81885
+Node: ExGraft82368
+Node: ExMkisofs83668
+Node: ExGrowisofs85476
+Node: ExIncBackup86666
+Node: ExIncBckAcc89842
+Node: ExBootable91547
+Node: Files95729
+Node: Environ96824
+Node: Seealso97242
+Node: Bugreport97943
+Node: Legal98536
+Node: CommandIdx99433
+Node: ConceptIdx116939
 
 End Tag Table

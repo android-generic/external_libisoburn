@@ -595,6 +595,7 @@ inner dashes are interpreted as underscores.
 * Emulation::           Command compatibility emulations (cdrtools)
 * Scripting::           Scripting, dialog and program control features
 * Frontend::            Support for frontend programs via stdin and stdout
+* Reproducible::        Reproducibility considerations
 
 
 File: xorriso.info,  Node: ArgSort,  Next: AqDrive,  Prev: Commands,  Up: Commands
@@ -5330,7 +5331,7 @@ File: xorriso.info,  Node: Scripting,  Next: Frontend,  Prev: Emulation,  Up: Co
      readline history.
 
 
-File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Commands
+File: xorriso.info,  Node: Frontend,  Next: Reproducible,  Prev: Scripting,  Up: Commands
 
 9.22 Support for frontend programs via stdin and stdout
 =======================================================
@@ -5508,6 +5509,52 @@ File: xorriso.info,  Node: Frontend,  Next: ExDevices,  Prev: Scripting,  Up: Co
      Use text as name of this program in subsequent messages
 -prog_help text
      Use text as name of this program and perform -help.
+
+
+File: xorriso.info,  Node: Reproducible,  Next: Examples,  Prev: Frontend,  Up: Commands
+
+9.23 Reproducibility considerations
+===================================
+
+Stable versions of xorriso are prepared to produce in repeated runs from
+the same input files with the same file metadata and the same xorriso
+commands the same ISO 9660 filesystem bytes.  The only exception are
+bytes which depend on the current time of the xorriso run.
+These time dependent values can be set to fixed values by the commands
+-volume_date "uuid", -boot_image "any" "gpt_disk_guid=", -volume_date
+"all_file_dates", and -iso_nowtime.  Instead of setting each of them, it
+is possible to influence them all by the environment variable
+SOURCE_DATE_EPOCH.
+SOURCE_DATE_EPOCH belongs to the specification of
+reproducible-builds.org.  It is supposed to be either undefined or to
+contain a decimal number which tells the seconds since january 1st 1970.
+If it contains a number, then it is used as time value to set the
+default of -volume date "uuid", sets -boot_image "any" "gpt_disk_guid="
+to "volume_date_uuid", -volume_date "all_file_dates" to "set_to_mtime",
+and -iso_nowtime.
+Startup files and xorriso commands can override the effect of
+SOURCE_DATE_EPOCH.
+
+   Different versions of xorriso may or may not produce the same result
+from the same input and commands.  Reproducibility may be prevented by
+bug fixes or feature enhancements between versions.
+xorriso puts its version information into the Preparer Id field of the
+ISO 9660 Primary Volume Descriptor by default.  This may be desired in
+order to clearly define which xorriso version has to be used for
+reproduction.  But it may also be undesired because a wider range of
+xorriso versions shall not be excluded from an attempt of reproduction.
+Use command -preparer_id with a text other than "@xorriso@" if you want
+to override the default at first production time.  This command may also
+be used to explicitly set the preparer id as found in an ISO 9660
+filesystem which shall be reproduced by a different version of xorriso.
+The preparer id can be inquired by command -pvd_info.
+
+   If reproducibility of xorriso results is desired, then the
+precautions - like setting SOURCE_DATE_EPOCH - should be done already
+with the original xorriso run.  All input files, the used xorriso
+commands in exact sequence, the version of xorriso, and the possibly set
+SOURCE_DATE_EPOCH value should then be kept or recorded for later
+re-use.
 
 
 File: xorriso.info,  Node: Examples,  Next: Files,  Prev: Commands,  Up: Top
@@ -6048,26 +6095,8 @@ File: xorriso.info,  Node: Environ,  Next: Seealso,  Prev: Files,  Up: Top
 
 The following environment variables influence the program behavior:
 HOME is used to find startup files of xorriso and mkisofs.
-SOURCE_DATE_EPOCH belongs to the specs of reproducible-builds.org.  It
-is supposed to be either undefined or to contain a decimal number which
-tells the seconds since january 1st 1970.  If it contains a number, then
-it is used as time value to set the default of -volume date "uuid", sets
--boot_image "any" "gpt_disk_guid=" to "volume_date_uuid", -volume_date
-"all_file_dates" to "set_to_mtime", and -iso_nowtime to
-"=$SOURCE_DATE_EPOCH".
-Startup files and program commands can override the effect of
-SOURCE_DATE_EPOCH.
-Be aware that by default xorriso puts its version information into the
-Preparer Id field of the ISO 9660 Primary Volume Descriptor.  This may
-be desired in order to clearly define which xorriso version has to be
-used for reproduction.  But it may also be undesired because a wider
-range of xorriso versions shall not be excluded from an attempt of
-reproduction.
-Use command -preparer_id with a text other than "@xorriso@" if you want
-to override the default at first production time.  This command may also
-be used to explicitly set the preparer id as found in an ISO 9660
-filesystem which shall be reproduced by a different version of xorriso.
-The id can be inquired by command -pvd_info.
+SOURCE_DATE_EPOCH belongs to the specs of reproducible-builds.org.  See
+above paragraph "Reproducibility considerations".
 
 
 File: xorriso.info,  Node: Seealso,  Next: Bugreport,  Prev: Environ,  Up: Top
@@ -6783,51 +6812,52 @@ Node: Extras15805
 Node: Processing21907
 Node: Dialog25744
 Node: Commands27433
-Node: ArgSort29110
-Node: AqDrive30604
-Node: Loading37784
-Node: Insert68537
-Node: SetInsert80732
-Node: Manip90968
-Node: CmdFind103464
-Node: Filter125324
-Node: Writing129946
-Node: SetWrite142440
-Node: Bootable173872
-Node: Jigdo206606
-Node: Charset211609
-Node: Exception214938
-Node: DialogCtl221127
-Node: Inquiry223729
-Node: Navigate236424
-Node: Verify248477
-Node: Restore259626
-Node: Emulation271833
-Node: Scripting283409
-Node: Frontend291664
-Node: Examples301290
-Node: ExDevices302468
-Node: ExCreate303129
-Node: ExDialog304429
-Node: ExGrowing305700
-Node: ExModifying306509
-Node: ExBootable307019
-Node: ExCharset307574
-Node: ExPseudo308470
-Node: ExCdrecord309397
-Node: ExMkisofs309717
-Node: ExGrowisofs311614
-Node: ExException312767
-Node: ExTime313225
-Node: ExIncBackup313683
-Node: ExRestore317709
-Node: ExRecovery318655
-Node: Files319227
-Node: Environ320561
-Node: Seealso322000
-Node: Bugreport322800
-Node: Legal323391
-Node: CommandIdx324403
-Node: ConceptIdx343709
+Node: ArgSort29165
+Node: AqDrive30659
+Node: Loading37839
+Node: Insert68592
+Node: SetInsert80787
+Node: Manip91023
+Node: CmdFind103519
+Node: Filter125379
+Node: Writing130001
+Node: SetWrite142495
+Node: Bootable173927
+Node: Jigdo206661
+Node: Charset211664
+Node: Exception214993
+Node: DialogCtl221182
+Node: Inquiry223784
+Node: Navigate236479
+Node: Verify248532
+Node: Restore259681
+Node: Emulation271888
+Node: Scripting283464
+Node: Frontend291719
+Node: Reproducible301348
+Node: Examples303809
+Node: ExDevices304987
+Node: ExCreate305648
+Node: ExDialog306948
+Node: ExGrowing308219
+Node: ExModifying309028
+Node: ExBootable309538
+Node: ExCharset310093
+Node: ExPseudo310989
+Node: ExCdrecord311916
+Node: ExMkisofs312236
+Node: ExGrowisofs314133
+Node: ExException315286
+Node: ExTime315744
+Node: ExIncBackup316202
+Node: ExRestore320228
+Node: ExRecovery321174
+Node: Files321746
+Node: Environ323080
+Node: Seealso323431
+Node: Bugreport324231
+Node: Legal324822
+Node: CommandIdx325834
+Node: ConceptIdx345140
 
 End Tag Table
