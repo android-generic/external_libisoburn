@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Jun 10, 2025"
+@c man .TH XORRISO 1 "Version 1.5.7, Jun 17, 2025"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3759,6 +3759,17 @@ in UCS-2 and get encoded in UTF-16 by 2 words of 16 bit each.
 Both words then stem from a reserved subset of UCS-2.
 @*
 "always_gmt" stores timestamps in GMT representation with timezone 0.
+@*
+"rrip_tf_long" forces use of the long form of RockRidge timestamps.
+This form is not understood by Linux kernels older than 6.16.
+@*
+"rrip_tf_short" is the default. It enables use of the short form of RockRidge
+timestamps, which cannot express times after end of year 2155 but is understood
+by a wide range of operating systems.
+The short form is then used with all files or directories which have atime,
+ctime, and mtime before 01 Jan 2150 UTC. (The six years up to 2156 may serve
+as last opportunity to enhance readers after libisofs was changed to continue
+using the short form.)
 @*
 "rec_mtime" records with non-RockRidge directory entries the disk file's
 mtime and not the creation time of the image. This applies to the ECMA-119
