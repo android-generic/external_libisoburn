@@ -7,7 +7,7 @@
   Class core of libisoburn.
 
   Copyright 2007 - 2009 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-  Copyright 2007 - 2024 Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007 - 2025 Thomas Schmitt <scdbackup@gmx.net>
 
   Provided under GPL version 2 or later.
 */
@@ -441,6 +441,7 @@ int isoburn_make_iso_write_opts(struct isoburn *out_o,
  iso_write_opts_set_joliet_long_names(wopts, opts->joliet_long_names);
  iso_write_opts_set_joliet_utf16(wopts, opts->joliet_utf16);
  iso_write_opts_set_always_gmt(wopts, opts->always_gmt);
+ iso_write_opts_set_rrip_tf_long(wopts, opts->rrip_tf_long);
  iso_write_opts_set_rrip_version_1_10(wopts, opts->rrip_version_1_10);
  rec_mtime= 0;
  if(opts->dir_rec_mtime)
@@ -1334,6 +1335,7 @@ int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax)
  o->iso1999_rec_mtime= !!(relax & isoburn_igopt_iso1999_rec_mtime);
  o->allow_7bit_ascii= !!(relax & isoburn_igopt_allow_7bit_ascii);
  o->joliet_utf16= !!(relax & isoburn_igopt_joliet_utf16);
+ o->rrip_tf_long= !!(relax & isoburn_igopt_rrip_tf_long);
  return(1);
 }
 
@@ -1353,7 +1355,8 @@ int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax)
          ((!!o->joliet_rec_mtime) << 16) |
          ((!!o->iso1999_rec_mtime) << 17) |
          ((!!o->allow_full_ascii) << 18) |
-         ((!!o->joliet_utf16) << 19);
+         ((!!o->joliet_utf16) << 19) |
+         ((!!o->rrip_tf_long) << 20);
  return(1);
 }
 

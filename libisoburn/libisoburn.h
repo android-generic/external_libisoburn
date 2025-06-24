@@ -6,7 +6,7 @@
   Lower level API definition of libisoburn.
 
   Copyright 2007-2009 Vreixo Formoso Lopes <metalpain2002@yahoo.es>
-  Copyright 2007-2024 Thomas Schmitt <scdbackup@gmx.net>
+  Copyright 2007-2025 Thomas Schmitt <scdbackup@gmx.net>
   Provided under GPL version 2 or later.
 */
 
@@ -1464,6 +1464,12 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
                  in UCS-2 and get encoded in UTF-16 by 2 words of 16 bit each.
                  Both words then stem from a reserved subset of UCS-2. 
                  @since 1.3.6
+          bit20= rrip_tf_long
+                 Write RRIP field TF with LONG FORM timestamps of 17 bytes
+                 instead of 7-byte timestamps. This happens automatically
+                 to individual nodes if one of their timestamps is after
+                 01 Jan 2150 UTC. (libisofs might get changed to support
+                 7-byte timestamps up to end of 2155.)
     @return 1 success, <=0 failure
 */
 #define isoburn_igopt_omit_version_numbers       1
@@ -1486,6 +1492,7 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 #define isoburn_igopt_iso1999_rec_mtime    0x20000
 #define isoburn_igopt_allow_7bit_ascii     0x40000
 #define isoburn_igopt_joliet_utf16         0x80000
+#define isoburn_igopt_rrip_tf_long        0x100000
 int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax);
 int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax);
 
