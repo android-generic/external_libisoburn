@@ -32,6 +32,9 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
            Thanks Jonas 'Sortie' Termansen.
 * Bug fix: The last trailing slash in a symbolic link target was not written.
            Thanks Jonas 'Sortie' Termansen.
+* Bug fix: The .. directory record exposed Rock Ridge properties of its
+           grand grand parent. Caused by commit 4d0063f7 in 2009 which fixed
+           the block address pointer of the .. record.
 * New bit1 with API call Xorriso_change_is_pending() issues a note if
   return is 0 and indev and outdev point to different drives
 * New API calls isoburn_toc_disc_get_sectors_v2,
@@ -70,6 +73,8 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * New -as mkisofs option --projid
 * New -boot_image bootspec appended_gpt_with_gaps=
 * New -as mkisofs option -appended_gpt_with_gaps
+* New -compliance rules rrip_tf_long and rrip_tf_short
+* New -as mkisofs options -long-rr-time, -no-long-rr-time, -short-rr-time
 
 GNU xorriso-1.5.6.pl02.tar.gz  Wed Jun 14 2023
 ===============================================================================
