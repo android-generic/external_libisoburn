@@ -6,7 +6,7 @@
 */
 /* libburn wrappers for libisoburn 
 
-   Copyright 2007 - 2024  Thomas Schmitt, <scdbackup@gmx.net> 
+   Copyright 2007 - 2025  Thomas Schmitt, <scdbackup@gmx.net> 
    Provided under GPL version 2 or later.
 */
 
@@ -2089,6 +2089,7 @@ int isoburn_get_track_lba(struct isoburn_toc_track *track, off_t *lba,
 {
  struct burn_toc_entry entry;
 
+ memset((char *) &entry, 0, sizeof(struct burn_toc_entry));
  isoburn_toc_track_get_entry(track, &entry);
  if (entry.extensions_valid & 8) {
    *lba= entry.long_start_lba;
