@@ -1470,6 +1470,13 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
                  to individual nodes if one of their timestamps is after
                  01 Jan 2150 UTC. (libisofs might get changed to support
                  7-byte timestamps up to end of 2155.)
+          bit21= rrip_tf_year0
+                 Enable writing of time values before year 1900 AD in RRIP
+                 field TF. If enabled, then dates down to the begin of
+                 year 0 (= 1 BC) can be written into the Rock Ridge data.
+                 This is not default, because Linux up to at least version 6.16
+                 misrepresents times before year 1900 as
+                 Jan 1 1970 00:00:00 UTC.
     @return 1 success, <=0 failure
 */
 #define isoburn_igopt_omit_version_numbers       1
@@ -1493,6 +1500,7 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 #define isoburn_igopt_allow_7bit_ascii     0x40000
 #define isoburn_igopt_joliet_utf16         0x80000
 #define isoburn_igopt_rrip_tf_long        0x100000
+#define isoburn_igopt_rrip_tf_year0       0x200000
 int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax);
 int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax);
 

@@ -442,6 +442,7 @@ int isoburn_make_iso_write_opts(struct isoburn *out_o,
  iso_write_opts_set_joliet_utf16(wopts, opts->joliet_utf16);
  iso_write_opts_set_always_gmt(wopts, opts->always_gmt);
  iso_write_opts_set_rrip_tf_long(wopts, opts->rrip_tf_long);
+ iso_write_opts_set_rrip_tf_year0(wopts, opts->rrip_tf_year0);
  iso_write_opts_set_rrip_version_1_10(wopts, opts->rrip_version_1_10);
  rec_mtime= 0;
  if(opts->dir_rec_mtime)
@@ -1191,6 +1192,8 @@ int isoburn_igopt_new(struct isoburn_imgen_opts **new_o, int flag)
  o->joliet_long_names= 0;
  o->joliet_utf16= 0;
  o->always_gmt= 0;
+ o->rrip_tf_long= 0;
+ o->rrip_tf_year0= 0;
  o->rrip_version_1_10= 0;
  o->dir_rec_mtime= 0;
  o->aaip_susp_1_10= 0;
@@ -1336,6 +1339,7 @@ int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax)
  o->allow_7bit_ascii= !!(relax & isoburn_igopt_allow_7bit_ascii);
  o->joliet_utf16= !!(relax & isoburn_igopt_joliet_utf16);
  o->rrip_tf_long= !!(relax & isoburn_igopt_rrip_tf_long);
+ o->rrip_tf_year0= !!(relax & isoburn_igopt_rrip_tf_year0);
  return(1);
 }
 
@@ -1356,7 +1360,8 @@ int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax)
          ((!!o->iso1999_rec_mtime) << 17) |
          ((!!o->allow_full_ascii) << 18) |
          ((!!o->joliet_utf16) << 19) |
-         ((!!o->rrip_tf_long) << 20);
+         ((!!o->rrip_tf_long) << 20) |
+         ((!!o->rrip_tf_year0) << 21);
  return(1);
 }
 
