@@ -255,7 +255,7 @@ int Xorriso_option_alter_date(struct XorrisO *xorriso,
  if(ret<=0)
    goto ex; 
  ret= Xorriso_convert_datestring(xorriso, "-alter_date", time_type, timestring,
-                                 &t_type, &t, 0);
+                                 &t_type, &t, 2);
  if(ret<=0)
    goto ex;
  for(i= 0; i<optc; i++) {

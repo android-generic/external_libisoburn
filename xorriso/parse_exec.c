@@ -2945,7 +2945,9 @@ ex:;
 }
 
 
-/* @param flag bit0= do not complain in case of error, but set info_text */
+/* @param flag bit0= do not complain in case of error, but set info_text
+               bit1= check for compliance with rule isoburn_igopt_rrip_tf_year0
+ */
 int Xorriso_convert_datestring(struct XorrisO *xorriso, char *cmd,
                                char *time_type, char *timestring,
                                int *t_type, time_t *t, int flag)
@@ -2981,9 +2983,13 @@ int Xorriso_convert_datestring(struct XorrisO *xorriso, char *cmd,
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
    return(0);
  }
- sprintf(xorriso->info_text, "Understanding timestring '%s' as:  %s",
-         timestring, ctime(t));
+ sprintf(xorriso->info_text,
+         "Understanding timestring '%s' as:  %s", timestring, ctime(t));
+ /* Overwrite ctime's newline */
+ strcpy(xorriso->info_text + strlen(xorriso->info_text) - 1, "  local time");
  Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+ if(flag & 2)
+   Xorriso_check_rrip_tf_1900(xorriso, *t, 0);
  return(1);
 }
 

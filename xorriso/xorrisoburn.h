@@ -727,5 +727,7 @@ int Xorriso_tree_remove_isofs_var(struct XorrisO *xorriso, char *isofs_name,
 int Xorriso_set_local_chattr_ia(struct XorrisO *xorriso, char *disk_path, 
                                 int flag);
 
+int Xorriso_check_rrip_tf_1900(struct XorrisO *xorriso, time_t t, int flag);
+
 #endif /* Xorrisoburn_includeD */
 
