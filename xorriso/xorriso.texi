@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Jun 17, 2025"
+@c man .TH XORRISO 1 "Version 1.5.7, Sep 15, 2025"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3770,6 +3770,13 @@ The short form is then used with all files or directories which have atime,
 ctime, and mtime before 01 Jan 2150 UTC. (The six years up to 2156 may serve
 as last opportunity to enhance readers after libisofs was changed to continue
 using the short form.)
+@*
+"rrip_tf_year0" enables writing of RockRidge timestamps before year 1900 AD
+down to year 0 (= 1 BC).
+@*
+"rrip_tf_1900" is the default. It restricts timestamps to at least
+Jan 1 1900 UTC because the Linux kernel up to at least version 6.16
+misrepresents times before year 1900 as Jan 1 1970 00:00:00 UTC.
 @*
 "rec_mtime" records with non-RockRidge directory entries the disk file's
 mtime and not the creation time of the image. This applies to the ECMA-119

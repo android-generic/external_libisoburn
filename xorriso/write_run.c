@@ -2,7 +2,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2846,6 +2846,10 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
      xorriso->relax_compliance|= isoburn_igopt_rrip_tf_long;
    } else if((l == 13 && strncmp(cpt, "rrip_tf_short", 13) == 0)) {
      xorriso->relax_compliance&= ~isoburn_igopt_rrip_tf_long;
+   } else if((l == 13 && strncmp(cpt, "rrip_tf_year0", 13) == 0)) {
+     xorriso->relax_compliance|= isoburn_igopt_rrip_tf_year0;
+   } else if((l == 12 && strncmp(cpt, "rrip_tf_1900", 12) == 0)) {
+     xorriso->relax_compliance&= ~isoburn_igopt_rrip_tf_year0;
    } else {
      if(l<SfileadrL)
        sprintf(xorriso->info_text, "-compliance: unknown rule '%s'",
@@ -2910,6 +2914,8 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
    strcat(mode, ":always_gmt");
  if(r & isoburn_igopt_rrip_tf_long)
    strcat(mode, ":rrip_tf_long");
+ if(r & isoburn_igopt_rrip_tf_year0)
+   strcat(mode, ":rrip_tf_year0");
  if(r & isoburn_igopt_dir_rec_mtime)
    strcat(mode, ":rec_mtime");
  if(r & isoburn_igopt_rrip_version_1_10) {
