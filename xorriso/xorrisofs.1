@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.7, Jun 24, 2025"
+.TH XORRISOFS 1 "Version 1.5.7, Sep 15, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -692,6 +692,12 @@ only for files with timestamps after 01 Jan 2150 UTC.
 .TP
 \fB\-no-long-rr-time\fR
 Alias of \-short\-rr\-time.
+.TP
+\fB\-rr-time-year0\fR
+Enable RockRidge timestamps before year 1900 AD down to year 0 (= 1 BC).
+The default restricts timestamps to at least Jan 1 1900 UTC because the
+Linux kernel up to at least version 6.16 misrepresents times before
+year 1900 as Jan 1 1970 00:00:00 UTC.
 .TP
 \fB--for_backup\fR
 Enable all options which improve backup fidelity:

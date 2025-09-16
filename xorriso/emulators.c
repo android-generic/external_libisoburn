@@ -653,7 +653,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-part_like_isohybrid", "--zisofs-version-2", "--zisofs2-susp-z2",
     "--zisofs2-susp-zf", "-dvd-audio", "-dvd-hybrid", "-long-rr-time",
     "-no-long-rr-time", "-short-rr-time", "-ignore-error", "-data-change-warn",
-    "-genisoimage_completion", 
+    "-genisoimage_completion", "-rr-time-year0",
     ""
  };
  static char arg1_options[][41]= {
@@ -967,6 +967,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -long-rr-time               Use long Rock Ridge time format",
 "  -short-rr-time              Enable use of short Rock Ridge time format",
 "  -no-long-rr-time            Enable use of short Rock Ridge time format",
+"  -rr-time-year0              Enable writing of timestamps as low as year 0",
 "  -uid uid                    Make the owner of all files this uid.",
 "  -gid gid                    Make the group owner of all files this gid.",
 "  -o FILE, -output FILE       Set output file name",
@@ -2579,6 +2580,9 @@ rr_reloc_dir:;
    } else if(strcmp(argpt, "-no-long-rr-time") == 0 ||
              strcmp(argpt, "-short-rr-time") == 0) {
      Xorriso_relax_compliance(xorriso, "rrip_tf_short", 0);
+
+   } else if(strcmp(argpt, "-rr-time-year0") == 0) {
+     Xorriso_relax_compliance(xorriso, "rrip_tf_year0", 0);
 
    } else if(strcmp(argpt, "-log-file") == 0 ||
              strcmp(argpt, "-file_name_limit") == 0) {
