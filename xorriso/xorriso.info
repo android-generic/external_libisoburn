@@ -2149,6 +2149,20 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           sets the ctime and atime to the value found in mtime.
      lsdl
           prints file information like shell command ls -dl.
+     show_time
+          prints the timestamp of the given type and the file path.
+          Other than with lsdl the time is always shown exact to the
+          second.
+          This action gets a type text as parameter.  It has to begin by
+          one of the letters 'a', 'c', or 'm' to request atime, ctime,
+          or mtime.  Letters 'u' or 'U' may be appended to request UTC
+          instead of local time.  Letter 's' may be appended to request
+          sortable timestamps of form YYYY.MM.DD.hhmmss like
+          2025.10.03.183911.  Note that for ASCII-alphabetic sortability
+          the year 10000 is represented as "999A" and year -1 is
+          represented as "-001".  Requesting UTC prevents such oddities.
+
+          E.g.: -exec show_time mus --
      compare
           performs command -compare with the found file address as
           iso_rr_path and the corresponding file address below its
@@ -6835,45 +6849,45 @@ Node: Insert68592
 Node: SetInsert80787
 Node: Manip91023
 Node: CmdFind103519
-Node: Filter125379
-Node: Writing130001
-Node: SetWrite142495
-Node: Bootable174971
-Node: Jigdo207705
-Node: Charset212708
-Node: Exception216037
-Node: DialogCtl222226
-Node: Inquiry224828
-Node: Navigate237523
-Node: Verify249576
-Node: Restore260725
-Node: Emulation272932
-Node: Scripting284508
-Node: Frontend292763
-Node: Reproducible302392
-Node: Examples304853
-Node: ExDevices306031
-Node: ExCreate306692
-Node: ExDialog307992
-Node: ExGrowing309263
-Node: ExModifying310072
-Node: ExBootable310582
-Node: ExCharset311137
-Node: ExPseudo312033
-Node: ExCdrecord312960
-Node: ExMkisofs313280
-Node: ExGrowisofs315177
-Node: ExException316330
-Node: ExTime316788
-Node: ExIncBackup317246
-Node: ExRestore321272
-Node: ExRecovery322218
-Node: Files322790
-Node: Environ324124
-Node: Seealso324475
-Node: Bugreport325275
-Node: Legal325866
-Node: CommandIdx326878
-Node: ConceptIdx346184
+Node: Filter126148
+Node: Writing130770
+Node: SetWrite143264
+Node: Bootable175740
+Node: Jigdo208474
+Node: Charset213477
+Node: Exception216806
+Node: DialogCtl222995
+Node: Inquiry225597
+Node: Navigate238292
+Node: Verify250345
+Node: Restore261494
+Node: Emulation273701
+Node: Scripting285277
+Node: Frontend293532
+Node: Reproducible303161
+Node: Examples305622
+Node: ExDevices306800
+Node: ExCreate307461
+Node: ExDialog308761
+Node: ExGrowing310032
+Node: ExModifying310841
+Node: ExBootable311351
+Node: ExCharset311906
+Node: ExPseudo312802
+Node: ExCdrecord313729
+Node: ExMkisofs314049
+Node: ExGrowisofs315946
+Node: ExException317099
+Node: ExTime317557
+Node: ExIncBackup318015
+Node: ExRestore322041
+Node: ExRecovery322987
+Node: Files323559
+Node: Environ324893
+Node: Seealso325244
+Node: Bugreport326044
+Node: Legal326635
+Node: CommandIdx327647
+Node: ConceptIdx346953
 
 End Tag Table

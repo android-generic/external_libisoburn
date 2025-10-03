@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Sep 28, 2025"
+@c man .TH XORRISO 1 "Version 1.5.7, Oct 03, 2025"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2949,6 +2949,20 @@ sets the ctime and atime to the value found in mtime.
 @*
 @item lsdl
 prints file information like shell command ls -dl.
+@*
+@item show_time
+prints the timestamp of the given type and the file path.
+Other than with lsdl the time is always shown exact to the second.
+@*
+This action gets a type text as parameter. It has to begin by one of the
+letters 'a', 'c', or 'm' to request atime, ctime, or mtime. Letters 'u' or 'U'
+may be appended to request UTC instead of local time. Letter 's' may be
+appended to request sortable timestamps of form YYYY.MM.DD.hhmmss like
+2025.10.03.183911. Note that for ASCII-alphabetic sortability the year 10000
+is represented as "999A" and year -1 is represented as "-001".
+Requesting UTC prevents such oddities.
+@*
+E.g.: -exec show_time mus @minus{}@minus{}
 @*
 @item compare
 performs command -compare with the found file address as

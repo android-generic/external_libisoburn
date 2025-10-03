@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1529,6 +1529,16 @@ bad_set_projid:;
        Findjob_set_action_chattr(job, 64, start_lba, operator, 0);
      } else if(strcmp(cpt, "get_projid_minmax") == 0) {
        Findjob_set_action_target(job, 65, NULL, 0);
+     } else if(strcmp(cpt, "show_time") == 0) {
+       if(i + 1 >= end_idx)
+         goto not_enough_exec_arguments;
+       i++;
+       if(strlen(argv[i]) < 1 || strchr("acm", argv[i][0]) == NULL) {
+         sprintf(xorriso->info_text,
+                 "show_time: time type does not begin by 'a', 'c', or 'm'");
+         goto sorry_ex;
+       }
+       Findjob_set_action_target(job, 66, argv[i], 0);
      } else {
        sprintf(xorriso->info_text, "-find -exec: unknown action ");
        Text_shellsafe(argv[i], xorriso->info_text, 1);
@@ -2402,7 +2412,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                   hide, print_outname, estimate_size, in_iso, not_in_iso,",
 "                   add_missing, empty_iso_dir, is_full_in_iso, sort_weight,",
 "                   update_merge, rm_merge, clear_merge, lsattrd, chattr,",
-"                   get_projid, set_projid, get_projid_minmax, find",
+"                   get_projid, set_projid, get_projid_minmax, show_time,",
+"                   find",
 "                 params are their parameters except iso_rr_path.",
 "  -mkdir iso_rr_path [...]",
 "                 Create empty directories if they do not exist yet.",

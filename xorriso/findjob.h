@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -197,6 +197,7 @@ struct FindjoB {
    63= get_projid
    64= set_projid projid
    65= get_projid_minmax
+   66= show_time type
  */
  int action;
  int prune;

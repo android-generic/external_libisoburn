@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2714,7 +2714,7 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
  time_t date= 0;
  mode_t mode_or= 0, mode_and= ~1;
  char *target, *text_2, *iso_prefix, md5[16], *basename, bless_code[17];
- char crtp[10];
+ char crtp[10], time_string[41];
  struct FindjoB *subjob;
  struct stat dir_stbuf, stbuf;
  void *xinfo;
@@ -3072,6 +3072,20 @@ int Xorriso_findi_action(struct XorrisO *xorriso, struct FindjoB *job,
        job->projid_low= projid;
      if((off_t) projid > job->projid_high || job->projid_high == -1)
        job->projid_high= projid;
+   }
+
+ } else if(action == 66) { /* show_time */
+   ret= Xorriso_get_node_timestring(xorriso, node, target, time_string, 0);
+   if(ret > 0) {
+     if(strchr(target, 's') != NULL) {
+       sprintf(xorriso->result_line, "%-18s ", time_string);
+     } else {
+       /* Format length suffices for year -0001 and 10000 in local time */
+       sprintf(xorriso->result_line, "%-21s ", time_string);
+     }
+     Xorriso_esc_filepath(xorriso, show_path, xorriso->result_line, 1);
+     strcat(xorriso->result_line, "\n");
+     Xorriso_result(xorriso, 0);
    }
 
  } else { /* includes : 15 in_iso */

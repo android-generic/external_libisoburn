@@ -729,5 +729,8 @@ int Xorriso_set_local_chattr_ia(struct XorrisO *xorriso, char *disk_path,
 
 int Xorriso_check_rrip_tf_1900(struct XorrisO *xorriso, time_t t, int flag);
 
+int Xorriso_get_node_timestring(struct XorrisO *xorriso, void *in_node,
+                                char *type, char time_string[41], int flag);
+
 #endif /* Xorrisoburn_includeD */
 

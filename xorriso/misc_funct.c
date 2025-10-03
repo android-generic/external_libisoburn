@@ -790,6 +790,9 @@ int Untimezone_ecma119_17byte(char *code, int flag)
                        2= Wdy Mon Day hh:mm:ss Year
                        3= Mon Day hh:mm:ss Year
                        4= YYMMDD.hhmmss
+               bit8= show UTC rather than local time
+               bit9= with form 2: express year 10000 as "999A"
+                                  and year -1 as "-000"
 */
 char *Ftimetxt(time_t t, char *timetext, int flag)
 {
@@ -801,24 +804,35 @@ char *Ftimetxt(time_t t, char *timetext, int flag)
  int form;
 
  form= (flag>>1)&7;
- tmpt= localtime_r(&t, &tms);
+ if(flag & 256) {
+   tmpt= gmtime_r(&t, &tms);
+ } else {
+   tmpt= localtime_r(&t, &tms);
+ }
  rpt= timetext;
  rpt[0]= 0;
- if(tmpt==0)
+ if(tmpt==0) {
    sprintf(rpt+strlen(rpt), "%12.f", (double) t);
- else if (form==1)
-   sprintf(rpt+strlen(rpt), "%4.4d.%2.2d.%2.2d.%2.2d%2.2d%2.2d",
-           1900+tms.tm_year, tms.tm_mon+1, tms.tm_mday,
+ } else if (form==1) {
+   if(1900 + tms.tm_year == 10000 && (flag & 512)) {
+     sprintf(rpt+strlen(rpt), "999A");
+   } else if(1900 + tms.tm_year == -1 && (flag & 512)) {
+     sprintf(rpt+strlen(rpt), "-001");
+   } else {
+     sprintf(rpt+strlen(rpt), "%4.4d", 1900 + tms.tm_year);
+   }
+   sprintf(rpt+strlen(rpt), ".%2.2d.%2.2d.%2.2d%2.2d%2.2d",
+           tms.tm_mon+1, tms.tm_mday,
            tms.tm_hour, tms.tm_min, tms.tm_sec);
- else if (form==2)
+ } else if (form==2) {
    sprintf(rpt+strlen(rpt), "%s %s %2.2d %2.2d:%2.2d:%2.2d %4.4d",
            days[tms.tm_wday], months[tms.tm_mon], tms.tm_mday,
            tms.tm_hour, tms.tm_min, tms.tm_sec, 1900+tms.tm_year);
- else if (form==3)
+ } else if (form==3) {
    sprintf(rpt+strlen(rpt), "%s %2.2d %2.2d:%2.2d:%2.2d %4.4d",
            months[tms.tm_mon], tms.tm_mday,
            tms.tm_hour, tms.tm_min, tms.tm_sec, 1900+tms.tm_year);
- else if (form == 4) {
+ } else if (form == 4) {
    if(tms.tm_year>99)
      sprintf(rpt+strlen(rpt), "%c", 'A' + (tms.tm_year - 100) / 10);
    else
@@ -826,16 +840,17 @@ char *Ftimetxt(time_t t, char *timetext, int flag)
    sprintf(rpt+strlen(rpt), "%1.1d%2.2d%2.2d.%2.2d%2.2d%2.2d",
            tms.tm_year % 10, tms.tm_mon + 1, tms.tm_mday,
            tms.tm_hour, tms.tm_min, tms.tm_sec);
- } else if (flag&1)
+ } else if (flag&1) {
    sprintf(rpt+strlen(rpt), "%2d %3s %4.4d %2.2d:%2.2d:%2.2d",
            tms.tm_mday, months[tms.tm_mon], 1900+tms.tm_year,
            tms.tm_hour, tms.tm_min, tms.tm_sec);
- else if(time(NULL)-t < 180*86400 && time(NULL)-t >= 0)
+ } else if(time(NULL)-t < 180*86400 && time(NULL)-t >= 0) {
    sprintf(rpt+strlen(rpt), "%3s %2d %2.2d:%2.2d",
            months[tms.tm_mon], tms.tm_mday, tms.tm_hour, tms.tm_min);
- else
+ } else {
    sprintf(rpt+strlen(rpt), "%3s %2d  %4.4d",
            months[tms.tm_mon], tms.tm_mday, 1900+tms.tm_year);
+ }
  return(timetext);
 }
 
