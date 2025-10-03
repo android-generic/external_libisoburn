@@ -2946,7 +2946,7 @@ ex:;
 
 
 /* @param flag bit0= do not complain in case of error, but set info_text
-               bit1= check for compliance with rule isoburn_igopt_rrip_tf_year0
+               bit1= check for compliance with rule isoburn_igopt_rrip_tf_y1900
  */
 int Xorriso_convert_datestring(struct XorrisO *xorriso, char *cmd,
                                char *time_type, char *timestring,
