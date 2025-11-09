@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -3441,6 +3441,33 @@ no_tracks_found:;
      goto libburn_whole_disc;
    isoburn_sessions=
                     isoburn_toc_disc_get_sessions(isoburn_disc, &num_sessions);
+
+   /* Possibly check relocated superblock of overwritable medium */
+   if(num_sessions > 0) {
+     iso_burn_tracks= isoburn_toc_session_get_tracks(isoburn_sessions[0],
+                                                     &num_tracks);
+     if(num_tracks > 0) {
+       isoburn_toc_track_get_entry(iso_burn_tracks[0], &isoburn_entry);
+       if(!(isoburn_entry.extensions_valid & 1)) /* should not happen */
+         track_lba= -1;
+       else
+         track_lba= isoburn_entry.start_lba;
+       if(track_lba == 32) {
+         ret= burn_disc_get_multi_caps(drive, BURN_WRITE_NONE, &caps, 0);
+         if(ret > 0) {
+           if(caps->start_adr) {
+             /* Drive holds an overwritable medium: Check LBA range 0 - 31 */
+             ret= Xorriso_check_interval(xorriso, *spotlist, job,
+                                  (off_t) 0, (off_t) 32, read_chunk, (off_t) 0,
+                                  (4 * (xorriso->do_md5 & 1)));
+             if(ret <= 0)
+               goto ex;
+           }
+         }
+       }
+     }
+   }
+
    for(i= 0; i < num_sessions; i++) {
      iso_burn_tracks= isoburn_toc_session_get_tracks(isoburn_sessions[i],
                                                      &num_tracks);
@@ -3483,18 +3510,6 @@ no_tracks_found:;
          }
        }
        md5_start= track_lba;
-       if(i == 0 && j == 0) {
-         if(track_lba == 32) {
-           ret= burn_disc_get_multi_caps(drive, BURN_WRITE_NONE, &caps, 0);
-           if(ret > 0) {
-             if(caps->start_adr) {
-               /* block 0 to 31 are the overall mount entry of overwritable */
-               track_lba= 0;
-               track_blocks+= 32;
-             }
-           }
-         }
-       }
        if(last_track_end >= 0 && last_track_end < track_lba &&
           last_track_end >= start_lba) {
          ret= Spotlist_add_item(*spotlist, last_track_end,
