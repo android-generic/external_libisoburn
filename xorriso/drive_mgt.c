@@ -3424,8 +3424,8 @@ no_readable_medium:;
  if(job->max_lba >= 0) {
    blocks= job->max_lba + 1 - start_lba;
    xorriso->pacifier_total= blocks;
-   ret= Xorriso_check_interval(xorriso, *spotlist, job, (int) start_lba, (int) blocks,
-                               read_chunk, (int) start_lba, 0);
+   ret= Xorriso_check_interval(xorriso, *spotlist, job, start_lba, blocks,
+                               read_chunk, start_lba, 0);
    if(ret <= 0)
      goto ex;
    
@@ -3532,7 +3532,7 @@ no_tracks_found:;
          if(ret <= 0)
            goto ex;
        } else {
-         ret= Xorriso_check_interval(xorriso, *spotlist, job, (int) track_lba,
+         ret= Xorriso_check_interval(xorriso, *spotlist, job, track_lba,
                                      track_blocks, read_chunk, md5_start,
                                      (i > 0) | (4 * (xorriso->do_md5 & 1)));
          if(ret <= 0)
@@ -3583,8 +3583,8 @@ no_tracks_found:;
    if(media_blocks <= 0)
      goto libburn_whole_disc;
    xorriso->pacifier_total= blocks;
-   ret= Xorriso_check_interval(xorriso, *spotlist, job, (int) start_lba, (int) blocks,
-                           read_chunk, (int) start_lba, (4 * (xorriso->do_md5 & 1)));
+   ret= Xorriso_check_interval(xorriso, *spotlist, job, start_lba, blocks,
+                           read_chunk, start_lba, (4 * (xorriso->do_md5 & 1)));
    if(ret <= 0)
      goto ex;
  } else if(mode == 2) {
@@ -3599,8 +3599,8 @@ libburn_whole_disc:;
    }
    blocks-= start_lba;
    xorriso->pacifier_total= blocks;
-   ret= Xorriso_check_interval(xorriso, *spotlist, job, (int) start_lba, (int) blocks,
-                           read_chunk, (int) start_lba, (4 * (xorriso->do_md5 & 1)));
+   ret= Xorriso_check_interval(xorriso, *spotlist, job, start_lba, blocks,
+                           read_chunk, start_lba, (4 * (xorriso->do_md5 & 1)));
    if(ret <= 0)
      goto ex;
  }

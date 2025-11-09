@@ -2,7 +2,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2937,7 +2937,7 @@ int Xorriso_read_file_data(struct XorrisO *xorriso, IsoNode *node,
    data_to_skip= 0;
    file_processed_bytes+= count * (off_t) 2048;
    ret= Xorriso_check_interval(xorriso, spotlist, job, lba, count, read_chunk,
-                               0, (flag & 2));
+                               (off_t) 0, (flag & 2));
    if(ret <= 0)
      goto ex;
    if (ret == 2) {
