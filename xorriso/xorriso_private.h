@@ -2,7 +2,7 @@
 /* Command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -400,6 +400,9 @@ struct XorrisO { /* the global context of xorriso */
  int indev_access;              /* see drives_access */
  char indev_off_adr[SfileadrL]; /* Result of burn_drive_convert_fs_adr(indev)
                                    when indev gets acquired. */
+ int indev_md5_was_on;   /* Value of (xorriso->do_md5 & 1) when the in_drive
+                            was acquired
+                         */
 
  time_t isofs_st_out;    /* A time point at least 1 second before image
                             composition began. To be stored with image as

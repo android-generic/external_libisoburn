@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.7, Oct 03, 2025"
+.TH XORRISO 1 "Version 1.5.7, Nov 16, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -2521,7 +2521,6 @@ may be appended to request UTC instead of local time. Letter 's' may be
 appended to request sortable timestamps of form YYYY.MM.DD.hhmmss like
 2025.10.03.183911. Note that for ASCII\-alphabetic sortability the year 10000
 is represented as "999A" and year \-1 is represented as "\-001".
-Requesting UTC prevents such oddities.
 .br
 E.g.: \-exec show_time mus \-\-
 .br
@@ -2641,7 +2640,7 @@ E.g.: \-exec set_projid 1001 \-\-
 prints the MD5 sum, if recorded, together with file path.
 .br
 \fBcheck_md5\fR
-compares the MD5 sum, if recorded, with the file content
+compares the MD5 sum, if recorded and loaded, with the file content
 and reports if mismatch.
 .br
 E.g.: \-find / \-not \-pending_data \-exec check_md5 FAILURE \-\-
@@ -5645,7 +5644,8 @@ On very fast MMC drives try: chunk_size=64s async_chunks=16.
 .TP
 \fB\-check_md5\fR severity iso_rr_path [***]
 Compare the data content of the given files in the loaded image with their
-recorded MD5 checksums, if there are any. In case of any mismatch an event of
+recorded MD5 checksums, if there are any and they were loaded.
+In case of any mismatch an event of
 the given severity is issued. It may then be handled by appropriate settings of
 commands \-abort_on or \-return_with which both can cause non\-zero exit values
 of the program run. Severity ALL suppresses that event.
@@ -5657,6 +5657,10 @@ data reading.
 If no iso_rr_path is given then the whole loaded session is compared with its
 MD5 sum. Be aware that this covers only one session and not the whole image
 if there are older sessions.
+.br
+MD5 sums get loaded by \-indev or \-dev if command \-md5 is set to "on". Some
+other settings about attributes may enable loading of MD5 sums, too. So
+the setting \-md5 "off" does not surely prevent loading them.
 .TP
 \fB\-check_md5_r\fR severity iso_rr_path [***]
 Like \-check_md5 but checking all data files underneath the given paths.

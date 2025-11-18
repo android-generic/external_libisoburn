@@ -2160,8 +2160,7 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
           sortable timestamps of form YYYY.MM.DD.hhmmss like
           2025.10.03.183911.  Note that for ASCII-alphabetic sortability
           the year 10000 is represented as "999A" and year -1 is
-          represented as "-001".  Requesting UTC prevents such oddities.
-
+          represented as "-001".
           E.g.: -exec show_time mus --
      compare
           performs command -compare with the found file address as
@@ -2262,8 +2261,8 @@ File: xorriso.info,  Node: CmdFind,  Next: Filter,  Prev: Manip,  Up: Commands
      get_md5
           prints the MD5 sum, if recorded, together with file path.
      check_md5
-          compares the MD5 sum, if recorded, with the file content and
-          reports if mismatch.
+          compares the MD5 sum, if recorded and loaded, with the file
+          content and reports if mismatch.
           E.g.: -find / -not -pending_data -exec check_md5 FAILURE --
      make_md5
           equips a data file with an MD5 sum of its content.  Useful to
@@ -4758,17 +4757,21 @@ transmission errors.
           async_chunks=16.
 -check_md5 severity iso_rr_path [***]
      Compare the data content of the given files in the loaded image
-     with their recorded MD5 checksums, if there are any.  In case of
-     any mismatch an event of the given severity is issued.  It may then
-     be handled by appropriate settings of commands -abort_on or
-     -return_with which both can cause non-zero exit values of the
-     program run.  Severity ALL suppresses that event.
+     with their recorded MD5 checksums, if there are any and they were
+     loaded.  In case of any mismatch an event of the given severity is
+     issued.  It may then be handled by appropriate settings of commands
+     -abort_on or -return_with which both can cause non-zero exit values
+     of the program run.  Severity ALL suppresses that event.
      This command reports match and mismatch of data files to the result
      channel.  Non-data files cause NOTE events.  There will also be
      UPDATE events from data reading.
      If no iso_rr_path is given then the whole loaded session is
      compared with its MD5 sum.  Be aware that this covers only one
      session and not the whole image if there are older sessions.
+     MD5 sums get loaded by -indev or -dev if command -md5 is set to
+     "on".  Some other settings about attributes may enable loading of
+     MD5 sums, too.  So the setting -md5 "off" does not surely prevent
+     loading them.
 -check_md5_r severity iso_rr_path [***]
      Like -check_md5 but checking all data files underneath the given
      paths.  Only mismatching data files will be reported.
@@ -6240,7 +6243,7 @@ File: xorriso.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: Top
 * -chattr sets Linux file attributes in ISO image: Manip.     (line 139)
 * -chattr_r sets Linux file attributes in ISO image: Manip.   (line 166)
 * -check_md5 verifies file checksum:     Verify.              (line 184)
-* -check_md5_r verifies file tree checksums: Verify.          (line 198)
+* -check_md5_r verifies file tree checksums: Verify.          (line 202)
 * -check_media reads media block by block: Verify.            (line  21)
 * -check_media_defaults sets -check_media options: Verify.    (line  40)
 * -chgrp sets group in ISO image:        Manip.               (line  49)
@@ -6789,7 +6792,7 @@ File: xorriso.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Verify, compare ISO and disk tree, -compare_r: Navigate.    (line 210)
 * Verify, compare ISO and disk, -compare_l: Navigate.         (line 214)
 * Verify, file checksum, -check_md5:     Verify.              (line 184)
-* Verify, file tree checksums, -check_md5_r: Verify.          (line 198)
+* Verify, file tree checksums, -check_md5_r: Verify.          (line 202)
 * Verify, preset -check_media, -check_media_defaults: Verify. (line  40)
 * Write, block size and end alignment, -dvd_obs: SetWrite.    (line 439)
 * Write, bootability, -boot_image:       Bootable.            (line  75)
@@ -6849,45 +6852,45 @@ Node: Insert68592
 Node: SetInsert80787
 Node: Manip91023
 Node: CmdFind103519
-Node: Filter126148
-Node: Writing130770
-Node: SetWrite143264
-Node: Bootable175740
-Node: Jigdo208474
-Node: Charset213477
-Node: Exception216806
-Node: DialogCtl222995
-Node: Inquiry225597
-Node: Navigate238292
-Node: Verify250345
-Node: Restore261494
-Node: Emulation273701
-Node: Scripting285277
-Node: Frontend293532
-Node: Reproducible303161
-Node: Examples305622
-Node: ExDevices306800
-Node: ExCreate307461
-Node: ExDialog308761
-Node: ExGrowing310032
-Node: ExModifying310841
-Node: ExBootable311351
-Node: ExCharset311906
-Node: ExPseudo312802
-Node: ExCdrecord313729
-Node: ExMkisofs314049
-Node: ExGrowisofs315946
-Node: ExException317099
-Node: ExTime317557
-Node: ExIncBackup318015
-Node: ExRestore322041
-Node: ExRecovery322987
-Node: Files323559
-Node: Environ324893
-Node: Seealso325244
-Node: Bugreport326044
-Node: Legal326635
-Node: CommandIdx327647
-Node: ConceptIdx346953
+Node: Filter126118
+Node: Writing130740
+Node: SetWrite143234
+Node: Bootable175710
+Node: Jigdo208444
+Node: Charset213447
+Node: Exception216776
+Node: DialogCtl222965
+Node: Inquiry225567
+Node: Navigate238262
+Node: Verify250315
+Node: Restore261715
+Node: Emulation273922
+Node: Scripting285498
+Node: Frontend293753
+Node: Reproducible303382
+Node: Examples305843
+Node: ExDevices307021
+Node: ExCreate307682
+Node: ExDialog308982
+Node: ExGrowing310253
+Node: ExModifying311062
+Node: ExBootable311572
+Node: ExCharset312127
+Node: ExPseudo313023
+Node: ExCdrecord313950
+Node: ExMkisofs314270
+Node: ExGrowisofs316167
+Node: ExException317320
+Node: ExTime317778
+Node: ExIncBackup318236
+Node: ExRestore322262
+Node: ExRecovery323208
+Node: Files323780
+Node: Environ325114
+Node: Seealso325465
+Node: Bugreport326265
+Node: Legal326856
+Node: CommandIdx327868
+Node: ConceptIdx347174
 
 End Tag Table

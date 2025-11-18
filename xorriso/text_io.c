@@ -4277,7 +4277,7 @@ int Xorriso_no_findjob(struct XorrisO *xorriso, char *cmd, int flag)
 int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
                                int flag)
 {
- int has_md5;
+ int has_md5, warn_of_no_md5= 0;
 
  has_md5= Xorriso_image_has_md5(xorriso, 0);
  if(xorriso->find_check_md5_result & 1) {
@@ -4289,13 +4289,24 @@ int Xorriso_report_md5_outcome(struct XorrisO *xorriso, char *severity,
  } else {
    sprintf(xorriso->result_line,
            "Not a single file with MD5 checksum was found.");
-   if(has_md5 <= 0)
+   if(has_md5 <= 0) {
      strcat(xorriso->result_line,
             " (There is no MD5 checksum array loaded.)\n");
-   else
+     if(!xorriso->indev_md5_was_on)
+       warn_of_no_md5= 1;
+   } else {
      strcat(xorriso->result_line, "\n");
+   }
  }
  Xorriso_result(xorriso,0);
+ if(warn_of_no_md5) {
+   sprintf(xorriso->info_text,
+           "Loading of MD5 was disabled when the session was loaded");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+   sprintf(xorriso->info_text,
+     "-md5 \"on\" before -dev or -indev enables detection and loading of MD5");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
+ }
  if(xorriso->find_check_md5_result & 2) {
    sprintf(xorriso->result_line,
            "Encountered errors other than non-match during MD5 checking.\n");

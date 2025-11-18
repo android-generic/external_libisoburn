@@ -405,8 +405,10 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
    if(ret<=0)
      goto ex;
  }
- if(flag & 1) 
+ if(flag & 1) {
    xorriso->isofs_st_out= time(0) - 1;
+   xorriso->indev_md5_was_on= (xorriso->do_md5 & 1);
+ }
 
  ret= Xorriso_auto_driveadr(xorriso, adr, libburn_adr, 0);
  if(ret <= 0)
@@ -2541,9 +2543,19 @@ int Xorriso_check_session_md5(struct XorrisO *xorriso, char *severity,
  if(ret < 0)
    return(ret);
  if(ret == 0) {
-   sprintf(xorriso->info_text,
-           "No session MD5 is recorded with the loaded session");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+
+   if(xorriso->indev_md5_was_on) {
+     sprintf(xorriso->info_text,
+             "No session MD5 is recorded with the loaded session");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+   } else {
+     sprintf(xorriso->info_text,
+             "Loading of MD5 was disabled when the session was loaded");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+     sprintf(xorriso->info_text,
+     "-md5 \"on\" before -dev or -indev enables detection and loading of MD5");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
+   }
    return(0);
  }
 
@@ -3453,17 +3465,13 @@ no_tracks_found:;
        else
          track_lba= isoburn_entry.start_lba;
        if(track_lba == 32) {
-         ret= burn_disc_get_multi_caps(drive, BURN_WRITE_NONE, &caps, 0);
-         if(ret > 0) {
-           if(caps->start_adr) {
-             /* Drive holds an overwritable medium: Check LBA range 0 - 31 */
-             ret= Xorriso_check_interval(xorriso, *spotlist, job,
+         /* Looks like an ISO for overwritable medium: Check LBA range 0 - 31
+         */
+         ret= Xorriso_check_interval(xorriso, *spotlist, job,
                                   (off_t) 0, (off_t) 32, read_chunk, (off_t) 0,
                                   (4 * (xorriso->do_md5 & 1)));
-             if(ret <= 0)
-               goto ex;
-           }
-         }
+         if(ret <= 0)
+           goto ex;
        }
      }
    }
