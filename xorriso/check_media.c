@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -687,7 +687,7 @@ int Xorriso_check_media_setup_job(struct XorrisO *xorriso,
                                struct CheckmediajoB *job,
                                char **argv, int old_idx, int end_idx, int flag)
 {
- int ret, i, sev;
+ int ret, i, j, sev;
  double num;
  struct CheckmediajoB *default_job;
  char sev_text[20];
@@ -751,6 +751,8 @@ int Xorriso_check_media_setup_job(struct XorrisO *xorriso,
        Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
        goto ex;
      }
+     for(j= 0; sev_text[j]; j++)
+       sev_text[j]= toupper(sev_text[j]);
      strcpy(job->event_severity, sev_text);
    } else if(strncmp(argv[i], "map_with_volid=", 15) == 0) {
      if(strcmp(argv[i] + 15, "on") == 0)
