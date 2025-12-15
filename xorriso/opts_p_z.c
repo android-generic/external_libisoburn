@@ -2265,56 +2265,57 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag)
 */
 int Xorriso_option_volid(struct XorrisO *xorriso, char *volid, int flag)
 {
- int warn_shell= 0, warn_ecma= 0, i, ret;
- char *result= NULL;
- size_t result_len= 0;
- static char shell_chars[]= {
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-+=:.,~@"};
- static char ecma_chars[]= {"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"};
+ int ret;
 
- for(i=0; volid[i]!=0; i++) {
-   if(strchr(shell_chars, volid[i])==NULL)
-     warn_shell= 1;
-   if(strchr(ecma_chars, volid[i])==NULL)
-     warn_ecma= 1;
- }
- if(i>32) {
-   sprintf(xorriso->info_text, "-volid: Text too long (%d > 32)", i);
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
-   return(0);
- }
- if(warn_shell && !(flag & 1)) {
-   sprintf(xorriso->info_text,
-           "-volid text problematic as automatic mount point name");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
- }
- if(xorriso->do_joliet && strlen(volid)>16 && !(flag & 1)) {
-   ret= Xorriso_conv_name_chars(xorriso, volid, &result, &result_len, 2, 0);
-   if(result != NULL)
-     free(result); /* just want the result_len */
-   xorriso->info_text[0]= 0;
-   if(ret <= 0) {
-     sprintf(xorriso->info_text,
-             "Cannot determine length of -volid text in Joliet character set");
-   } else if(result_len > 32) {
-     sprintf(xorriso->info_text,
-             "-volid text is too long for Joliet (%d > 16)",
-             (int) (result_len + 1) / 2);
-   }
-   if(xorriso->info_text[0])
-     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
- }
- if(warn_ecma && !(flag & 1)) {
-   sprintf(xorriso->info_text,
-          "-volid text does not comply to ISO 9660 / ECMA 119 rules");
-   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
- }
- strcpy(xorriso->volid, volid);
+ ret= Xorriso_check_volid(xorriso, 0xf, volid, flag & 1);
+ if(ret <= 0)
+   return(ret);
  ret= Xorriso_set_volid(xorriso, volid, 0);
  if(ret<=0)
    return(ret);
- xorriso->volid_default= (strcmp(xorriso->volid, "ISOIMAGE")==0 ||
-                          xorriso->volid[0]==0);
+ strcpy(xorriso->volid_pvd, volid);
+ strcpy(xorriso->volid_joliet, volid);
+ strcpy(xorriso->volid_1999, volid);
+ strcpy(xorriso->volid_hfsplus, volid);
+ xorriso->volid_default= (strcmp(xorriso->volid_pvd, "ISOIMAGE")==0 ||
+                          xorriso->volid_pvd[0]==0);
+ return(1);
+}
+
+
+/* Command -volid_for */
+/* @param flag bit0= do not warn of problematic volid
+*/
+int Xorriso_option_volid_for(struct XorrisO *xorriso,
+                             char *fs_types, char *volid, int flag)
+{
+ int ret, fs_type_mask= 0;
+
+ ret= Xorriso_fs_types_to_mask(xorriso, fs_types, &fs_type_mask, 0);
+ if(ret <= 0)
+   return(ret);
+ ret= Xorriso_check_volid(xorriso, fs_type_mask, volid, flag & 1);
+ if(ret <= 0)
+   return(ret);
+ ret= Xorriso_set_volid(xorriso, volid, 2 | (fs_type_mask << 2));
+ if(ret<=0)
+   return(ret);
+ if(fs_type_mask & 1)
+   strcpy(xorriso->volid_pvd, volid);
+ if(fs_type_mask & 2)
+   strcpy(xorriso->volid_joliet, volid);
+ if(fs_type_mask & 4)
+   strcpy(xorriso->volid_1999, volid);
+ if(fs_type_mask & 8)
+   strcpy(xorriso->volid_hfsplus, volid);
+ xorriso->volid_default= (strcmp(xorriso->volid_pvd, "ISOIMAGE") == 0 ||
+                          xorriso->volid_pvd[0] == 0) &&
+                         (strcmp(xorriso->volid_joliet, "ISOIMAGE") == 0 ||
+                          xorriso->volid_joliet[0] == 0) &&
+                         (strcmp(xorriso->volid_1999, "ISOIMAGE") == 0 ||
+                          xorriso->volid_1999[0] == 0) &&
+                         (strcmp(xorriso->volid_hfsplus, "ISOIMAGE") == 0 ||
+                          xorriso->volid_hfsplus[0] == 0);
  return(1);
 }
 

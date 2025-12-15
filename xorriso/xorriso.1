@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.7, Nov 16, 2025"
+.TH XORRISO 1 "Version 1.5.7, Dec 14, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -792,7 +792,7 @@ they get opened for operating the drive. This coordinates well with
 other use cases of optical drives, like mount(8). But between year 2010 and
 2020 all /dev/sr* shared a global lock which allowed only one drive to process
 an SCSI command while all others had to wait for its completion.
-This yieldied awful throughput if more than one drive was writing or reading
+This yielded awful throughput if more than one drive was writing or reading
 simultaneously.
 The global lock was never applied to device files /dev/sg* and also not if
 the xorriso drive address is prepended by "stdio:".
@@ -3373,32 +3373,53 @@ GNU/Linux it will not be displayed in mounted Rock Ridge images.
 The name must not contain a '/' character and must not be longer than
 255 bytes.
 .TP
-\fB\-volid\fR text
-Specify the volume ID, which most operating systems will consider to be
-the volume name of the image or medium.
+\fB\-volid_for\fR fs_types text
+Specify the volume ID for one or more filesystem types.
 .br
-\fBxorriso\fR accepts any text up to 32 characters,
+A xorriso made ISO 9660 image may offer four different filesystems for
+mounting: ISO 9660 aka ECMA\-119 (normally with Rock Ridge), Joliet,
+ISO 9660:1999, and HFS+.
+The parameter fs_types chooses the types for which the volume ID shall
+be set by the \-volid_for command. It is a comma separated list of keywords
+out of "ecma119", "joliet", "iso_9660_1999", "hfsplus". Keyword "all"
+chooses all four types. Example:
+.br
+  \-volid_for joliet "Joliet Volume Id"
+.br
+  \-volid_for ecma119,iso_9660_1999 "LONGER_ISO_VOLUME_ID"
+.br
+\fBxorriso\fR accepts any volume ID text up to 32 characters,
 but according to rarely obeyed specs stricter rules apply:
 .br
 ECMA\-119 demands ASCII characters out of [A\-Z0\-9_]. Like:
 .br
   "IMAGE_23"
 .br
-Joliet allows 16 UCS\-2 characters. Like:
+xorriso warns if the submitted text does not comply.
 .br
-  "Windows name"
+Joliet allows 16 UCS\-2 characters. Longer texts cause a warning and 
+get truncated.
+.br
+ISO 9660:1999 allows arbitrary characters of the output character set.
+.br
+HFS+ allows UTF\-16BE characters which have to be suitable for a file name.
 .br
 Be aware that the volume id might get used automatically as the name of the
 mount point when the medium is inserted into a playful computer system.
 .br
 If an ISO image gets loaded while the volume ID is set to default "ISOIMAGE"
-or to "", then the volume ID of the loaded image will become the effective
-volume id for the next write run. But as soon as command \-volid is performed
-afterwards, this pending ID is overridden by the new setting.
+or to "", then the volume IDs of the loaded image will become the effective
+volume ids for the respective filesystem types for the next write run. But
+as soon as commands \-volid_for or \-volid are performed afterwards, these
+pending IDs are overridden by the new settings.
 .br
-Consider this when setting \-volid "ISOIMAGE" before executing \-dev, \-indev,
+Consider this when setting volume ID "ISOIMAGE" before executing \-dev, \-indev,
 or \-rollback.
-If you insist in \-volid "ISOIMAGE", set it again after those commands.
+If you insist in volume ID "ISOIMAGE", set it again after those commands.
+.TP
+\fB\-volid\fR text
+Specify the volume ID for all filesystem types.
+I.e. perform \-volid_for "all" with the given parameter text.
 .TP
 \fB\-volset_id\fR text
 Set the volume set ID string to be written with the next \-commit.

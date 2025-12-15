@@ -620,7 +620,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "errfile_log","error_behavior","extract","extract_single",
     "jigdo","lns","lnsi","load","logfile",
     "map","map_single","move","msg_op","page","return_with",
-    "scdbackup_tag","update","update_r","volume_date",
+    "scdbackup_tag","update","update_r","volid_for","volume_date",
     ""
  };
  static char arg3_commands[][40]= {
@@ -812,7 +812,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
 
    "* Settings for result writing:",
    "rockridge", "joliet", "hfsplus","compliance", "rr_reloc_dir",
-   "volid", "volset_id", "publisher",
+   "volid", "volid_for", "volset_id", "publisher",
    "application_id", "system_id", "volume_date", "copyright_file",
    "abstract_file", "biblio_file", "preparer_id", "application_use",
    "out_charset", "read_mkisofsrc",
@@ -2109,6 +2109,10 @@ if (0) {
  } else if(strcmp(cmd,"volid")==0) {
    (*idx)++;
    ret= Xorriso_option_volid(xorriso,arg1,0);
+
+ } else if(strcmp(cmd,"volid_for") == 0) {
+   (*idx)+= 2;
+   ret= Xorriso_option_volid_for(xorriso, arg1, arg2, 0);
 
  } else if(strcmp(cmd,"volume_date")==0) {
    (*idx)+= 2;

@@ -304,9 +304,14 @@ struct XorrisO { /* the global context of xorriso */
  int tree_loaded;       /* 0= ISO 9660 , 1 = Joliet , 2 = ISO 9660:1999 */
  int rr_loaded;         /* 1= Rock Ridge information was used, 0= Not */
 
- char volid[33];
+ char volid_pvd[33];
+ char volid_joliet[33];
+ char volid_1999[33];
+ char volid_hfsplus[33];
  int volid_default;
- char loaded_volid[33];
+ char loaded_volid_pvd[33];
+ char loaded_volid_joliet[33];
+ char loaded_volid_1999[33];
  char assert_volid[SfileadrL];
  char assert_volid_sev[80];
 

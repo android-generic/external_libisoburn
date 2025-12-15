@@ -776,15 +776,15 @@ int Xorriso_aquire_drive(struct XorrisO *xorriso, char *adr, char *show_adr,
 
  if(!(flag&32)) {
    Xorriso_toc(xorriso, 1 | 8);
-   if(xorriso->loaded_volid[0] != 0 &&
+   if(xorriso->loaded_volid_pvd[0] != 0 &&
       (state == BURN_DISC_APPENDABLE || state == BURN_DISC_FULL)) {
        sprintf(xorriso->info_text,"Volume id    : '%s'\n",
-               xorriso->loaded_volid);
+               xorriso->loaded_volid_pvd);
        Xorriso_info(xorriso, 0);
    }
-   if(strcmp(xorriso->loaded_volid, xorriso->volid) != 0 &&
+   if(strcmp(xorriso->loaded_volid_pvd, xorriso->volid_pvd) != 0 &&
       !xorriso->volid_default) {
-     sprintf(xorriso->info_text, "New volume id: '%s'\n", xorriso->volid);
+     sprintf(xorriso->info_text, "New volume id: '%s'\n", xorriso->volid_pvd);
      Xorriso_info(xorriso, 0);
    }
  }
@@ -859,7 +859,9 @@ int Xorriso_give_up_drive(struct XorrisO *xorriso, int flag)
    Sectorbitmap_destroy(&(xorriso->in_sector_map), 0);
    Xorriso_destroy_di_array(xorriso, 0);
    Xorriso_destroy_hln_array(xorriso, 0);
-   xorriso->loaded_volid[0]= 0;
+   xorriso->loaded_volid_pvd[0]= 0;
+   xorriso->loaded_volid_joliet[0]= 0;
+   xorriso->loaded_volid_1999[0]= 0;
    xorriso->isofs_st_out= time(0) - 1;
    xorriso->isofs_st_in= 0;
    xorriso->volset_change_pending= 0;

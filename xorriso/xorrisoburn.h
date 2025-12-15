@@ -4,7 +4,7 @@
    a command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -215,7 +215,27 @@ int Xorriso_findi(struct XorrisO *xorriso, struct FindjoB *job,
 int Xorriso_findi_sorted(struct XorrisO *xorriso, struct FindjoB *job,
                          off_t boss_mem, int filec, char **filev, int flag);
 
-/* @param flag bit0= do not mark image as changed */
+int Xorriso_fs_types_to_mask(struct XorrisO *xorriso, char *fs_types,
+                             int *fs_type_mask, int flag);
+
+/* @param flag bit0= do not warn of problematic volid
+   @param fs_type_mask chooses the filesystem superblock type for which the
+                       volid is intended.
+                       bit0= ISO 9660 and Rock Ridge
+                       bit1= Joliet
+                       bit2= ISO 9660:1999
+                       bit3= HFS+
+*/
+int Xorriso_check_volid(struct XorrisO *xorriso, int fs_type_mask, char *volid,
+                        int flag);
+
+/* @param flag bit0= do not mark image as changed
+               bit1= set only for filesystems as selected by bits 2 to 5
+               bit2= with bit1: set for ISO 9660 and Rock Ridge
+               bit3= with bit1: set for Joliet
+               bit4= with bit1: set for ISO 9660:1999
+               bit5= with bit1: set for HFS+
+*/
 int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag);
 
 int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag);

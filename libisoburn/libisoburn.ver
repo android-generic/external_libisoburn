@@ -386,5 +386,6 @@ Xorriso_option_get_projid;
 Xorriso_option_lfa_flags;
 Xorriso_option_projid;
 Xorriso_option_set_projid;
+Xorriso_option_volid_for;
 } LIBISOBURN1;
 

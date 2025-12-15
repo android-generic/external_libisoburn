@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Nov 16, 2025"
+@c man .TH XORRISO 1 "Version 1.5.7, Dec 14, 2025"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1018,7 +1018,7 @@ they get opened for operating the drive. This coordinates well with
 other use cases of optical drives, like mount(8). But between year 2010 and
 2020 all /dev/sr* shared a global lock which allowed only one drive to process
 an SCSI command while all others had to wait for its completion.
-This yieldied awful throughput if more than one drive was writing or reading
+This yielded awful throughput if more than one drive was writing or reading
 simultaneously.
 The global lock was never applied to device files /dev/sg* and also not if
 the xorriso drive address is prepended by "stdio:".
@@ -3877,34 +3877,57 @@ GNU/Linux it will not be displayed in mounted Rock Ridge images.
 The name must not contain a '/' character and must not be longer than
 255 bytes.
 @c man .TP
-@item -volid text
-@kindex -volid   sets volume id
-@cindex Image, set volume id, -volid
-Specify the volume ID, which most operating systems will consider to be
-the volume name of the image or medium.
+@item -volid_for fs_types text
+@kindex -volid_for   sets volume id for some filesystems
+@cindex Image, set some volume ids, -volid_for
+Specify the volume ID for one or more filesystem types.
 @*
-@command{xorriso} accepts any text up to 32 characters,
+A xorriso made ISO 9660 image may offer four different filesystems for
+mounting: ISO 9660 aka ECMA-119 (normally with Rock Ridge), Joliet,
+ISO 9660:1999, and HFS+.
+The parameter fs_types chooses the types for which the volume ID shall
+be set by the -volid_for command. It is a comma separated list of keywords
+out of "ecma119", "joliet", "iso_9660_1999", "hfsplus". Keyword "all"
+chooses all four types. Example:
+@*
+  -volid_for joliet "Joliet Volume Id"
+@*
+  -volid_for ecma119,iso_9660_1999 "LONGER_ISO_VOLUME_ID"
+@*
+@command{xorriso} accepts any volume ID text up to 32 characters,
 but according to rarely obeyed specs stricter rules apply:
 @*
 ECMA-119 demands ASCII characters out of [A-Z0-9_]. Like:
 @*
   "IMAGE_23"
 @*
-Joliet allows 16 UCS-2 characters. Like:
+xorriso warns if the submitted text does not comply.
 @*
-  "Windows name"
+Joliet allows 16 UCS-2 characters. Longer texts cause a warning and 
+get truncated.
+@*
+ISO 9660:1999 allows arbitrary characters of the output character set.
+@*
+HFS+ allows UTF-16BE characters which have to be suitable for a file name.
 @*
 Be aware that the volume id might get used automatically as the name of the
 mount point when the medium is inserted into a playful computer system.
 @*
 If an ISO image gets loaded while the volume ID is set to default "ISOIMAGE"
-or to "", then the volume ID of the loaded image will become the effective
-volume id for the next write run. But as soon as command -volid is performed
-afterwards, this pending ID is overridden by the new setting.
+or to "", then the volume IDs of the loaded image will become the effective
+volume ids for the respective filesystem types for the next write run. But
+as soon as commands -volid_for or -volid are performed afterwards, these
+pending IDs are overridden by the new settings.
 @*
-Consider this when setting -volid "ISOIMAGE" before executing -dev, -indev,
+Consider this when setting volume ID "ISOIMAGE" before executing -dev, -indev,
 or -rollback.
-If you insist in -volid "ISOIMAGE", set it again after those commands.
+If you insist in volume ID "ISOIMAGE", set it again after those commands.
+@c man .TP
+@item -volid text
+@kindex -volid   sets volume id for all filesystems
+@cindex Image, set all volume ids, -volid
+Specify the volume ID for all filesystem types.
+I.e. perform -volid_for "all" with the given parameter text.
 @c man .TP
 @item -volset_id text
 @kindex -volset_id   sets volume set id

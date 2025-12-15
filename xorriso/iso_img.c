@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -62,12 +62,33 @@ int Xorriso_set_ignore_aclea(struct XorrisO *xorriso, int flag)
 
 int Xorriso_update_volid(struct XorrisO *xorriso, int flag)
 {
- int gret, sret= 1;
+ int gret0, gret, sret= 1;
+ char volid[33];
 
- gret= Xorriso_get_volid(xorriso, xorriso->loaded_volid, 0);
- if(gret<=0 || (!xorriso->volid_default) || xorriso->loaded_volid[0]==0)
-   sret= Xorriso_set_volid(xorriso, xorriso->volid, 1);
- return(gret>0 && sret>0);
+ gret0= Xorriso_get_volid(xorriso, xorriso->loaded_volid_pvd, 0);
+ if(gret0 <= 0 || (!xorriso->volid_default) ||
+    xorriso->loaded_volid_pvd[0] == 0)
+   sret= Xorriso_set_volid(xorriso, xorriso->volid_pvd, 1 | 2 | 4);
+ if(sret <= 0)
+   return(0);
+ gret= Xorriso_get_volid(xorriso, xorriso->loaded_volid_joliet, 1);
+ if(gret <= 0 || (!xorriso->volid_default) ||
+    xorriso->loaded_volid_joliet[0] == 0)
+   sret= Xorriso_set_volid(xorriso, xorriso->volid_joliet, 1 | 2 | 8);
+ if(sret <= 0)
+   return(0);
+ gret= Xorriso_get_volid(xorriso, xorriso->loaded_volid_1999, 2);
+ if(gret <= 0 || (!xorriso->volid_default) ||
+    xorriso->loaded_volid_1999[0] == 0)
+   sret= Xorriso_set_volid(xorriso, xorriso->volid_1999, 1 | 2 | 16);
+ if(sret <= 0)
+   return(0);
+ gret= Xorriso_get_volid(xorriso, volid, 3);
+ if(gret <= 0 || (!xorriso->volid_default) || volid[0] == 0)
+   sret= Xorriso_set_volid(xorriso, xorriso->volid_hfsplus, 1 | 2 | 32);
+ if(sret <= 0)
+   return(0);
+ return(gret0 > 0);
 } 
  
 
@@ -91,7 +112,9 @@ int Xorriso_create_empty_iso(struct XorrisO *xorriso, int flag)
    Sectorbitmap_destroy(&(xorriso->in_sector_map), 0);
    Xorriso_destroy_di_array(xorriso, 0);
    Xorriso_destroy_hln_array(xorriso, 0);
-   xorriso->loaded_volid[0]= 0;
+   xorriso->loaded_volid_pvd[0]= 0;
+   xorriso->loaded_volid_joliet[0]= 0;
+   xorriso->loaded_volid_1999[0]= 0;
    xorriso->volset_change_pending= 0;
    xorriso->boot_count= 0;
    xorriso->no_volset_present= 0;
@@ -347,29 +370,195 @@ int Xorriso_pvd_info(struct XorrisO *xorriso, int flag)
 }
 
 
-/* @param flag bit0= do not mark image as changed */
+/* @param flag bit0= do not mark image as changed
+               bit1= set only for filesystems as selected by bits 2 to 5
+               bit2= with bit1: set for ISO 9660 and Rock Ridge
+               bit3= with bit1: set for Joliet
+               bit4= with bit1: set for ISO 9660:1999
+               bit5= with bit1: set for HFS+
+ */
 int Xorriso_set_volid(struct XorrisO *xorriso, char *volid, int flag)
 {
- int ret;
+ int ret, i;
+ const char *old_id;
  IsoImage *volume;
+
+ static char *fs_names[4]= {"ECMA-119", "Joliet", "ISO 9660:1999", "HFS+"};
 
  if(xorriso->in_volset_handle == NULL)
    return(2);
  ret= Xorriso_get_volume(xorriso, &volume, 0);
  if(ret<=0)
    return(ret);
- if(iso_image_get_volume_id(volume) == NULL ||
+
+ if(!(flag & 2)) {
+   if(iso_image_get_volume_id(volume) == NULL ||
     strcmp(iso_image_get_volume_id(volume), volid) != 0)
-   if(!(flag&1))
+   if(!(flag & 1))
      Xorriso_set_change_pending(xorriso, 1);
- iso_image_set_volume_id(volume, volid);
- Xorriso_process_msg_queues(xorriso,0);
- sprintf(xorriso->info_text,"Volume ID: '%s'",iso_image_get_volume_id(volume));
- Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+   iso_image_set_volume_id(volume, volid);
+   Xorriso_process_msg_queues(xorriso, 0);
+   sprintf(xorriso->info_text, "Volume ID: '%s'",
+           iso_image_get_volume_id(volume));
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+ } else {
+   for(i= 0; i < 4; i++) {
+     if(!(flag & (1 << (i + 2))))
+   continue;
+     old_id= iso_image_get_volume_id_v2(volume, i);
+     if(old_id == NULL || strcmp(old_id, volid) != 0)
+       if(!(flag & 1))
+         Xorriso_set_change_pending(xorriso, 1);
+   }
+   ret= iso_image_set_volume_id_v2(volume, (flag >> 2) & 0xf, volid);
+   Xorriso_process_msg_queues(xorriso, 0);
+   if(ret > 0) {
+     for(i= 0; i < 4; i++) {
+       if(!(flag & (1 << (i + 2))))
+     continue;
+       sprintf(xorriso->info_text, "Volume ID for %s : '%s'",
+               fs_names[i], iso_image_get_volume_id_v2(volume, i));
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "DEBUG", 0);
+     }
+   }
+ }
+
  return(1);
 }
 
 
+/* @param flag bit0= do not warn of problematic volid
+   @param fs_type_mask chooses the filesystem superblock types for which the
+                       volid is intended.
+                       bit0= ISO 9660 and Rock Ridge
+                       bit1= Joliet
+                       bit2= ISO 9660:1999
+                       bit3= HFS+
+*/
+int Xorriso_check_volid(struct XorrisO *xorriso, int fs_type_mask, char *volid,
+                        int flag)
+{
+ int warn_shell= 0, warn_ecma= 0, i, ret;
+ char *result= NULL;
+ size_t result_len= 0;
+ static char shell_chars[]= {
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-+=:.,~@"};
+ static char ecma_chars[]= {"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"};
+
+ for(i= 0; volid[i] != 0; i++) {
+   if(strchr(shell_chars, volid[i]) == NULL)
+     warn_shell= 1;
+   if(strchr(ecma_chars, volid[i]) == NULL)
+     warn_ecma= 1;
+ }
+ if(i > 32) {
+   sprintf(xorriso->info_text, "-volid: Text too long (%d > 32)", i);
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+   return(0);
+ }
+ if(warn_shell && !(flag & 1)) {
+   sprintf(xorriso->info_text,
+           "-volid text problematic as automatic mount point name");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+ }
+ if((fs_type_mask & 2) && xorriso->do_joliet && strlen(volid) > 16 &&
+    !(flag & 1)) {
+   ret= Xorriso_conv_name_chars(xorriso, volid, &result, &result_len, 2, 0);
+   if(result != NULL)
+     free(result); /* just want the result_len */
+   xorriso->info_text[0]= 0;
+   if(ret <= 0) {
+     sprintf(xorriso->info_text,
+             "Cannot determine length of -volid text in Joliet character set");
+   } else if(result_len > 32) {
+     sprintf(xorriso->info_text,
+             "-volid text is too long for Joliet (%d > 16)",
+             (int) (result_len + 1) / 2);
+   }
+   if(xorriso->info_text[0])
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+ }
+ if((fs_type_mask & 1) && warn_ecma && !(flag & 1)) {
+   sprintf(xorriso->info_text,
+           "-volid text does not comply to ISO 9660 / ECMA 119 rules");
+   Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "WARNING", 0);
+ }
+ return(1);
+}
+
+
+int Xorriso_fs_types_to_mask(struct XorrisO *xorriso, char *fs_types_in,
+                             int *fs_type_mask, int flag)
+{
+ int ret;
+ char *cpt, *npt= NULL, *upt, *wpt, *fs_types= NULL, fst[32];
+
+ *fs_type_mask= 0;
+ fs_types= strdup(fs_types_in);
+ if(fs_types == NULL) {
+   Xorriso_no_malloc_memory(xorriso, NULL, 0);
+   ret= -1; goto ex;
+ }
+ for(cpt= fs_types; cpt != NULL; cpt= npt) {
+   npt= strchr(cpt, ',');
+   if(npt != NULL) {
+     *npt= 0;
+     npt++;
+   }
+   if(strlen(cpt) > 31) {
+     strcpy(xorriso->info_text, "Unrecognized filesystem type specifier: ");
+     Text_shellsafe(cpt, xorriso->info_text, 1);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     ret= 0; goto ex;
+   }
+   wpt= fst;
+   for(upt= cpt; *upt != 0; upt++) {
+     if(isspace(*upt))
+   continue;
+     if(isalpha(*upt)) {
+       *wpt= toupper(*upt);
+     } else {
+       *wpt= *upt;
+     }
+     wpt++;
+   }
+   *wpt= 0;
+   if(strcmp(fst, "ECMA119") == 0 || strcmp(fst, "ECMA-119") == 0 ||
+      strcmp(fst, "ISO9660") == 0 || strcmp(fst, "ISO 9660") == 0 ||
+      strcmp(fst, "PVD") == 0 || strcmp(fst, "ISO_RR") == 0) {
+     *fs_type_mask|= 1;
+   } else if(strcmp(fst, "JOLIET") == 0) {
+     *fs_type_mask|= 2;
+   } else if(strcmp(fst, "ISO_9660_1999") == 0 ||
+             strcmp(fst, "ISO 9660:1999") == 0 ||
+             strcmp(fst, "ISO9660:1999") == 0) {
+     *fs_type_mask|= 4;
+   } else if(strcmp(fst, "HFS+") == 0 || strcmp(fst, "HFSPLUS") == 0) {
+     *fs_type_mask|= 8;
+   } else if(strcmp(fst, "ALL") == 0) {
+     *fs_type_mask|= 0xf;
+   } else {
+     strcpy(xorriso->info_text, "Unrecognized filesystem type specifier: ");
+     Text_shellsafe(cpt, xorriso->info_text, 1);
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "SORRY", 0);
+     strcpy(xorriso->info_text,
+            "Recognizable are: ecma119,joliet,iso_9660_1999,hfsplus,all");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "HINT", 0);
+     ret= 0; goto ex;
+   }
+ }
+ ret= 1;
+ex:;
+ free(fs_types);
+ return(ret);
+}
+
+/* @param flag bit0-3: filesystem type for which the volid shall be inquired
+               0= ISO 9660 and Rock Ridge
+               1= Joliet
+               2= ISO 9660:1999
+               3= HFS+
+*/
 int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag)
 {
  int ret;
@@ -378,7 +567,7 @@ int Xorriso_get_volid(struct XorrisO *xorriso, char volid[33], int flag)
  ret= Xorriso_get_volume(xorriso, &volume, 0);
  if(ret<=0)
    return(ret);
- strncpy(volid, iso_image_get_volume_id(volume), 32);
+ strncpy(volid, iso_image_get_volume_id_v2(volume, flag & 0xf), 32);
  volid[32]= 0;
  return(1);
 }

@@ -2247,6 +2247,11 @@ int Xorriso_option_version(struct XorrisO *xorriso, int flag);
 */
 int Xorriso_option_volid(struct XorrisO *xorriso, char *volid, int flag);
 
+/* Command -volid_for */
+/* @since 1.5.8 */
+int Xorriso_option_volid_for(struct XorrisO *xorriso,
+                             char *fs_types, char *volid, int flag);
+
 /* Command -volset_id */
 /* @since 0.4.4 */
 int Xorriso_option_volset_id(struct XorrisO *xorriso, char *name, int flag);

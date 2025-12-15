@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2658,7 +2658,7 @@ int Xorriso_write_session_log(struct XorrisO *xorriso, int flag)
    {ret= 0; goto ex;}
  }
  wpt= sfe;
- for(rpt= xorriso->volid; *rpt!=0; rpt++) {
+ for(rpt= xorriso->volid_pvd; *rpt!=0; rpt++) {
    if(*rpt=='\n') {
      *(wpt++)= '\\';
      *(wpt++)= 'n';
@@ -2677,13 +2677,21 @@ ex:;
 }
 
 
+/* @param flag bit0=test over length of line rather than length of filter 
+*/
 int Xorriso_status_filter(struct XorrisO *xorriso, char *filter, char *line,
                           int flag)
 {
  if(filter!=NULL)
-   if(filter[0]=='-')
-     if(strncmp(filter, line, strlen(filter))!=0)
-       return(0);
+   if(filter[0]=='-') {
+     if(flag & 1) {
+       if(strncmp(filter, line, strlen(line)) != 0)
+         return(0);
+     } else {
+       if(strncmp(filter, line, strlen(filter)) != 0)
+         return(0);
+     }
+   }
  return(1);
 }
 
@@ -2776,7 +2784,7 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
 */
 {
  int is_default, no_defaults, i, ret, adr_mode, do_single, behavior, count;
- int show_indev= 1, show_outdev= 1, show_dev= 0;
+ int show_indev= 1, show_outdev= 1, show_dev= 0, is_volid_filter;
  int do_drive_access, did_drive_access;
  int part_table_implicit= 0;
  char *line, *sfe= NULL, mode[80], *form, *treatment;
@@ -3289,14 +3297,49 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 
  is_default= xorriso->volid_default;
- sprintf(line,"-volid %s\n",Text_shellsafe(xorriso->volid,sfe,0));
- if(!(is_default && no_defaults))
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
- if(is_default && xorriso->loaded_volid[0] &&
-    strcmp(xorriso->loaded_volid, xorriso->volid)!=0 && !no_defaults) {
-   sprintf(line,"# loaded image effective -volid %s\n",
-           Text_shellsafe(xorriso->loaded_volid,sfe,0));
-   Xorriso_status_result(xorriso,filter,fp,flag&2);
+ is_volid_filter=
+                 (Xorriso_status_filter(xorriso, filter, "-volid_for", 0) > 0);
+ if(strcmp(xorriso->volid_pvd, xorriso->volid_joliet) == 0 &&
+    strcmp(xorriso->volid_pvd, xorriso->volid_1999) == 0 &&
+    strcmp(xorriso->volid_pvd, xorriso->volid_hfsplus) == 0 &&
+    Xorriso_status_filter(xorriso, filter, "-volid_for", 1) <= 0) {
+   sprintf(line, "-volid %s\n", Text_shellsafe(xorriso->volid_pvd, sfe, 0));
+   if(!(is_default && no_defaults))
+     Xorriso_status_result(xorriso, filter, fp, flag & 2);
+ } else {
+   sprintf(line, "-volid_for ecma119 %s\n",
+          Text_shellsafe(xorriso->volid_pvd, sfe, 0));
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+   sprintf(line, "-volid_for joliet %s\n",
+          Text_shellsafe(xorriso->volid_joliet, sfe, 0));
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+   sprintf(line, "-volid_for iso_9660_1999 %s\n",
+          Text_shellsafe(xorriso->volid_1999, sfe, 0));
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+   sprintf(line, "-volid_for hfsplus %s\n",
+          Text_shellsafe(xorriso->volid_hfsplus, sfe, 0));
+   Xorriso_status_result(xorriso, filter, fp, flag & 2);
+ }
+ if(is_default && xorriso->loaded_volid_pvd[0] &&
+    strcmp(xorriso->loaded_volid_pvd, xorriso->volid_pvd) != 0 &&
+    (is_volid_filter || !no_defaults)) {
+   sprintf(line,"# loaded image effective -volid_for ecma119 %s\n",
+           Text_shellsafe(xorriso->loaded_volid_pvd, sfe, 0));
+   Xorriso_status_result(xorriso, is_volid_filter ? "" : filter, fp, flag & 2);
+ }
+ if(is_default && xorriso->loaded_volid_joliet[0] &&
+    strcmp(xorriso->loaded_volid_joliet, xorriso->volid_joliet) != 0 &&
+    (is_volid_filter || !no_defaults)) {
+   sprintf(line,"# loaded image effective -volid_for joliet %s\n",
+           Text_shellsafe(xorriso->loaded_volid_joliet, sfe, 0));
+   Xorriso_status_result(xorriso, is_volid_filter ? "" : filter, fp, flag & 2);
+ }
+ if(is_default && xorriso->loaded_volid_1999[0] &&
+    strcmp(xorriso->loaded_volid_1999, xorriso->volid_1999) != 0 &&
+    (is_volid_filter || !no_defaults)) {
+   sprintf(line,"# loaded image effective -volid_for iso_9660_1999 %s\n",
+           Text_shellsafe(xorriso->loaded_volid_1999, sfe, 0));
+   Xorriso_status_result(xorriso, is_volid_filter ? "" : filter, fp, flag & 2);
  }
 
  Xorriso_preparer_string(xorriso, xorriso_id, 0);
