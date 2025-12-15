@@ -701,6 +701,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
  };
  static char arg2_options[][41]= {
     "-hfs-bless-by", "-hide_iso_path", "--scdbackup_tag", "--sort-weight",
+    "-volid_for",
     ""
  };
  static char arg3_options[][41]= {
@@ -1002,6 +1003,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  --scdbackup_tag PATH NAME   With --md5 record a scdbackup checksum tag",
 "  --for_backup                Use all options which improve backup fidelity",
 "  -V ID, -volid ID            Set Volume ID",
+"  -volid_for FSLIST ID        Set Volume ID for filesystems of FSLIST",
 "  -volset ID                  Set Volume set ID",
 "  -publisher PUB              Set Volume publisher",
 "  -A ID, -appid ID            Set Application ID",
@@ -2192,6 +2194,15 @@ not_enough_args:;
        ret= Xorriso_option_application_use(xorriso, argv[i], 0);
      if(ret<=0)
        goto problem_handler_2;
+
+   } else if(strcmp(argpt, "-volid_for") == 0) {
+     if(i + 2 >= argc)
+       goto not_enough_args;
+     i+= 2;
+     ret= Xorriso_option_volid_for(xorriso, argv[i - 1], argv[i], 0);
+     if(ret <= 0)
+       goto problem_handler_2;
+
    } else if(strcmp(argpt, "-m")==0 || strcmp(argpt, "-exclude")==0 ||
              strcmp(argpt, "-x")==0 || strcmp(argpt, "-old-exclude")==0) {
      if(i+1>=argc)

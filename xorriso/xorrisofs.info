@@ -841,22 +841,41 @@ File: xorrisofs.info,  Node: ImageId,  Next: Bootable,  Prev: SetHide,  Up: Opti
 5.7 ISO image ID strings
 ========================
 
-The following strings and file addresses get stored in the Primary
-Volume Descriptor of the ISO9660 image.  The file addresses are ISO 9660
+The following strings and file addresses get stored in the Volume
+Descriptors of the ISO9660 image.  The file addresses are ISO 9660
 paths.  These files should have iso_rr_paths which consist only of the
 characters [A-Z0-9_] and exactly one dot which separates at most 8
 characters from at most 3 characters.
 
--V text
-     Set the Volume Id of the ISO image.  xorriso accepts any text up to
-     32 characters, but according to rarely obeyed specs stricter rules
-     apply:
+-volid_for fs_types text
+     Set the Volume Id for one or more filesystem types of the ISO
+     image.
+     A xorriso made ISO 9660 image may offer four different filesystems
+     for mounting: ISO 9660 aka ECMA-119 (normally with Rock Ridge),
+     Joliet, ISO 9660:1999, and HFS+.  The parameter fs_types chooses
+     the types for which the volume ID shall be set by the -volid_for
+     command.  It is a comma separated list of keywords out of
+     "ecma119", "joliet", "iso_9660_1999", "hfsplus".  Keyword "all"
+     chooses all four types.  Example:
+     -volid_for joliet "Joliet Volume Id"
+     -volid_for ecma119,iso_9660_1999 "LONGER_ISO_VOLUME_ID"
+     xorriso accepts any text up to 32 characters, but according to
+     rarely obeyed specs stricter rules apply:
      Conformant are ASCII characters out of [A-Z0-9_].  Like: "IMAGE_23"
 
-     Joliet allows 16 UCS-2 characters.  Like: "Windows name"
+     xorriso warns if the submitted text does not comply.
+     Joliet allows 16 UCS-2 characters.  Longer texts cause a warning
+     and get truncated.
+     ISO 9660:1999 allows arbitrary characters of the output character
+     set.
+     HFS+ allows UTF-16BE characters which have to be suitable for a
+     file name.
      Be aware that the volume id might get used automatically as name of
      the mount point when the medium is inserted into a playful computer
      system.
+-V text
+     Specify the volume ID for all filesystem types.  I.e.  perform
+     -volid_for "all" with the given parameter text.
 -volid text
      Alias of -V.
 -volset text
@@ -2163,7 +2182,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * Menu:
 
 * --acl Recording of ACLs:               SetExtras.           (line 129)
-* --application_use set Application Use field: ImageId.       (line  79)
+* --application_use set Application Use field: ImageId.       (line  98)
 * --boot-catalog-hide Hide El Torito boot catalog: Bootable.  (line 123)
 * --efi-boot El Torito EFI boot image:   Bootable.            (line  59)
 * --embedded-boot Fill System Area e.g. by MBR: SystemArea.   (line  79)
@@ -2181,7 +2200,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * --mbr-force-bootable Enforce MBR bootable/active flag: SystemArea.
                                                               (line 148)
 * --md5 Recording of MD5 checksums:      SetExtras.           (line 160)
-* --modification-date set ISO image timestamps: ImageId.      (line  70)
+* --modification-date set ISO image timestamps: ImageId.      (line  89)
 * --no-emul-toc no table-of-content emulation: SetProduct.    (line  41)
 * --norock disable Rock Ridge production: SetExtras.          (line  28)
 * --no_rc do not execute startup files:  Miscellaneous.       (line  33)
@@ -2214,8 +2233,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  76)
 * --zisofs2-susp-zf produce ZF for version 2 instead of Z2: SetInsert.
                                                               (line  80)
-* -A set Application Id:                 ImageId.             (line  34)
-* -abstract set Abstract File path:      ImageId.             (line  57)
+* -A set Application Id:                 ImageId.             (line  53)
+* -abstract set Abstract File path:      ImageId.             (line  76)
 * -allow-lowercase lowercase in ISO file names: SetCompl.     (line  43)
 * -alpha-boot DEC Alpha SRM bootloader:  SystemArea.          (line 375)
 * -appended_part_as_apm Appended partitions in APM: SystemArea.
@@ -2224,10 +2243,10 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line 250)
 * -append_partition Append MBR or GPT partition after image: SystemArea.
                                                               (line 208)
-* -appid set Application Id:             ImageId.             (line  41)
+* -appid set Application Id:             ImageId.             (line  60)
 * -b El Torito PC-BIOS boot image:       Bootable.            (line  38)
 * -B SUN SPARC boot images:              SystemArea.          (line 337)
-* -biblio set Biblio File path:          ImageId.             (line  62)
+* -biblio set Biblio File path:          ImageId.             (line  81)
 * -boot-info-table Patch El Torito boot image: Bootable.      (line 106)
 * -boot-load-size El Torito boot image load size: Bootable.   (line  72)
 * -c El Torito boot catalog name:        Bootable.            (line 116)
@@ -2240,7 +2259,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  92)
 * -chrp-boot CHRP partition:             SystemArea.          (line 319)
 * -chrp-boot-part CHRP partition:        SystemArea.          (line 310)
-* -copyright set Copyright File path:    ImageId.             (line  66)
+* -copyright set Copyright File path:    ImageId.             (line  85)
 * -cut_out insert piece of data file or device: SetInsert.    (line  22)
 * -D allow deep directory hierarchies:   SetExtras.           (line  60)
 * -d omit trailing dot in ISO file names: SetCompl.           (line  51)
@@ -2358,8 +2377,8 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -output set output file address:       SetProduct.          (line  21)
 * -output-charset set character set of ISO file names: Charset.
                                                               (line  21)
-* -p set Preparer Id:                    ImageId.             (line  47)
-* -P set Publisher Id:                   ImageId.             (line  28)
+* -p set Preparer Id:                    ImageId.             (line  66)
+* -P set Publisher Id:                   ImageId.             (line  47)
 * -pad add 300 KiB of zeros to ISO tree: SetProduct.          (line  94)
 * -partition_cyl_align Image size alignment: SystemArea.      (line 197)
 * -partition_hd_cyl MBR heads per cylinder: SystemArea.       (line 180)
@@ -2370,11 +2389,11 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line 122)
 * -path-list read pathspecs from disk file: SetInsert.        (line   8)
 * -prep-boot-part PReP partition:        SystemArea.          (line 321)
-* -preparer set Preparer Id:             ImageId.             (line  55)
+* -preparer set Preparer Id:             ImageId.             (line  74)
 * -prev-session set path for loading existing ISO image: Loading.
                                                               (line  21)
 * -print-size predict ISO image size:    Miscellaneous.       (line  23)
-* -publisher set Publisher Id:           ImageId.             (line  32)
+* -publisher set Publisher Id:           ImageId.             (line  51)
 * -quiet suppress most messages:         Miscellaneous.       (line  40)
 * -R Rock Ridge (is enabled by default): SetExtras.           (line   8)
 * -r Rock Ridge with altered owner and permission: SetExtras. (line  16)
@@ -2391,7 +2410,7 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -short-rr-time Enable Rock Ridge timestamps: SetExtras.     (line 102)
 * -sparc-boot SUN SPARC boot images:     SystemArea.          (line 348)
 * -sparc-label SUN Disk Label text:      SystemArea.          (line 350)
-* -sysid set System Id:                  ImageId.             (line  43)
+* -sysid set System Id:                  ImageId.             (line  62)
 * -transparent-compression enable recognition of zisofs files: SetInsert.
                                                               (line  63)
 * -U very relaxed filename rules:        SetCompl.            (line  28)
@@ -2400,11 +2419,12 @@ File: xorrisofs.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  35)
 * -untranslated_name_len untranslated file names: SetCompl.   (line  37)
 * -v enable verbose messages:            Miscellaneous.       (line  53)
-* -V set Volume Id:                      ImageId.             (line  13)
+* -V set Volume Id for all filesystems:  ImageId.             (line  39)
 * -verbose enable verbose messages:      Miscellaneous.       (line  56)
 * -version report program version:       Miscellaneous.       (line  58)
-* -volid set Volume Id:                  ImageId.             (line  23)
-* -volset set Volume Set Id:             ImageId.             (line  25)
+* -volid set Volume Id for all filesystems: ImageId.          (line  42)
+* -volid_for set Volume Id for some filesystems: ImageId.     (line  13)
+* -volset set Volume Set Id:             ImageId.             (line  44)
 * -x exclude disk files from inserting:  SetInsert.           (line  49)
 * -z enable recognition of zisofs files: SetInsert.           (line  57)
 * appended_gpt_with_gaps Sparsely filled GPT: SystemArea.     (line 272)
@@ -2418,16 +2438,16 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
  [index ]
 * Menu:
 
-* Abstract File, set path, -abstract:    ImageId.             (line  57)
+* Abstract File, set path, -abstract:    ImageId.             (line  76)
 * ACL, record and load, --acl:           SetExtras.           (line 129)
 * APM, mark appended partitions, -appended_part_as_apm: SystemArea.
                                                               (line 265)
 * APM, _definition:                      SystemArea.          (line  16)
 * Appended partitions, GPT:              SystemArea.          (line 238)
 * Appended partitions, MBR:              SystemArea.          (line 215)
-* Application Id, set, -A, -appid:       ImageId.             (line  34)
+* Application Id, set, -A, -appid:       ImageId.             (line  53)
 * Backup, enable fidelity, --for_backup: SetExtras.           (line 114)
-* Biblio File, set path, -biblio:        ImageId.             (line  62)
+* Biblio File, set path, -biblio:        ImageId.             (line  81)
 * Block address, set sorting weight, --sort-weight: SetProduct.
                                                               (line  45)
 * Block address, set sorting weight, --sort-weight-list: SetProduct.
@@ -2502,7 +2522,7 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Character Set, for ISO file names, -output-charset: Charset.
                                                               (line  21)
 * Character sets, _definition:           Charset.             (line   6)
-* Copyright File, set path, -copyright:  ImageId.             (line  66)
+* Copyright File, set path, -copyright:  ImageId.             (line  85)
 * Deep directories, allow, -D, -disable-deep-relocation: SetExtras.
                                                               (line  60)
 * Deep directories, relocation target, -hide-rr-moved: SetExtras.
@@ -2571,8 +2591,8 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  28)
 * ISO image size, predict, -print-size:  Miscellaneous.       (line  23)
 * ISO image, set Application Use field, --application_use: ImageId.
-                                                              (line  79)
-* ISO image, set timestamps, --modification-date=: ImageId.   (line  70)
+                                                              (line  98)
+* ISO image, set timestamps, --modification-date=: ImageId.   (line  89)
 * ISO level 1, enforce directory names, -disallow_dir_id_ext: SetCompl.
                                                               (line  24)
 * ISO level, specify, -iso-level:        SetCompl.            (line   7)
@@ -2625,10 +2645,10 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * pathspec, _definition:                 Insert.              (line  11)
 * Permissions, for all data files, -file-mode: SetProduct.    (line  92)
 * Permissions, for all directories, -dir-mode: SetProduct.    (line  87)
-* Preparer Id, set, -p:                  ImageId.             (line  47)
+* Preparer Id, set, -p:                  ImageId.             (line  66)
 * Problems, reporting:                   Bugreport.           (line   6)
 * Program version, report, -version:     Miscellaneous.       (line  58)
-* Publisher Id, set, -P, -publisher:     ImageId.             (line  28)
+* Publisher Id, set, -P, -publisher:     ImageId.             (line  47)
 * Rock Ridge timestamps, enable short, -no-long-rr-time: SetExtras.
                                                               (line 106)
 * Rock Ridge timestamps, enable short, -short-rr-time: SetExtras.
@@ -2648,13 +2668,14 @@ File: xorrisofs.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
                                                               (line  25)
 * Startup files, suppress, --no_rc:      Miscellaneous.       (line  33)
 * System Area, _definition:              SystemArea.          (line   6)
-* System Id, set, -sysid:                ImageId.             (line  43)
+* System Id, set, -sysid:                ImageId.             (line  62)
 * Table-of-content, emulation off, --no-emul-toc: SetProduct. (line  41)
 * Table-of-content, emulation, --emul-toc: SetProduct.        (line  33)
 * UTF-16, for Joliet paths, -joliet-utf16: SetExtras.         (line 197)
 * Verbosity, high, -v, -verbose:         Miscellaneous.       (line  53)
-* Volume Id, set, -V, -volid:            ImageId.             (line  13)
-* Volume Set Id, set, -volset:           ImageId.             (line  25)
+* Volume Id, set all, -V, -volid:        ImageId.             (line  39)
+* Volume Id, set, -volid_for:            ImageId.             (line  13)
+* Volume Set Id, set, -volset:           ImageId.             (line  44)
 * xattr, record and load, --xattr:       SetExtras.           (line 135)
 * xattr, record and load, --xattr-any:   SetExtras.           (line 142)
 * XFS-style project ids, record and load, --projid: SetExtras.
@@ -2686,26 +2707,26 @@ Node: SetCompl21200
 Node: SetExtras23873
 Node: SetHide37429
 Node: ImageId39428
-Node: Bootable43710
-Node: SystemArea50143
-Node: Charset71454
-Node: Jigdo72479
-Node: Miscellaneous77449
-Node: Reproducible80049
-Node: Examples82555
-Node: ExSimple83049
-Node: ExGraft83532
-Node: ExMkisofs84832
-Node: ExGrowisofs86640
-Node: ExIncBackup87830
-Node: ExIncBckAcc91006
-Node: ExBootable92711
-Node: Files96893
-Node: Environ97988
-Node: Seealso98406
-Node: Bugreport99107
-Node: Legal99700
-Node: CommandIdx100597
-Node: ConceptIdx118467
+Node: Bootable44697
+Node: SystemArea51130
+Node: Charset72441
+Node: Jigdo73466
+Node: Miscellaneous78436
+Node: Reproducible81036
+Node: Examples83542
+Node: ExSimple84036
+Node: ExGraft84519
+Node: ExMkisofs85819
+Node: ExGrowisofs87627
+Node: ExIncBackup88817
+Node: ExIncBckAcc91993
+Node: ExBootable93698
+Node: Files97880
+Node: Environ98975
+Node: Seealso99393
+Node: Bugreport100094
+Node: Legal100687
+Node: CommandIdx101584
+Node: ConceptIdx119527
 
 End Tag Table

@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.7, Sep 28, 2025"
+.TH XORRISOFS 1 "Version 1.5.7, Dec 14, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -935,23 +935,47 @@ Rather use: \-\-boot\-catalog\-hide
 .TP
 .B ISO image ID strings:
 .PP
-The following strings and file addresses get stored in the Primary Volume
-Descriptor of the ISO9660 image. The file addresses are ISO 9660
+The following strings and file addresses get stored in the Volume
+Descriptors of the ISO9660 image. The file addresses are ISO 9660
 paths. These files should have iso_rr_paths which consist only of
 the characters [A\-Z0\-9_] and exactly one dot which separates
 at most 8 characters from at most 3 characters.
 .TP
-\fB\-V\fR text
-Set the Volume Id of the ISO image.
+\fB\-volid_for\fR fs_types text
+Set the Volume Id for one or more filesystem types of the ISO image.
+.br
+A xorriso made ISO 9660 image may offer four different filesystems for
+mounting: ISO 9660 aka ECMA\-119 (normally with Rock Ridge), Joliet,
+ISO 9660:1999, and HFS+.
+The parameter fs_types chooses the types for which the volume ID shall
+be set by the \-volid_for command. It is a comma separated list of keywords
+out of "ecma119", "joliet", "iso_9660_1999", "hfsplus". Keyword "all"
+chooses all four types. Example:
+.br
+  \-volid_for joliet "Joliet Volume Id"
+.br
+  \-volid_for ecma119,iso_9660_1999 "LONGER_ISO_VOLUME_ID"
+.br
 xorriso accepts any text up to 32 characters,
 but according to rarely obeyed specs stricter rules apply:
 .br
 Conformant are ASCII characters out of [A\-Z0\-9_]. Like: "IMAGE_23"
 .br
-Joliet allows 16 UCS\-2 characters. Like: "Windows name"
+xorriso warns if the submitted text does not comply.
+.br
+Joliet allows 16 UCS\-2 characters. Longer texts cause a warning and 
+get truncated.
+.br
+ISO 9660:1999 allows arbitrary characters of the output character set.
+.br
+HFS+ allows UTF\-16BE characters which have to be suitable for a file name.
 .br
 Be aware that the volume id might get used automatically as name of the
 mount point when the medium is inserted into a playful computer system.
+.TP
+\fB\-V\fR text
+Specify the volume ID for all filesystem types.
+I.e. perform \-volid_for "all" with the given parameter text.
 .TP
 \fB\-volid\fR text
 Alias of \-V.

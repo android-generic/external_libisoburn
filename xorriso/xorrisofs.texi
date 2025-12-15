@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.5.7, Sep 28, 2025"
+@c man .TH XORRISOFS 1 "Version 1.5.7, Dec 14, 2025"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1269,30 +1269,56 @@ Rather use: @minus{}@minus{}boot-catalog-hide
 @node ImageId, Bootable, SetHide, Options
 @section ISO image ID strings
 @c man .PP
-The following strings and file addresses get stored in the Primary Volume
-Descriptor of the ISO9660 image. The file addresses are ISO 9660
+The following strings and file addresses get stored in the Volume
+Descriptors of the ISO9660 image. The file addresses are ISO 9660
 paths. These files should have iso_rr_paths which consist only of
 the characters [A-Z0-9_] and exactly one dot which separates
 at most 8 characters from at most 3 characters.
 @table @asis
 @sp 1
 @c man .TP
-@item -V text
-@kindex -V   set Volume Id
-@cindex Volume Id, set, -V, -volid
-Set the Volume Id of the ISO image.
+@item -volid_for fs_types text
+@kindex -volid_for   set Volume Id for some filesystems
+@cindex Volume Id, set, -volid_for
+Set the Volume Id for one or more filesystem types of the ISO image.
+@*
+A xorriso made ISO 9660 image may offer four different filesystems for
+mounting: ISO 9660 aka ECMA-119 (normally with Rock Ridge), Joliet,
+ISO 9660:1999, and HFS+.
+The parameter fs_types chooses the types for which the volume ID shall
+be set by the -volid_for command. It is a comma separated list of keywords
+out of "ecma119", "joliet", "iso_9660_1999", "hfsplus". Keyword "all"
+chooses all four types. Example:
+@*
+  -volid_for joliet "Joliet Volume Id"
+@*
+  -volid_for ecma119,iso_9660_1999 "LONGER_ISO_VOLUME_ID"
+@*
 xorriso accepts any text up to 32 characters,
 but according to rarely obeyed specs stricter rules apply:
 @*
 Conformant are ASCII characters out of [A-Z0-9_]. Like: "IMAGE_23"
 @*
-Joliet allows 16 UCS-2 characters. Like: "Windows name"
+xorriso warns if the submitted text does not comply.
+@*
+Joliet allows 16 UCS-2 characters. Longer texts cause a warning and 
+get truncated.
+@*
+ISO 9660:1999 allows arbitrary characters of the output character set.
+@*
+HFS+ allows UTF-16BE characters which have to be suitable for a file name.
 @*
 Be aware that the volume id might get used automatically as name of the
 mount point when the medium is inserted into a playful computer system.
 @c man .TP
+@item -V text
+@kindex -V   set Volume Id for all filesystems
+@cindex Volume Id, set all, -V, -volid
+Specify the volume ID for all filesystem types.
+I.e. perform -volid_for "all" with the given parameter text.
+@c man .TP
 @item -volid text
-@kindex -volid   set Volume Id
+@kindex -volid   set Volume Id for all filesystems
 Alias of -V.
 @c man .TP
 @item -volset text
