@@ -3111,6 +3111,49 @@ int Xorriso__set_iso_check_tag_md5(char *tag_data, char *field_head,
  return(1);
 }
 
+/* @param field_head Example: " pos="
+*/
+int Xorriso__set_iso_check_tag_off_t(char *tag_data, char *field_head,
+                                     off_t value, int *field_end, int flag)
+{
+ char *cpt, *npt, *ept, *spt, num_text[81];
+ int head_len, num_len, diff;
+
+ head_len= strlen(field_head);
+ if(head_len < 2)
+   return(0);
+ cpt= strstr(tag_data, field_head);
+ if(cpt == NULL)
+   return(0);
+ npt= strchr(cpt + head_len, ' ');
+ if(npt == NULL)
+   npt= strchr(cpt, '\n');
+ if(npt == NULL)
+   return(0);
+ ept= strchr(npt, '\n');
+ if(ept == NULL)
+   return(0);
+
+ sprintf(num_text, "%.f", (double) value);
+ num_len= strlen(num_text);
+
+ diff= num_len - ((npt - cpt) - head_len);
+ if(diff > 0) {
+   /* shift [npt,ept] up by difference */
+   for(spt= ept; spt >= npt; spt--)
+     *(spt + diff)= *spt;
+ } else if(diff < 0) {
+   /* shift [npt,ept] down by difference */
+   for(spt= npt; spt <= ept; spt++)
+     *(spt + diff)= *spt;
+   for(spt= ept + diff + 1; spt <= ept; spt++)
+     *spt= 0;
+ }
+ memcpy(cpt + head_len, num_text, num_len);
+ *field_end= (cpt - tag_data) + head_len + num_len;
+ return(1);
+}
+
 
 int Xorriso_verify_sb_tag(struct XorrisO *xorriso, char *head_buffer,
                           int checksum_block, int flag)
@@ -3146,12 +3189,24 @@ int Xorriso_verify_sb_tag(struct XorrisO *xorriso, char *head_buffer,
 }
 
 
-int Xorriso_refresh_sb_tag(struct XorrisO *xorriso, char *head_buffer,
-                           int checksum_block, int flag)
+int Xorriso_refresh_rlsb_tag(struct XorrisO *xorriso, char *head_buffer,
+                             int checksum_block, off_t iso_lba, int flag)
 {
  int ret, field_end;
- char md5_bin[16];
+ char md5_bin[16], *tag_pt;
  void *ctx= NULL;
+
+ tag_pt= head_buffer + checksum_block * 2048;
+
+ /* Update position and size fields */
+ Xorriso__set_iso_check_tag_off_t(tag_pt, " pos=",
+                                  (off_t) checksum_block, &field_end, 0);
+ Xorriso__set_iso_check_tag_off_t(tag_pt, " range_start=",
+                                  (off_t) 0, &field_end, 0);
+ Xorriso__set_iso_check_tag_off_t(tag_pt, " range_size=",
+                                  (off_t) checksum_block, &field_end, 0);
+ Xorriso__set_iso_check_tag_off_t(tag_pt, " session_start=",
+                                  iso_lba, &field_end, 0);
 
  /* Recompute checksum and update found checksum tag */;
  ret= iso_md5_start(&ctx);
@@ -3302,7 +3357,8 @@ int Xorriso_update_iso_lba0(struct XorrisO *xorriso,
    if(ret > 0) {
      /* If it is recognizable then it matched in Xorriso_adjust_relocated_sb */
      checksum_block= ret - 1;
-     ret= Xorriso_refresh_sb_tag(xorriso, head_buffer, checksum_block, 0);
+     ret= Xorriso_refresh_rlsb_tag(xorriso, head_buffer, checksum_block,
+                                   iso_lba, 0);
      if(ret <= 0)
        return(0);
    }
