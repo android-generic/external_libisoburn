@@ -3302,7 +3302,8 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  if(strcmp(xorriso->volid_pvd, xorriso->volid_joliet) == 0 &&
     strcmp(xorriso->volid_pvd, xorriso->volid_1999) == 0 &&
     strcmp(xorriso->volid_pvd, xorriso->volid_hfsplus) == 0 &&
-    Xorriso_status_filter(xorriso, filter, "-volid_for", 1) <= 0) {
+    (filter == NULL ||
+     Xorriso_status_filter(xorriso, filter, "-volid_for", 1) <= 0)) {
    sprintf(line, "-volid %s\n", Text_shellsafe(xorriso->volid_pvd, sfe, 0));
    if(!(is_default && no_defaults))
      Xorriso_status_result(xorriso, filter, fp, flag & 2);
