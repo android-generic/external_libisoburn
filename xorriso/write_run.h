@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -24,7 +24,8 @@
          isoburn_igopt_always_gmt | isoburn_igopt_dir_rec_mtime | \
          isoburn_igopt_joliet_rec_mtime | isoburn_igopt_iso1999_rec_mtime | \
          isoburn_igopt_rrip_version_1_10 | isoburn_igopt_aaip_susp_1_10 | \
-         isoburn_igopt_only_iso_versions | isoburn_igopt_no_j_force_dots)
+         isoburn_igopt_only_iso_versions | isoburn_igopt_no_j_force_dots | \
+         isoburn_igopt_relaxed_vol_atts)
 
 
 int Xorriso_make_write_options(

@@ -3804,8 +3804,9 @@ int Xorriso_feature_to_cmd(struct XorrisO *xorriso, char *name, char *value,
  double val_num= -123456789;
  static char *ignored_names[]= {"size", "eltorito", "tree_loaded",
                                 "tree_loaded_text", "rr_loaded", "aaip",
-                                "relaxed_vol_atts", "rrip_1_10_px_ino",
+                                "rrip_1_10_px_ino",
                                 ""};
+ static char *relaxed_pvd_modes[]= {"off", "vol", "nonvol", "on"};
 
  sscanf(value, "%lf", &val_num);
  for(i= 0; ignored_names[i][0] != 0; i++)
@@ -3992,6 +3993,16 @@ int Xorriso_feature_to_cmd(struct XorrisO *xorriso, char *name, char *value,
      sprintf(xorriso->result_line, "--md5");
    } else {
      sprintf(xorriso->result_line, "-md5 %s", val_num > 0.0 ? "on" : "off");
+   }
+ } else if(strcmp(name, "relaxed_vol_atts") == 0) {
+   if(as_m) {
+     if(val_num >= 0.0 && val_num <= 3.0)
+       sprintf(xorriso->result_line, "-relaxed_pvd_atts %s",
+                                     relaxed_pvd_modes[(int) val_num]);
+   } else {
+     if(val_num >= 0.0 && val_num <= 3.0)
+       sprintf(xorriso->result_line, "-compliance relaxed_pvd_atts=%s",
+                                     relaxed_pvd_modes[(int) val_num]);
    }
  } else {
    sprintf(xorriso->info_text, "Program error: unexpected feature name '%s'",

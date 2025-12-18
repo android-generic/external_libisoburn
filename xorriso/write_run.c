@@ -2850,6 +2850,24 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
      xorriso->relax_compliance&= ~isoburn_igopt_rrip_tf_y1900;
    } else if((l == 13 && strncmp(cpt, "rrip_tf_y1900", 13) == 0)) {
      xorriso->relax_compliance|= isoburn_igopt_rrip_tf_y1900;
+   } else if(l >= 17 && strncmp(cpt, "relaxed_pvd_atts=", 17) == 0) {
+     if(strncmp(cpt + 17, "off", 3) == 0) {
+       xorriso->relax_compliance&= ~(isoburn_igopt_relaxed_vol_atts |
+                                     isoburn_igopt_relaxed_nonvol_atts);
+     } else if(strncmp(cpt + 17, "vol", 3) == 0) {
+       xorriso->relax_compliance&= ~isoburn_igopt_relaxed_nonvol_atts;
+       xorriso->relax_compliance|= isoburn_igopt_relaxed_vol_atts;
+     } else if(strncmp(cpt + 17, "nonvol" , 6) == 0) {
+       xorriso->relax_compliance&= ~isoburn_igopt_relaxed_vol_atts;
+       xorriso->relax_compliance|= isoburn_igopt_relaxed_nonvol_atts;
+     } else if(strncmp(cpt + 17, "on", 2) == 0) {
+       xorriso->relax_compliance|= (isoburn_igopt_relaxed_vol_atts |
+                                    isoburn_igopt_relaxed_nonvol_atts);
+     } else {
+       sprintf(xorriso->info_text,
+               "-compliance: unrecognized mode with relaxed_pvd_atts=");
+       Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
+     }
    } else {
      if(l<SfileadrL)
        sprintf(xorriso->info_text, "-compliance: unknown rule '%s'",
@@ -2873,7 +2891,8 @@ ex:;
 int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
                            int flag)
 {
- int r, drop;
+ int r, drop, relax_att;
+ static char *relax_att_name[4]= {"off", "vol", "nonvol", "on"};
 
  r= xorriso->relax_compliance;
  if(r == 0) {
@@ -2908,6 +2927,12 @@ int Xorriso_get_relax_text(struct XorrisO *xorriso, char mode[1024],
    strcat(mode, ":joliet_long_paths");
  if(r & isoburn_igopt_joliet_long_names)
    strcat(mode, ":joliet_long_names");
+ if(r & isoburn_igopt_joliet_utf16)
+   strcat(mode, ":joliet_utf16");
+ relax_att= (!!(r & isoburn_igopt_relaxed_vol_atts)) +
+            2 * !!(r & isoburn_igopt_relaxed_nonvol_atts);
+ strcat(mode, ":relaxed_pvd_atts=");
+ strcat(mode, relax_att_name[relax_att]);
  if(r & isoburn_igopt_joliet_utf16)
    strcat(mode, ":joliet_utf16");
  if(r & isoburn_igopt_always_gmt)

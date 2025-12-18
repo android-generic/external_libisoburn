@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.7, Dec 14, 2025"
+.TH XORRISO 1 "Version 1.5.7, Dec 17, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -3269,6 +3269,29 @@ The difference is with characters which are not present
 in UCS\-2 and get encoded in UTF\-16 by 2 words of 16 bit each.
 Both words then stem from a reserved subset of UCS\-2.
 .br
+"relaxed_pvd_atts="mode controls whether to enforce the strict rules for the
+character sets which are permissible in text fields of the
+ISO 9660 Primary Volume Descriptor. Default is mode "vol".
+.br
+The fields Volume Id and Volume Set Id are restricted by the specs to
+"d\-characters", i.e. the set [0\-9A\-Z_]. This restriction is lifted by the modes
+"vol" or "on", but not by "nonvol".
+.br
+The fields Copyright File, Abstract File, and Biblio File are restricted to
+[0\-9A\-Z_] ("d\-characters") plus at most one '.' and at most one ';' which
+must not come before the dot.
+.br
+The fields Publisher Id, Application Id, System Id, and Data Preparer Id
+are restricted to "a\-characters", i.e. the set [ !"%&'()*+,./0\-9:;<=>?A\-Z_\-].
+These restrictions are lifted by the modes "nonvol" or "on", but not by "vol".
+.br
+Mode "off" enforces the rules for both mentioned groups of fields.
+Enforcement with "off", "vol", or "nonvol" is done by mapping the
+letters [a\-z] to [A\-Z] and other disallowed characters to '_'.
+.br
+Note: The characters '[' and ']' are not part of the permitted sets but
+rather used here as set delimiters like with regular expressions.
+.br
 "always_gmt" stores timestamps in GMT representation with timezone 0.
 .br
 "rrip_tf_long" forces use of the long form of RockRidge timestamps.
@@ -3346,9 +3369,9 @@ Default setting is
 .br
  "clear:iso_9660_level=3:only_iso_version:deep_paths:long_paths:
 .br
- no_j_force_dots:always_gmt:rec_mtime:old_rr:max_ce_entries=31:
+ no_j_force_dots:relaxed_pvd_atts=vol:always_gmt:rec_mtime:
 .br
- max_ce_drop=xattr_acl"
+ old_rr:max_ce_entries=31:max_ce_drop=xattr_acl"
 .br
 Note: The term "ECMA\-119 name" means the plain ISO 9660 names and attributes
 which get visible if the reader ignores Rock Ridge.
@@ -3395,7 +3418,9 @@ ECMA\-119 demands ASCII characters out of [A\-Z0\-9_]. Like:
 .br
   "IMAGE_23"
 .br
-xorriso warns if the submitted text does not comply.
+xorriso warns if the submitted text does not comply. If \-compliance is set
+to relaxed_pvd_atts="off" or "nonvol", then the text is mapped to specs
+compliant characters.
 .br
 Joliet allows 16 UCS\-2 characters. Longer texts cause a warning and 
 get truncated.
@@ -3423,20 +3448,23 @@ I.e. perform \-volid_for "all" with the given parameter text.
 .TP
 \fB\-volset_id\fR text
 Set the volume set ID string to be written with the next \-commit.
-Permissible are up to 128 characters. This setting gets overridden by
-image loading.
+Permissible are up to 128 d\-characters
+(see \-compliance rule "relax_pvd_atts=").
+This setting gets overridden by image loading.
 .TP
 \fB\-publisher\fR text
 Set the publisher ID string to be written with the next \-commit. This may
 identify the person or organisation who specified what shall be recorded.
-Permissible are up to 128 characters. This setting gets overridden by
-image loading.
+Permissible are up to 128 a\-characters
+(see \-compliance rule "relax_pvd_atts=").
+This setting gets overridden by image loading.
 .TP
 \fB\-application_id\fR text
 Set the application ID string to be written with the next \-commit. This may
 identify the specification of how the data are recorded.
-Permissible are up to 128 characters. This setting gets overridden by
-image loading.
+Permissible are up to 128 a\-characters
+(see \-compliance rule "relax_pvd_atts=").
+This setting gets overridden by image loading.
 .br
 The special text "@xorriso@" gets converted to the ID string of
 \fBxorriso\fR
@@ -3447,8 +3475,9 @@ the program ID as \-application_id.
 Set the system ID string to be written with the next \-commit. This may
 identify the system which can recognize and act upon the content of the
 System Area in image blocks 0 to 15.
-Permissible are up to 32 characters. This setting gets overridden by
-image loading.
+Permissible are up to 32 a\-characters
+(see \-compliance rule "relax_pvd_atts=").
+This setting gets overridden by image loading.
 .TP
 \fB\-volume_date\fR type timestring
 Set one of the four overall timestamps for subsequent image writing.
@@ -3500,29 +3529,34 @@ volume modification date.
 Set the copyright file name to be written with the next \-commit. This should
 be the ISO 9660 path of a file in the image which contains a copyright
 statement.
-Permissible are up to 37 characters. This setting gets overridden by
-image loading.
+Permissible are up to 37 d\-characters plus '.' and ';'
+(see \-compliance rule "relax_pvd_atts=").
+This setting gets overridden by image loading.
 .TP
 \fB\-abstract_file\fR text
 Set the abstract file name to be written with the next \-commit. This should
 be the ISO 9660 path of a file in the image which contains an abstract
 statement about the image content.
-Permissible are up to 37 characters. This setting gets overridden by
-image loading.
+Permissible are up to 37 d\-characters plus '.' and ';'
+(see \-compliance rule "relax_pvd_atts=").
+This setting gets overridden by image loading.
 .TP
 \fB\-biblio_file\fR text
 Set the biblio file name to be written with the next \-commit. This should
 be the ISO 9660 path of a file in the image which contains bibliographic
 records.
-Permissible are up to 37 characters. This setting gets overridden by
-image loading.
+Permissible are up to 37 d\-characters plus '.' and ';'
+(see \-compliance rule "relax_pvd_atts=").
+This setting gets overridden by image loading.
 .TP
 \fB\-preparer_id\fR text
 Set the preparer ID string to be written with the next \-commit. This may
 identify the person or other entity which controls the preparation of the data
 which shall be recorded. Normally this should be the ID of \fBxorriso\fR
 and not of the person or program which operates \fBxorriso\fR.
-Please avoid to change it.  Permissible are up to 128 characters.
+Please avoid to change it.
+Permissible are up to 128 a\-characters
+(see \-compliance rule "relax_pvd_atts=").
 .br
 The special text "@xorriso@" gets converted to the ID string of
 \fBxorriso\fR which is default at program startup.
@@ -5008,10 +5042,6 @@ Not leading to "cmd" lines are:
 "rr_loaded=1" tells that Rock Ridge information was loaded with the tree.
 .br
 "aaip=1" tells that AAIP information was detected (ACL, xattr, MD5, ...).
-.br
-"relaxed_vol_atts=1" tells that the volume attributes like \-volid or
-\-preparer_id bear characters outside the restricted character sets which are
-specified for them by ECMA\-119.
 .br
 "rrip_1_10_px_ino=1" tells that with Rock Ridge 1.10 a PX entry was found which
 looks like from Rock Ridge 1.12.
