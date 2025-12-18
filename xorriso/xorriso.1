@@ -1726,6 +1726,14 @@ of a file >= 4g if its size is not aligned to 2048 byte blocks.
 \fBxorriso\fR's own data read capabilities are not affected by
 operating system size limits. Such limits apply to mounting only. Nevertheless,
 the target filesystem of an \-extract must be able to take the file size.
+.br
+Note:
+.br
+Running \-compliance "iso_9660_level=1" or "iso_9660_level=2" sets the
+file size limit to 4g \-1.
+.br
+Running \-compliance "default" enlarges the limit to the default size
+if it was smaller.
 .TP
 \fB\-not_mgt\fR code[:code[...]]
 Control the behavior of the exclusion lists.
@@ -3209,8 +3217,9 @@ reader system or to get unofficial extra features.
 There are several adjustable rules which have a keyword each. If they
 are mentioned with this command then their rule gets added to the relaxation
 list. This list can be erased by rules "strict" or "clear". It can be reset
-to its start setting by "default". All of the following relaxation rules
-can be revoked individually by appending "_off". Like "deep_paths_off".
+to its start setting by "default". Each of the following relaxation rules
+can be revoked individually by appending "_off", if it does not get a
+parameter after a '=' character. Like "deep_paths_off".
 .br
 Rule keywords are:
 .br
@@ -3219,6 +3228,9 @@ and \-file_size_limit <= 4g \- 1, or level 2 with ECMA\-119 names up to
 length 32 and the same \-file_size_limit, or level 3 with ECMA\-119 names up to
 length 32 and \-file_size_limit >= 400g \-200k. If necessary \-file_size_limit
 gets adjusted.
+.br
+Vice versa the command \-file_size_limit activates iso_9660_level=3 if it sets
+the limit to 4g or larger.
 .br
 "allow_dir_id_ext" allows ECMA\-119 names of directories to have a name extension
 as with other file types. It does not force dots and it omits the version

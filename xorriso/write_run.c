@@ -2606,14 +2606,28 @@ int Xorriso_relax_compliance(struct XorrisO *xorriso, char *mode,
    if((l == 6 && strncmp(cpt, "strict", l) == 0) ||
       (l == 5 && strncmp(cpt, "clear", l) == 0)) {
      xorriso->relax_compliance= 0;
+     xorriso->untranslated_name_len= 0;
+     xorriso->allow_dir_id_ext_dflt= 1;
+
    } else if(l == 7 && strncmp(cpt, "default", l) == 0) {
      xorriso->relax_compliance= Xorriso_relax_compliance_defaulT;
+     xorriso->untranslated_name_len= 0;
+     xorriso->allow_dir_id_ext_dflt= 1;
+     xorriso->no_emul_toc&= ~1;
+     xorriso->do_iso1999= 0;
+     xorriso->iso_level= 3;
+     xorriso->iso_level_is_default= 1;
+     if(xorriso->file_size_limit < Xorriso_default_file_size_limiT)
+       xorriso->file_size_limit= Xorriso_default_file_size_limiT;
+     xorriso->do_old_empty= 0;
+     xorriso->max_ce_entries= 31;
+     xorriso->max_ce_entries_flag= 2;
 
    } else if((l == 18 && strncmp(cpt, "untranslated_names", l) == 0) ||
              (l == 21 && strncmp(cpt, "untranslated_names_on", l) == 0) ) {
-     xorriso->untranslated_name_len = -1;
+     xorriso->untranslated_name_len= -1;
    } else if((l == 22 && strncmp(cpt, "untranslated_names_off", l) == 0)) {
-     xorriso->untranslated_name_len = 0;
+     xorriso->untranslated_name_len= 0;
    } else if((l >= 22 && strncmp(cpt, "untranslated_name_len=", 22) == 0)) {
      value= -1;
      sscanf(cpt + 22, "%d", &value);
