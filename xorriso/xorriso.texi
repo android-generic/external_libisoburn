@@ -3971,7 +3971,7 @@ I.e. perform -volid_for "all" with the given parameter text.
 @cindex Image, set volume set id, -volset_id
 Set the volume set ID string to be written with the next -commit.
 Permissible are up to 128 d-characters
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 This setting gets overridden by image loading.
 @c man .TP
 @item -publisher text
@@ -3980,7 +3980,7 @@ This setting gets overridden by image loading.
 Set the publisher ID string to be written with the next -commit. This may
 identify the person or organisation who specified what shall be recorded.
 Permissible are up to 128 a-characters
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 This setting gets overridden by image loading.
 @c man .TP
 @item -application_id text
@@ -3989,7 +3989,7 @@ This setting gets overridden by image loading.
 Set the application ID string to be written with the next -commit. This may
 identify the specification of how the data are recorded.
 Permissible are up to 128 a-characters
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 This setting gets overridden by image loading.
 @*
 The special text "@@xorriso@@" gets converted to the ID string of
@@ -4004,7 +4004,7 @@ Set the system ID string to be written with the next -commit. This may
 identify the system which can recognize and act upon the content of the
 System Area in image blocks 0 to 15.
 Permissible are up to 32 a-characters
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 This setting gets overridden by image loading.
 @c man .TP
 @item -volume_date type timestring
@@ -4062,7 +4062,7 @@ Set the copyright file name to be written with the next -commit. This should
 be the ISO 9660 path of a file in the image which contains a copyright
 statement.
 Permissible are up to 37 d-characters plus '.' and ';'
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 This setting gets overridden by image loading.
 @c man .TP
 @item -abstract_file text
@@ -4072,7 +4072,7 @@ Set the abstract file name to be written with the next -commit. This should
 be the ISO 9660 path of a file in the image which contains an abstract
 statement about the image content.
 Permissible are up to 37 d-characters plus '.' and ';'
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 This setting gets overridden by image loading.
 @c man .TP
 @item -biblio_file text
@@ -4082,7 +4082,7 @@ Set the biblio file name to be written with the next -commit. This should
 be the ISO 9660 path of a file in the image which contains bibliographic
 records.
 Permissible are up to 37 d-characters plus '.' and ';'
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 This setting gets overridden by image loading.
 @c man .TP
 @item -preparer_id text
@@ -4094,7 +4094,7 @@ which shall be recorded. Normally this should be the ID of @command{xorriso}
 and not of the person or program which operates @command{xorriso}.
 Please avoid to change it.
 Permissible are up to 128 a-characters
-(see -compliance rule "relax_pvd_atts=").
+(see -compliance rule "relaxed_pvd_atts=").
 @*
 The special text "@@xorriso@@" gets converted to the ID string of
 @command{xorriso} which is default at program startup.
