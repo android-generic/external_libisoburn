@@ -696,7 +696,7 @@ int Xorriso_genisofs_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "-hppa-hdrversion", "-file_name_limit", "--set_all_file_dates",
     "--gpt_disk_guid", "-iso_mbr_part_type", "-eltorito-platform",
     "-modification-date", "-N", "-omit-version-number", "-new-dir-mode",
-    "-nobak", "-no-bak", "-no-limit-pathtables", "", "",
+    "-nobak", "-no-bak", "-no-limit-pathtables", "-relaxed_pvd_atts", "",
     ""
  };
  static char arg2_options[][41]= {
@@ -1013,6 +1013,7 @@ int Xorriso_genisofs_help(struct XorrisO *xorriso, int flag)
 "  -biblio FILE                Set Bibliographic filename",
 "  -copyright FILE             Set Copyright filename",
 "  --application_use CHAR|PATH  Set content of Application Use field",
+"  -relaxed_pvd_atts MODE      Control character set used in in PVD",
 "  -jigdo-jigdo FILE           Produce a jigdo .jigdo file as well as the .iso",
 "  -jigdo-template FILE        Produce a jigdo .template file as well as the .iso",
 "  -jigdo-min-file-size SIZE   Minimum size for a file to be listed in the jigdo file", 
@@ -2200,6 +2201,15 @@ not_enough_args:;
        goto not_enough_args;
      i+= 2;
      ret= Xorriso_option_volid_for(xorriso, argv[i - 1], argv[i], 0);
+     if(ret <= 0)
+       goto problem_handler_2;
+
+   } else if(strcmp(argpt, "-relaxed_pvd_atts") == 0) {
+     if(i + 1 >= argc)
+       goto not_enough_args;
+     i++;
+     sprintf(sfe, "relaxed_pvd_atts=%s", argv[i]);
+     ret= Xorriso_option_compliance(xorriso, sfe, 0);
      if(ret <= 0)
        goto problem_handler_2;
 

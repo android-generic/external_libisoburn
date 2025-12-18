@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.7, Dec 14, 2025"
+.TH XORRISOFS 1 "Version 1.5.7, Dec 17, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -940,6 +940,34 @@ Descriptors of the ISO9660 image. The file addresses are ISO 9660
 paths. These files should have iso_rr_paths which consist only of
 the characters [A\-Z0\-9_] and exactly one dot which separates
 at most 8 characters from at most 3 characters.
+.br
+It depends on the setting of \-relaxed_pvd_atts whether the strict rules
+for the character sets of these strings and file addresses are enforced
+when written to the Primary Volume Descriptor.
+.TP
+\fB\-relaxed_pvd_atts\fR mode
+Control whether to enforce the strict rules for the
+character sets which are permissible in text fields of the
+ISO 9660 Primary Volume Descriptor. Default is mode "vol".
+.br
+The fields Volume Id and Volume Set Id are restricted by the specs to
+"d\-characters", i.e. the set [0\-9A\-Z_]. This restriction is lifted by the modes
+"vol" or "on", but not by "nonvol".
+.br
+The fields Copyright File, Abstract File, and Biblio File are restricted to
+[0\-9A\-Z_.;] ("d\-characters") plus at most one '.' and at most one ';' which 
+must not come before the dot.
+.br
+The fields Publisher Id, Application Id, System Id, and Data Preparer Id
+are restricted to "a\-characters", i.e. the set [ !"%&'()*+,./0\-9:;<=>?A\-Z_\-].
+These restrictions are lifted by the modes "nonvol" or "on", but not by "vol".
+.br
+Mode "off" enforces the rules for both mentioned groups of fields.
+Enforcement with "off", "vol", or "nonvol" is done by mapping the
+letters [a\-z] to [A\-Z] and other disallowed characters to '_'.
+.br
+Note: The characters '[' and ']' are not part of the permitted sets but
+rather used here as set delimiters like with regular expressions.
 .TP
 \fB\-volid_for\fR fs_types text
 Set the Volume Id for one or more filesystem types of the ISO image.
@@ -947,7 +975,7 @@ Set the Volume Id for one or more filesystem types of the ISO image.
 A xorriso made ISO 9660 image may offer four different filesystems for
 mounting: ISO 9660 aka ECMA\-119 (normally with Rock Ridge), Joliet,
 ISO 9660:1999, and HFS+.
-The parameter fs_types chooses the types for which the volume ID shall
+The parameter fs_types chooses the types for which the Volume ID shall
 be set by the \-volid_for command. It is a comma separated list of keywords
 out of "ecma119", "joliet", "iso_9660_1999", "hfsplus". Keyword "all"
 chooses all four types. Example:
@@ -961,7 +989,9 @@ but according to rarely obeyed specs stricter rules apply:
 .br
 Conformant are ASCII characters out of [A\-Z0\-9_]. Like: "IMAGE_23"
 .br
-xorriso warns if the submitted text does not comply.
+xorriso warns if the submitted text does not comply. If \-relaxed_pvd_atts
+is set to "off" or "nonvol", then the text is mapped to specs compliant
+characters.
 .br
 Joliet allows 16 UCS\-2 characters. Longer texts cause a warning and 
 get truncated.
@@ -982,12 +1012,12 @@ Alias of \-V.
 .TP
 \fB\-volset\fR text
 Set the Volume Set Id of the ISO image.
-Permissible are up to 128 characters.
+Permissible are up to 128 d\-characters (see \-relaxed_pvd_atts).
 .TP
 \fB\-P\fR text
 Set the Publisher Id of the ISO image. This may identify the person or
 organisation who specified what shall be recorded.
-Permissible are up to 128 characters.
+Permissible are up to 128 a\-characters (see \-relaxed_pvd_atts).
 .TP
 \fB\-publisher\fR text
 Alias of \-P.
@@ -995,7 +1025,7 @@ Alias of \-P.
 \fB\-A\fR text
 Set the Application Id of the ISO image. 
 This may identify the specification of how the data are recorded.
-Permissible are up to 128 characters.
+Permissible are up to 128 a\-characters (see \-relaxed_pvd_atts).
 .br
 The special text "@xorriso@" gets converted to the id string of xorriso
 which is normally written as Preparer Id. It is a wrong tradition to write
@@ -1008,14 +1038,14 @@ Alias of \-A.
 Set the System Id of the ISO image. This may
 identify the system which can recognize and act upon the content of the
 System Area in image blocks 0 to 15.
-Permissible are up to 32 characters.
+Permissible are up to 32 a\-characters (see \-relaxed_pvd_atts).
 .TP
 \fB\-p\fR text
 Set the Preparer Id of the ISO image. This may
 identify the person or other entity which controls the preparation of the data
 which shall be recorded. Normally this should be the id of xorriso and not
 of the person or program which operates xorriso. Please avoid to change it.
-Permissible are up to 128 characters.
+Permissible are up to 128 a\-characters (see \-relaxed_pvd_atts).
 .br
 The special text "@xorriso@" gets converted to the id string of xorriso
 which is default at program startup.
@@ -1027,19 +1057,19 @@ Alias of \-p.
 Set the address of the Abstract File of the ISO image. This should
 be the ISO 9660 path of a file in the image which contains an abstract
 statement about the image content.
-Permissible are up to 37 characters.
+Permissible are up to 37 d\-characters plus '.' and ';' (see \-relaxed_pvd_atts).
 .TP
 \fB\-biblio\fR iso_path
 Set the address of the Biblio File of the ISO image. This should
 be the ISO 9660 path of a file in the image which contains bibliographic
 records.
-Permissible are up to 37 characters.
+Permissible are up to 37 d\-characters plus '.' and ';' (see \-relaxed_pvd_atts).
 .TP
 \fB\-copyright\fR iso_path
 Set the address of the Copyright File of the ISO image. This should
 be the ISO 9660 path of a file in the image which contains a copyright
 statement.
-Permissible are up to 37 characters.
+Permissible are up to 37 d\-characters plus '.' and ';' (see \-relaxed_pvd_atts).
 .TP
 \fB--modification-date=YYYYMMDDhhmmsscc\fR
 Set a timestring that overrides ISO image creation and modification timestamps
