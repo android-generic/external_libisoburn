@@ -791,6 +791,13 @@ Thanks Jonas 'Sortie' Termansen.
 The .. directory record exposed Rock Ridge properties of its
 grand grand parent.
 </LI>
+<LI>
+-truncate_overwritable did not properly update positions and size
+in the checksum tag of the relocated superblock
+</LI>
+<LI>
+-compliance "default" did not reset "no_emul_toc" and some other rules
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -850,7 +857,21 @@ New -boot_image bootspec appended_gpt_with_gaps=
 New -as mkisofs option -appended_gpt_with_gaps
 </LI>
 <LI>
-New -compliance rules rrip_tf_long and rrip_tf_short
+New -compliance rules rrip_tf_long, rrip_tf_short, rrip_tf_year0,
+rrip_tf_y1900
+</LI>
+<LI>
+New -as mkisofs options -long-rr-time, -no-long-rr-time, -short-rr-time,
+-rr-time-y1900
+</LI>
+<LI>
+New -find action "show_time"
+</LI>
+<LI>
+New command -volid_for and -as mkisofs option -volid_for
+</LI>
+<LI>
+New -compliance rule relaxed_pvd_atts= and mkisofs option -relaxed_pvd_atts
 </LI>
 <!-- 
 <LI>- none yet -</LI>
@@ -970,9 +991,12 @@ scdbackup, multi volume CD/DVD/BD backup</A></DD>
 <!-- End not-www.gnu.org -->
 
 <BR>
-Legal statement: This website does not serve any commercial purpose.
+Legal statement: Neither xorriso nor this website serve any commercial purpose.
+The libburnia project is not processing personal data and has no intention
+to monetise. Donations will be spent on purchasing specification documents or
+project related hardware.
 <BR><BR>
-Copyright 2008 - 2024 Thomas Schmitt.
+Copyright 2008 - 2025 Thomas Schmitt.
 <BR>
 This text is freely distributable. It shall only be modified in sync with
 the factual properties of xorriso and its public storage locations.

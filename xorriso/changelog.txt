@@ -21658,7 +21658,7 @@ xorriso/xorrisofs.info
 xorriso/xorrisofs.1
 New -as mkisofs options -long-rr-time, -no-long-rr-time, -short-rr-time
 
-24 Jun 2025  []
+24 Jun 2025  [bb0b7f6]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -21669,6 +21669,209 @@ Updated change log and web page
 * New -compliance rules rrip_tf_long and rrip_tf_short
 * New -as mkisofs options -long-rr-time, -no-long-rr-time, -short-rr-time
 
+
+2025.09.14.085312  [879bcc8]
+xorriso/findjob.c
+xorriso/sort_cmp.c
+xorriso/filters.c
+Reacted on compiler warnings of Debian 13 Sid about calloc argument swap
+
+2025.09.14.110131  [e6ca1f6]
+libisoburn/burn_wrap.c
+Reacted on compiler warnings of Debian 13 Sid about uninitialized toc entry
+
+2025.09.16.185537  [9d7c2b2]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+New isoburn_igopt_set_relaxed() relaxation isoburn_igopt_rrip_tf_year0
+
+2025.09.16.190146  [0b7cbd3]
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -compliance rules rrip_tf_year0 and rrip_tf_1900
+
+2025.09.16.190953  [eb6c78e]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -as mkisofs options -rr-time-year0
+
+2025.09.16.191504  [70ae12b]
+xorriso/xorrisoburn.h
+xorriso/opts_a_c.c
+xorriso/lib_mgt.c
+xorriso/parse_exec.c
+xorriso/misc_funct.c
+Enabled with -alter_date times between begin of year 0 and end of year 9999
+
+2025.10.03.093556  [7eb806d]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+Replaced new relaxation isoburn_igopt_rrip_tf_year0
+by isoburn_igopt_rrip_tf_y1900 with contrary meaning. I.e. the default was
+changed.
+
+2025.10.03.094310  [ab7ab2b]
+xorriso/lib_mgt.c
+xorriso/parse_exec.c
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Changed new -compliance rule rrip_tf_1900 to rrip_tf_y1900
+and default to rrip_tf_year0
+
+2025.10.03.094618  [0f55797]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Replaced new option -rr-time-year0 by -rr-time-y1900. I.e. the default was
+changed.
+
+2025.10.03.194630  [9358936]
+xorriso/xorrisoburn.h
+xorriso/opts_d_h.c
+xorriso/findjob.h
+xorriso/iso_tree.c
+xorriso/iso_manip.c
+xorriso/misc_funct.c
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+New -find action "show_time"
+
+2025.11.09.140716  [f659a1a]
+xorriso/drive_mgt.c
+Let -check_media what=tracks verify relocated superblock MD5
+
+2025.11.09.141057  [5a69258]
+xorriso/read_run.c
+xorriso/drive_mgt.c
+Removed (int) casts from calls of Xorriso_check_interval(), added (off_t) casts
+
+2025.11.09.141233  [7074f95]
+xorriso/check_media.c
+Let -check_media option event= store and apply event names in upper case
+
+2025.11.09.210821  [4b3be91]
+xorriso/drive_mgt.c
+Made sure that -check_media what=tracks data_to= reads first blocks from
+overwritable media which the drive presents as ROM media
+
+2025.11.18.142300  [7472be7]
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/drive_mgt.c
+xorriso/text_io.c
+xorriso/xorriso.texi
+xorriso/xorriso.1
+xorriso/xorriso.info
+Improved warnings of -check_md5 and -check_md5_r about missing MD5
+
+2025.11.18.145134  [b76e946]
+xorriso/check_media.c
+Committed code changes which were not added by 7074f95.
+(Code of 4b3be91 travelled with 7472be7)
+
+2025.12.15.112135  [1c146b5]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/xorrisoburn.h
+xorriso/base_obj.c
+xorriso/parse_exec.c
+xorriso/opts_d_h.c
+xorriso/opts_p_z.c
+xorriso/drive_mgt.c
+xorriso/iso_img.c
+xorriso/text_io.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+libisoburn/libisoburn.ver
+New command -volid_for
+
+2025.12.15.112913  [56b1c41]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -as mkisofs option -volid_for
+
+2025.12.16.151103  [a84f03d]
+xorriso/write_run.c
+Bug fix: -truncate_overwritable did not properly update positions and size
+         in the checksum tag of the relocated superblock
+
+2025.12.18.103904  [9245726]
+xorriso/text_io.c
+Corrected behavior of -status "" regarding -volid and -volid_for
+
+2025.12.18.104156  [e2ce04f]
+libisoburn/libisoburn.h
+libisoburn/isoburn.h
+libisoburn/isoburn.c
+New isoburn_igopt_set_relaxed() relaxations isoburn_igopt_relaxed_vol_atts and
+isoburn_igopt_relaxed_nonvol_atts
+
+2025.12.18.105041  [fc5e8ef]
+xorriso/write_run.h
+xorriso/write_run.c
+xorriso/drive_mgt.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+New -compliance rule relaxed_pvd_atts=
+
+2025.12.18.105609  [1728287]
+xorriso/emulators.c
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+New -as mkisofs option -relaxed_pvd_atts
+
+2025.12.18.110501  [30a75a2]
+libisoburn/burn_wrap.c
+xorriso/opts_p_z.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Removed some remaining date limitations to year 3000
+
+2025.12.18.134007  [8b2a8cd]
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Bug fix: -compliance "default" did not reset "no_emul_toc" and some other rules
+
+18 Dec 2025  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.7 - 2025.12.18.134007
+* Bug fix: -truncate_overwritable did not properly update positions and size
+           in the checksum tag of the relocated superblock
+* Bug fix: -compliance "default" did not reset "no_emul_toc" and some other
+           rules
+* New isoburn_igopt_set_relaxed() relaxation isoburn_igopt_rrip_tf_y1900
+* New -compliance rules rrip_tf_year0 and rrip_tf_y1900
+* New -as mkisofs option -rr-time-y1900
+* New -find action "show_time"
+* New command -volid_for and -as mkisofs option -volid_for. (Closes: #1122201)
+* New isoburn_igopt_set_relaxed() relaxations isoburn_igopt_relaxed_vol_atts
+  and isoburn_igopt_relaxed_nonvol_atts
+* New -compliance rule relaxed_pvd_atts= and mkisofs option -relaxed_pvd_atts
 
 
 >>> ??? Why do isofs.di attributes get recorded when -disk_dev_ino is off
