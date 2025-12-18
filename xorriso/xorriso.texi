@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Dec 17, 2025"
+@c man .TH XORRISO 1 "Version 1.5.7, Dec 18, 2025"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -4024,7 +4024,7 @@ is produced. They can be influenced by "uuid".
 "uuid"  sets a timestring that overrides "c" and "m" times literally and sets
 the time of the El Torito boot catalog.
 It must consist of 16 decimal digits which form YYYYMMDDhhmmsscc, with
-YYYY between 1970 and 2999. Time zone is GMT.
+YYYY between 0000 and 9999. Time zone is GMT.
 It is supposed to match this GRUB line:
 @*
  search @minus{}@minus{}fs-uuid @minus{}@minus{}set YYYY-MM-DD-hh-mm-ss-cc

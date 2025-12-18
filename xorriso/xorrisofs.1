@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISOFS 1 "Version 1.5.7, Dec 17, 2025"
+.TH XORRISOFS 1 "Version 1.5.7, Dec 18, 2025"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1075,7 +1075,7 @@ Permissible are up to 37 d\-characters plus '.' and ';' (see \-relaxed_pvd_atts)
 Set a timestring that overrides ISO image creation and modification timestamps
 literally.
 It must consist of 16 decimal digits which form YYYYMMDDhhmmsscc, with
-YYYY between 1970 and 2999. Time zone is GMT.
+YYYY between 0000 and 9999. Time zone is GMT.
 It is supposed to match this GRUB line:
 .br
  search \-\-fs\-uuid \-\-set YYYY\-MM\-DD\-hh\-mm\-ss\-cc

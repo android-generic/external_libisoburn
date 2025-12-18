@@ -2145,8 +2145,6 @@ static int isoburn_mktime_ecma119_time17(struct tm *erg, char *text, int flag)
  num= 0;
  for(i= 0; i < 4; i++)
    num= num * 10 + text[i] - '0';
- if(num < 1970 || num > 3000)
-   return(0);
  erg->tm_year = num - 1900;
  erg->tm_mon=  10*(text[4]-'0')+text[5]-'0'-1;
  if(erg->tm_mon > 12)

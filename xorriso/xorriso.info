@@ -2976,7 +2976,7 @@ according to the setting of command -acl.
      "uuid" sets a timestring that overrides "c" and "m" times literally
      and sets the time of the El Torito boot catalog.  It must consist
      of 16 decimal digits which form YYYYMMDDhhmmsscc, with YYYY between
-     1970 and 2999.  Time zone is GMT. It is supposed to match this GRUB
+     0000 and 9999.  Time zone is GMT. It is supposed to match this GRUB
      line:
      search --fs-uuid --set YYYY-MM-DD-hh-mm-ss-cc
      E.g.  2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).

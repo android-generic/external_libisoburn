@@ -955,7 +955,7 @@ when written to the Primary Volume Descriptor.
 --modification-date=YYYYMMDDhhmmsscc
      Set a timestring that overrides ISO image creation and modification
      timestamps literally.  It must consist of 16 decimal digits which
-     form YYYYMMDDhhmmsscc, with YYYY between 1970 and 2999.  Time zone
+     form YYYYMMDDhhmmsscc, with YYYY between 0000 and 9999.  Time zone
      is GMT. It is supposed to match this GRUB line:
      search --fs-uuid --set YYYY-MM-DD-hh-mm-ss-cc
      E.g.  2010040711405800 is 7 Apr 2010 11:40:58 (+0 centiseconds).

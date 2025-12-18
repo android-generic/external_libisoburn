@@ -2360,7 +2360,7 @@ int Xorriso_option_volume_date(struct XorrisO *xorriso,
    }
    ret= Decode_ecma119_format(&erg, timestring, 0);
    if(ret <= 0 || strlen(timestring) != 16) {
-     sprintf(xorriso->info_text, "-volume_date uuid : Not an ECMA-119 time string. (16 decimal digits, range 1970... to 2999...)");
+     sprintf(xorriso->info_text, "-volume_date uuid : Not an ECMA-119 time string. (16 decimal digits, range 0000... to 9999...)");
      Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "FAILURE", 0);
      ret= 0; goto ex;
    }
