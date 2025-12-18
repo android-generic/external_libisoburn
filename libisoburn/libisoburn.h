@@ -1470,12 +1470,23 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
                  to individual nodes if one of their timestamps is after
                  01 Jan 2150 UTC. (libisofs might get changed to support
                  7-byte timestamps up to end of 2155.)
+                 @since 1.5.8
           bit21= rrip_tf_y1900
                  Curb writing of old time values in RRIP field TF to year
                  1900 AD. If not curbed, then dates down to the begin of
                  year 0 (= 1 BC) can be written into the Rock Ridge data.
                  Note that Linux up to at least version 6.16 misrepresents
                  times before year 1900 as Jan 1 1970 00:00:00 UTC.
+                 @since 1.5.8
+          bit22= relaxed_vol_atts
+                 Allow all characters to be part of Volume Id and Volume Set Id
+                 in PVD which are normally restricted to d-characters.
+                 This relaxation bit is set to 1 by default.
+                 @since 1.5.8
+          bit23= relaxed_nonvol_atts
+                 Allow all characters to be part of other text fields in PVD
+                 which are normally restricted to a-characters or d-characters.
+                 @since 1.5.8
     @return 1 success, <=0 failure
 */
 #define isoburn_igopt_omit_version_numbers       1
@@ -1500,6 +1511,8 @@ int isoburn_igopt_get_extensions(struct isoburn_imgen_opts *o, int *ext);
 #define isoburn_igopt_joliet_utf16         0x80000
 #define isoburn_igopt_rrip_tf_long        0x100000
 #define isoburn_igopt_rrip_tf_y1900       0x200000
+#define isoburn_igopt_relaxed_vol_atts    0x400000
+#define isoburn_igopt_relaxed_nonvol_atts 0x800000
 int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax);
 int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax);
 

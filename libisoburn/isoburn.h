@@ -588,6 +588,18 @@ struct isoburn_imgen_opts {
     unsigned int rrip_tf_y1900 :1;
 
     /**
+     * Allow all characters to be part of Volume Id and Volume Set Id in PVD
+     * which are normally restricted to d-characters.
+     */
+    unsigned int relaxed_vol_atts :1;
+
+    /**
+     * Allow all characters to be part of other text fields in PVD which are
+     * normally restricted to a-characters or d-characters.
+     */
+    unsigned int relaxed_nonvol_atts :1;
+
+    /**
      * Write Rock Ridge info as of specification RRIP-1.10 rather than
      * RRIP-1.12: signature "RRIP_1991A" rather than "IEEE_1282",
      *            field PX without file serial number

@@ -436,7 +436,8 @@ int isoburn_make_iso_write_opts(struct isoburn *out_o,
  iso_write_opts_set_allow_lowercase(wopts, opts->allow_lowercase);
  iso_write_opts_set_allow_full_ascii(wopts, opts->allow_full_ascii);
  iso_write_opts_set_allow_7bit_ascii(wopts, opts->allow_7bit_ascii);
- iso_write_opts_set_relaxed_vol_atts(wopts, 1);
+ iso_write_opts_set_relaxed_vol_atts(wopts, opts->relaxed_vol_atts);
+ iso_write_opts_set_relaxed_nonvol_atts(wopts, opts->relaxed_nonvol_atts);
  iso_write_opts_set_joliet_longer_paths(wopts, opts->joliet_longer_paths);
  iso_write_opts_set_joliet_long_names(wopts, opts->joliet_long_names);
  iso_write_opts_set_joliet_utf16(wopts, opts->joliet_utf16);
@@ -1194,6 +1195,8 @@ int isoburn_igopt_new(struct isoburn_imgen_opts **new_o, int flag)
  o->always_gmt= 0;
  o->rrip_tf_long= 0;
  o->rrip_tf_y1900= 0;
+ o->relaxed_vol_atts= 1;
+ o->relaxed_nonvol_atts= 0;
  o->rrip_version_1_10= 0;
  o->dir_rec_mtime= 0;
  o->aaip_susp_1_10= 0;
@@ -1340,6 +1343,8 @@ int isoburn_igopt_set_relaxed(struct isoburn_imgen_opts *o, int relax)
  o->joliet_utf16= !!(relax & isoburn_igopt_joliet_utf16);
  o->rrip_tf_long= !!(relax & isoburn_igopt_rrip_tf_long);
  o->rrip_tf_y1900= !!(relax & isoburn_igopt_rrip_tf_y1900);
+ o->relaxed_vol_atts= !!(relax & isoburn_igopt_relaxed_vol_atts);
+ o->relaxed_nonvol_atts= !!(relax & isoburn_igopt_relaxed_nonvol_atts);
  return(1);
 }
 
@@ -1361,7 +1366,9 @@ int isoburn_igopt_get_relaxed(struct isoburn_imgen_opts *o, int *relax)
          ((!!o->allow_full_ascii) << 18) |
          ((!!o->joliet_utf16) << 19) |
          ((!!o->rrip_tf_long) << 20) |
-         ((!!o->rrip_tf_y1900) << 21);
+         ((!!o->rrip_tf_y1900) << 21) |
+         ((!!o->relaxed_vol_atts) << 22) |
+         ((!!o->relaxed_nonvol_atts) << 23);
  return(1);
 }
 
