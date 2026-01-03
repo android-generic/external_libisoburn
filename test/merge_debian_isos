@@ -43,7 +43,7 @@ usage() {
   echo 'its path contains no "/" then it gets created and finally removed.' >&2
   echo "The script depends on the following programs:" >&2
   echo "  awk, basename, cat, chmod, cp, date, dirname, expr, fgrep, grep," >&2
-  echo "  gunzip, gzip, head, ls, md5sum, mkdir, mount, mv, rm, rmdir," >&2
+  echo "  gunzip, gzip, head, ls, md5sum, mkdir, mount, mv, od, rm, rmdir," >&2
   echo "  sed, sh, sha256sum, sort, stat, sudo, umount, uniq, xorriso" >&2
   echo "With device writing involving helper script xorriso-dd-target:" >&2
   echo "  dd, Linux kernel, lsblk, sleep, tr, uname, wc, whoami," >&2
@@ -307,7 +307,7 @@ echo >&2
 echo "$(basename "$0") starting with $(expr $# - 2) ISO image files ..." >&2
 
 dep="awk basename cat chmod cp date dirname expr fgrep grep"
-dep="$dep gunzip gzip head ls md5sum mkdir mount mv rm rmdir sed"
+dep="$dep gunzip gzip head ls md5sum mkdir mount mv od rm rmdir sed"
 dep="$dep sha256sum sort stat sudo umount uniq"
 missing=0
 for i in $dep
@@ -520,6 +520,28 @@ fi
 
 MOUNT_TEMPLATE="$2"
 check_single_word "$2" "mount_template" || cleanup_and_end 1
+if test -f "$MOUNT_TEMPLATE"
+then
+  magic=$(dd bs=1 skip=32768 count=6 if="$MOUNT_TEMPLATE" 2>/dev/null | \
+          od -c | head -1)
+  if test "$magic" = "0000000 001   C   D   0   0   1"
+  then
+    echo "--- The second argument, i.e. the mount_template path" >&2
+    echo "---   '${MOUNT_TEMPLATE}'" >&2
+    echo \
+    "--- leads to a file which bears the magic number of ISO 9660 and thus" >&2
+    echo \
+    "--- might be intended as input file rather than as name template for" >&2
+    echo "--- the mount points of the input files." >&2
+    echo "--- Will not run with mount_template pointing to an ISO image." >&2
+    echo "--- Hints:" >&2
+    echo \
+    "--- Check whether the argument mount_template was omitted by mistake." >&2
+    echo \
+    "--- Consider to use a path which does not lead to an existing file." >&2
+    cleanup_and_end 1
+  fi
+fi
 x=$(dirname "$MOUNT_TEMPLATE")
 mount_parent_to_make=
 mount_parent_made=
