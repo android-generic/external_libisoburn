@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Dec 18, 2025"
+@c man .TH XORRISO 1 "Version 1.5.7, Dec 23, 2025"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -3796,7 +3796,9 @@ The fields Copyright File, Abstract File, and Biblio File are restricted to
 must not come before the dot.
 @*
 The fields Publisher Id, Application Id, System Id, and Data Preparer Id
-are restricted to "a-characters", i.e. the set [ !"%&'()*+,./0-9:;<=>?A-Z_-].
+are restricted to "a-characters", i.e. the set
+@*
+[ !"%&'()*+,./0-9:;<=>?A-Z_-].
 These restrictions are lifted by the modes "nonvol" or "on", but not by "vol".
 @*
 Mode "off" enforces the rules for both mentioned groups of fields.

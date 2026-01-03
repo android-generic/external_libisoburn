@@ -861,9 +861,9 @@ when written to the Primary Volume Descriptor.
      restricted to [0-9A-Z_.;] ("d-characters") plus at most one '.'
      and at most one ';' which must not come before the dot.
      The fields Publisher Id, Application Id, System Id, and Data
-     Preparer Id are restricted to "a-characters", i.e.  the set [
-     !"%&'()*+,./0-9:;<=>?A-Z_-].  These restrictions are lifted by the
-     modes "nonvol" or "on", but not by "vol".
+     Preparer Id are restricted to "a-characters", i.e.  the set
+     [ !"%&'()*+,./0-9:;<=>?A-Z_-].  These restrictions are lifted by
+     the modes "nonvol" or "on", but not by "vol".
      Mode "off" enforces the rules for both mentioned groups of fields.
      Enforcement with "off", "vol", or "nonvol" is done by mapping the
      letters [a-z] to [A-Z] and other disallowed characters to '_'.
