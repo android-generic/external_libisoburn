@@ -48,7 +48,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH MERGE_DEBIAN_ISOS 1 "Version 1.5.7, Jun 07, 2023"
+@c man .TH MERGE_DEBIAN_ISOS 1 "Version 1.5.7, Jan 03, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -157,7 +157,7 @@ its path contains no "/" then it gets created and finally removed.
 The script depends on the following programs:
 @*
   awk, basename, cat, chmod, cp, date, dirname, expr, fgrep, grep,
-  gunzip, gzip, head, ls, md5sum, mkdir, mount, mv, rm, rmdir,
+  gunzip, gzip, head, ls, md5sum, mkdir, mount, mv, od, rm, rmdir,
   sed, sh, sha256sum, sort, stat, sudo, umount, uniq, xorriso
 @*
 With device writing involving helper script xorriso-dd-target:

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright 2022-2023 Thomas Schmitt <scdbackup@gmx.net> , libburnia project.
+# Copyright 2022-2026 Thomas Schmitt <scdbackup@gmx.net> , libburnia project.
 # Provided under BSD license: Use, modify, and distribute as you like.
 
 # This obtrusive setting shall make the script safe against exotic locales.

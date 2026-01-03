@@ -70,8 +70,8 @@ directory in the mount_template path does not exist and its path
 contains no "/" then it gets created and finally removed.  The script
 depends on the following programs:
 awk, basename, cat, chmod, cp, date, dirname, expr, fgrep, grep, gunzip,
-gzip, head, ls, md5sum, mkdir, mount, mv, rm, rmdir, sed, sh, sha256sum,
-sort, stat, sudo, umount, uniq, xorriso
+gzip, head, ls, md5sum, mkdir, mount, mv, od, rm, rmdir, sed, sh,
+sha256sum, sort, stat, sudo, umount, uniq, xorriso
 With device writing involving helper script xorriso-dd-target:
 dd, Linux kernel, lsblk, sleep, tr, uname, wc, whoami, xorriso-dd-target
 
@@ -341,19 +341,19 @@ File: merge_debian_isos.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 Tag Table:
 Node: Top417
 Node: Overview1014
-Node: Options3381
-Node: Examples3771
-Node: ExPlain4196
-Node: ExXorriso4870
-Node: ExOptical5664
-Node: ExDdTarget6448
-Node: ExStdio7971
-Node: Files8883
-Node: Environ9039
-Node: Seealso10104
-Node: Bugreport10253
-Node: Legal10838
-Node: CommandIdx11666
-Node: ConceptIdx11813
+Node: Options3385
+Node: Examples3775
+Node: ExPlain4200
+Node: ExXorriso4874
+Node: ExOptical5668
+Node: ExDdTarget6452
+Node: ExStdio7975
+Node: Files8887
+Node: Environ9043
+Node: Seealso10108
+Node: Bugreport10257
+Node: Legal10842
+Node: CommandIdx11670
+Node: ConceptIdx11817
 
 End Tag Table
