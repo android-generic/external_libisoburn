@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Dec 23, 2025"
+@c man .TH XORRISO 1 "Version 1.5.7, Feb 05, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -69,7 +69,7 @@
 xorriso - creates, loads, manipulates and writes ISO 9660 filesystem images
 with Rock Ridge extensions.
 
-Copyright @copyright{} 2007 - 2025 Thomas Schmitt
+Copyright @copyright{} 2007 - 2026 Thomas Schmitt
 
 @quotation
 Permission is granted to distribute this text freely.
@@ -3488,7 +3488,8 @@ On BD-RE it will not choose format 0x31, which offers no Defect Management.
 @*
 "without_spare" selects the largest format out of the descriptor list
 which provides no Spare Area for Defect Management. On BD-RE this
-will be format 0x31.
+will be format 0x31. BD-R will not be formatted by this mode. DVD-RAM and
+other media will be formatted to the largest offered size.
 @*
 The formatting action has no effect on media if -dummy is activated.
 @*
@@ -8479,7 +8480,7 @@ Thomas Schmitt <scdbackup@@gmx.net>
 for libburnia-project.org
 @c man .SH COPYRIGHT
 @section Copyright
-Copyright (c) 2007 - 2025 Thomas Schmitt
+Copyright (c) 2007 - 2026 Thomas Schmitt
 @*
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of @command{xorriso}.

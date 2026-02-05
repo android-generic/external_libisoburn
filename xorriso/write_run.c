@@ -2056,7 +2056,7 @@ int Xorriso_format_media(struct XorrisO *xorriso, off_t in_size, int flag)
      mode_flag|= (1<<6);
 
  } else if(current_profile == 0x12) { /* DVD+RAM */
-   if(!(flag & 2))
+   if(!(flag & (2 | 32)))
      mode_flag= 6; /* format to default payload size */
    if(flag&1)
      mode_flag|= (1<<6);
@@ -2085,6 +2085,14 @@ int Xorriso_format_media(struct XorrisO *xorriso, off_t in_size, int flag)
    }
 
  } else if(current_profile == 0x41) { /* BD-R SRM */
+   if(flag & 32) {
+     /* (libburn would refuse too, if not bit5 of mode_flag would get cleared
+         below. So bail out here and be safe.) */
+     sprintf(xorriso->info_text,
+         "Detected BD-R. Thus omitting format run with mode 'without_spare'.");
+     Xorriso_msgs_submit(xorriso, 0, xorriso->info_text, 0, "NOTE", 0);
+     return(2);
+   }
    if(!(flag & 2))
      mode_flag= 6; /* format to default payload size */
    if(flag&1)
