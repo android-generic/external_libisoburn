@@ -87,7 +87,7 @@ AC_PROG_INSTALL
 dnl GNU libtool checks stdint.h inttypes.h stdlib.h by default/unconditionally, dnl but slibtool does not. So accept the ugly double check and -DHAVE_*_H 
 dnl arguments with GNU libtool.
 dnl select.h seems to be ubiquitous, but was not used in libisoburn before 2025
-AC_CHECK_HEADERS(stdint.h inttypes.h stdlib.h sys/select.h)
+AC_CHECK_HEADERS(stdint.h inttypes.h stdlib.h sys/select.h poll.h)
 
 AC_CHECK_MEMBER([struct tm.tm_gmtoff],
 	[AC_DEFINE(HAVE_TM_GMTOFF, 1,
