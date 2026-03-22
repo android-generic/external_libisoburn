@@ -2,7 +2,7 @@
 /* Command line oriented batch and dialog tool which creates, loads,
    manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2026 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -453,6 +453,12 @@ struct XorrisO { /* the global context of xorriso */
 
  int ban_stdio_write;
  int do_dummy;
+ int perform_opc;    /* 0= no explicit OPC
+                        1= OPC as of growisofs tradition:
+                           Only with DVD-R[W],
+                           only if burn_drive.num_opc_tables is 0
+                        2= unconditional OPC on all media types
+                     */
  int do_close;
  int auto_close;     /* Whether to let do_close depend on media state */
 

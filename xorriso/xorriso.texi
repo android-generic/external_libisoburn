@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.7, Feb 05, 2026"
+@c man .TH XORRISO 1 "Version 1.5.7, Mar 20, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1081,6 +1081,8 @@ Example speeds:
  706k = 706kB/s = 4c = 4xCD
 @*
  5540k = 5540kB/s = 4d = 4xDVD
+@*
+ 17983k = 17983kB/s ~= 4b = 4xBD
 @*
 If there is no hint about the speed unit attached, then the
 medium in the -indev will decide. Default unit is CD = 176.4k.
@@ -4250,6 +4252,8 @@ Example speeds:
 @*
  5540k = 5540kB/s = 4d = 4xDVD
 @*
+ 8992k = 8992kB/s ~= 2b = 2xBD
+@*
 If there is no hint about the speed unit attached, then the
 medium in the -outdev will decide. Default unit is CD = 176.4k.
 @*
@@ -4432,6 +4436,25 @@ after the image end. This is -padding mode "appended".
 Emulation command -as "mkisofs" and command -jigdo cause padding to be
 written as part of the image.
 The same effect is achieved by -padding mode "included".
+@c man .TP
+@item -perform_opc "on"|"off"|"as_growisofs"
+@kindex -perform_opc   controls explicit OPC
+@cindex Write, explicit OPC, -perform_opc
+Control whether to explicitly order the drive to perform Optimum Power
+Calibration (OPC) before writing begins. Many drives do their own power
+calibration even without such order.
+@*
+Mode "off" leaves OPC to the discretion of the drive. This is the default.
+@*
+Mode "on" orders the drive to do OPC on any medium.
+@*
+Mode "as_growisofs" orders the drive to do OPC only with DVD-R and
+unformatted DVD-RW and only if the drive offers no OPC table entries.
+This is what growisofs does by default.
+@*
+Modes "on" and "as_growisofs" may or may not be beneficial. Use them only
+if you suspect burn failures have happened because of poor compatibility
+between drive and medium.
 @end table
 @c man .TP
 @c man .B Bootable ISO images:

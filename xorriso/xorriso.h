@@ -2,7 +2,7 @@
 /* xorriso - libisoburn higher level API which creates, loads, manipulates
              and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2024 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2026 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -1958,6 +1958,10 @@ int Xorriso_option_path_list(struct XorrisO *xorriso, char *adr, int flag);
 /* Command -pathspecs */
 /* @since 0.1.0 */
 int Xorriso_option_pathspecs(struct XorrisO *xorriso, char *mode, int flag);
+
+/* Command -perform_opc */
+/* @since 1.5.8 */
+int Xorriso_option_perform_opc(struct XorrisO *xorriso, char *mode, int flag);
 
 /* Command -pkt_output */
 /* Note: If output is redirected by Xorriso_push_outlists() then mode "on"

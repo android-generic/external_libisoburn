@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2026 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -2518,6 +2518,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Set the burn speed. Default is \"max\" = maximum speed.",
 "  -stream_recording \"on\"|\"off\"",
 "                 Try to circumvent slow checkread on DVD-RAM, BD-RE, BD-R.",
+"  -perform_opc \"on\"|\"off\"|\"as_growisofs\"",
+"                 Explicitly ask drive for Optimum Power Calibration.",
 "  -modesty_on_drive [\"on\"|\"off\"|min_percent_number]",
 "                    [:\"min_percent=\"number][:\"max_percent=\"number]",
 "                    [:\"min_usec=\"number][:\"max_usec\"=number]",

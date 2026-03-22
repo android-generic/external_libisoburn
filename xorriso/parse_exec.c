@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2026 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -597,7 +597,7 @@ int Xorriso_count_args(struct XorrisO *xorriso, int argc, char **argv,
     "mark","md5","mount_opts","modesty_on_drive",
     "not_leaf","not_list","not_mgt",
     "options_from_file","osirrox","outdev","out_charset","overwrite",
-    "pacifier","padding","path_list","pathspecs","pkt_output",
+    "pacifier","padding","path_list","pathspecs","perform_opc","pkt_output",
     "preparer_id","print","print_info","print_mark","prompt",
     "prog","prog_help","projid","publisher",
     "quoted_not_list","quoted_path_list",
@@ -819,7 +819,7 @@ int Xorriso_cmd_sorting_rank(struct XorrisO *xorriso,
    "uid", "gid", "zisofs", "speed", "stream_recording", "dvd_obs",
    "modesty_on_drive", "use_immed_bit",
    "stdio_sync", "dummy", "fs", "close", "padding", "write_type",
-   "grow_blindly", "pacifier", "scdbackup_tag",
+   "grow_blindly", "pacifier", "scdbackup_tag", "perform_opc",
 
    "* Bootable ISO images:",
    "boot_image", "append_partition",
@@ -1731,6 +1731,10 @@ next_command:;
  } else if(strcmp(cmd,"pathspecs")==0) {
    (*idx)++;
    ret= Xorriso_option_pathspecs(xorriso, arg1, 0);
+
+ } else if(strcmp(cmd,"perform_opc")==0) {
+   (*idx)++;
+   ret=  Xorriso_option_perform_opc(xorriso, arg1, 0);
 
  } else if(strcmp(cmd,"pkt_output")==0) {
    (*idx)++;
