@@ -86,6 +86,8 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
   -rr-time-y1900
 * New command -volid_for and -as mkisofs option -volid_for. (Closes: #1122201)
 * New -compliance rule relaxed_pvd_atts= and mkisofs option -relaxed_pvd_atts
+* New command -perform_opc
+* New -as cdrecord options --perform_opc and --perform_opc_growisofs
 
 GNU xorriso-1.5.6.pl02.tar.gz  Wed Jun 14 2023
 ===============================================================================

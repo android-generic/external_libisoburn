@@ -21853,7 +21853,7 @@ xorriso/xorriso.info
 xorriso/xorriso.1
 Bug fix: -compliance "default" did not reset "no_emul_toc" and some other rules
 
-18 Dec 2025  []
+18 Dec 2025  [144741b]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -21872,6 +21872,84 @@ Updated change log and web page
 * New isoburn_igopt_set_relaxed() relaxations isoburn_igopt_relaxed_vol_atts
   and isoburn_igopt_relaxed_nonvol_atts
 * New -compliance rule relaxed_pvd_atts= and mkisofs option -relaxed_pvd_atts
+
+
+18 Dec 2025  [e11ede5]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Corrected typos in man xorriso about relax_pvd_atts <-> relaxed_pvd_atts
+
+03 Jan 2026  [938cad4]
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.info
+xorriso/xorrisofs.1
+Added line breaks in man pages to ensure proper rendering of a-character set
+
+03 Jan 2026  [6a3d3f1]
+test/merge_debian_isos
+test/merge_debian_isos.sig
+Added rejection of ISO image file as second argument (mount_template)
+
+03 Jan 2026  [39ad930]
+test/merge_debian_isos
+test/merge_debian_isos.sig
+test/merge_debian_isos.texi
+test/merge_debian_isos.info
+test/merge_debian_isos.1
+Corrected program list in man page and copyright date in merge_debian_isos
+
+2026.02.05.112945  [7933c82]
+xorriso/write_run.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+Bug fix: -format mode "without_spare" formatted BD-R and DVD-RAM to default size
+
+2026.02.20.154233  [80889d1]
+xorriso/configure_ac.txt
+Testing for poll.h to help libburn/sg-linux.c silence musl warnings
+
+2026.03.22.083930  [b0b7abb]
+xorriso/xorriso.h
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/parse_exec.c
+xorriso/opts_d_h.c
+xorriso/opts_p_z.c
+xorriso/write_run.c
+xorriso/text_io.c
+xorriso/xorriso.texi
+xorriso/xorriso.info
+xorriso/xorriso.1
+libisoburn/libisoburn.ver
+New command -perform_opc
+
+2026.03.22.084330  [dabfc14]
+xorriso/emulators.c
+xorriso/xorrecord.texi
+xorriso/xorrecord.info
+xorriso/xorrecord.1
+New -as cdrecord options --perform_opc and --perform_opc_growisofs
+
+22 Mar 2026  []
+ChangeLog
+xorriso/xorriso_eng.html
+xorriso/changelog.txt
+Updated change log and web page
+
+------------------------------------ cycle  - xorriso-1.5.7 - 2026.03.22.084330
+* Bug fix: -format mode "without_spare" formatted BD-R and DVD-RAM to
+           default size
+* New command -perform_opc
+* New -as cdrecord options --perform_opc and --perform_opc_growisofs
+
+
+
+>>> Evaluate post/cdrskin/C60206_libisoburn-diff.txt
 
 
 >>> ??? Why do isofs.di attributes get recorded when -disk_dev_ino is off
