@@ -1,7 +1,7 @@
 
 /* xorriso - creates, loads, manipulates and burns ISO 9660 filesystem images.
 
-   Copyright 2007-2025 Thomas Schmitt, <scdbackup@gmx.net>
+   Copyright 2007-2026 Thomas Schmitt, <scdbackup@gmx.net>
 
    Provided under GPL version 2 or later.
 
@@ -80,6 +80,8 @@ int Xorriso_cdrskin_help(struct XorrisO *xorriso, int flag)
 "\t-isosize\tUse iso9660 file system size for next data track",
 "\t-pad\t\tpadsize=30k",
 "\t-nopad\t\tDo not pad",
+"\t--perform_opc\tperform Optimum Power Calibration",
+"\t--perform_opc_growisofs\tperform OPC only on DVD-R[W]",
 "\tminbuf=\t\tKeep drive buffer hungry",
 "\t-immed\t\tEquivalent to minbuf=75",
 "\tmodesty_on_drive=\tLike minbuf=, but with more parameters",
@@ -331,6 +333,10 @@ no_volunteer:;
    } else if(strcmp(argv[i], "--multi_if_possible") == 0) {
      do_multi= 1;
      do_auto_close= 1;
+   } else if(strcmp(argv[i], "--perform_opc") == 0) {
+     xorriso->perform_opc= 2;
+   } else if(strcmp(argv[i], "--perform_opc_growisofs") == 0) {
+     xorriso->perform_opc= 1;
    } else if(strcmp(argpt, "-nopad")==0) {
      xorriso->padding= 0;
    } else if(strcmp(argv[i], "--no_rc")==0) { /* intentional: argv[i] */
@@ -452,7 +458,7 @@ no_volunteer:;
  /* Perform actions */
  Xorriso_option_report_about(xorriso, "NOTE", 0);
  if(do_version) {
-   sprintf(xorriso->result_line, "Cdrecord 2.01-Emulation Copyright (C) 2019 see libburnia-project.org xorriso\n");
+   sprintf(xorriso->result_line, "Cdrecord 2.01-Emulation Copyright (C) 2026 see libburnia-project.org xorriso\n");
    Xorriso_result(xorriso, 1);
    Xorriso_option_version(xorriso, 0);
  }
@@ -1697,7 +1703,7 @@ int Xorriso_genisofs(struct XorrisO *xorriso, char *whom,
  continue;
    if(strcmp(argpt, "-version")==0) {
      sprintf(xorriso->result_line,
-"mkisofs 2.01-Emulation Copyright (C) 2024 see libburnia-project.org xorriso\n"
+"mkisofs 2.01-Emulation Copyright (C) 2026 see libburnia-project.org xorriso\n"
             );
      fd= xorriso->dev_fd_1;
      if(fd<0)

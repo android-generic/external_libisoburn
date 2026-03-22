@@ -588,6 +588,21 @@ dvd_obs="default"|"32k"|"64k"
      and that no stream_recording is requested.
      This is a new feature introduced with version 1.5.6.  It might
      become default in later versions.
+-perform_opc
+     Order the drive to perform Optimum Power Calibration (OPC) before
+     writing begins.  Many drives do their own power calibration even
+     without explicit order.
+     This option may or may not be beneficial.  Use it only if you
+     suspect burn failures have happened because of poor compatibility
+     between drive and medium.
+-perform_opc_growisofs
+     Order the drive to perform Optimum Power Calibration before writing
+     begins, but only with DVD-R and unformatted DVD-RW and only if the
+     drive offers no OPC table entries.  This is what growisofs does by
+     default.
+     This option may or may not be beneficial.  Use it only if you
+     suspect burn failures have happened because of poor compatibility
+     between drive and medium.
 modesty_on_drive=parameter[:parameters]
      Control whether the drive buffer shall be kept from getting
      completely filled.  Parameter "on" (or "1") keeps the program from
@@ -599,9 +614,10 @@ modesty_on_drive=parameter[:parameters]
      thus help with achieving better input bandwidth if disk and burner
      are not on independent controllers (like hda and hdb).  It may also
      help with simultaneous burns on different burners with Linux
-     kernels like 3.16, if one has reason not to fix the problem by
-     drive_scsi_dev_family="sg".  On the other hand it increases the
-     risk of buffer underflow and thus reduced write speed.
+     kernels between 2.6 and 5.5, if one has reason not to fix the
+     problem by drive_scsi_dev_family="sg".  On the other hand it
+     increases the risk of buffer underflow and thus reduced write
+     speed.
      Some burners are not suitable because they report buffer fill with
      granularity too coarse in size or time, or expect their buffer to
      be filled to the top before they go to full speed.
@@ -894,7 +910,7 @@ for libburnia-project.org
 10.2 Copyright
 ==============
 
-Copyright (c) 2011 - 2025 Thomas Schmitt
+Copyright (c) 2011 - 2026 Thomas Schmitt
 Permission is granted to distribute this text freely.  It shall only be
 modified in sync with the technical properties of xorriso.  If you make
 use of the license to derive modified versions of xorriso then you are
@@ -929,6 +945,9 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
                                                               (line  58)
 * --no_rc do not execute xorriso startup files: NonCdrecord.  (line   8)
 * --obs_pad write transaction end padding: NonCdrecord.       (line  82)
+* --perform_opc enable explicit OPC:     NonCdrecord.         (line  99)
+* --perform_opc_growisofs enable OPC only on DVD-R[W]: NonCdrecord.
+                                                              (line 106)
 * -atip inquire medium state:            Inquire.             (line  14)
 * -checkdrive inquire drive CD capabilities: Inquire.         (line  11)
 * -dao explicitly set write type SAO/DAO: SetBurn.            (line 172)
@@ -940,7 +959,7 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * -inq inquire drive identifiers:        Inquire.             (line   8)
 * -isosize obtain track size from ISO 9660 superblock: SetBurn.
                                                               (line 137)
-* -modesty_on_drive keep drive buffer hungry: NonCdrecord.    (line  99)
+* -modesty_on_drive keep drive buffer hungry: NonCdrecord.    (line 114)
 * -msinfo retrieve multi-session info:   Inquire.             (line  43)
 * -multi keep media appendable after burn run: SetBurn.       (line  89)
 * -nopad disable adding of bytes to end of track: SetBurn.    (line 151)
@@ -962,13 +981,13 @@ File: xorrecord.info,  Node: CommandIdx,  Next: ConceptIdx,  Prev: Legal,  Up: T
 * minbuf= keep drive buffer hungry:      SetBurn.             (line 205)
 * padsize= add bytes to end of track:    SetBurn.             (line 144)
 * speed= set write speed:                SetBurn.             (line 189)
-* stdio_sync= control stdio buffer:      NonCdrecord.         (line 151)
+* stdio_sync= control stdio buffer:      NonCdrecord.         (line 167)
 * stream_recording= try to get full speed on DVD-RAM, BD: NonCdrecord.
                                                               (line  65)
 * tsize= set a fixed track size:         SetBurn.             (line 126)
-* use_immed_bit= control use of Immed bit: NonCdrecord.       (line 136)
+* use_immed_bit= control use of Immed bit: NonCdrecord.       (line 152)
 * write_start_address= set block address for write start: NonCdrecord.
-                                                              (line 145)
+                                                              (line 161)
 
 
 File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
@@ -980,7 +999,7 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Menu:
 
 * Accessing drive, wait for stdin, -waiti: SetBurn.           (line 113)
-* Blank, format, Immed bit, use_immed_bit=: NonCdrecord.      (line 136)
+* Blank, format, Immed bit, use_immed_bit=: NonCdrecord.      (line 152)
 * Bugs, reporting:                       Bugreport.           (line   6)
 * Data track, announce, -data:           SetBurn.             (line 157)
 * Defect management, control, stream_recording=: NonCdrecord. (line  65)
@@ -988,7 +1007,7 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Drive, get list of, --devices:         DriveAddr.           (line   8)
 * Drive, inquire CD capabilities, -checkdrive: Inquire.       (line  11)
 * Drive, inquire identifiers, -inq:      Inquire.             (line   8)
-* Drive, Linux device type, drive_scsi_dev_family: NonCdrecord.
+* Drive, Linux device type, drive_scsi_dev_family=: NonCdrecord.
                                                               (line  20)
 * Drive, use even if busy, --drive_not_exclusive: NonCdrecord.
                                                               (line  12)
@@ -1023,9 +1042,9 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Track size, obtain from ISO 9660, -isosize: SetBurn.        (line 137)
 * Track size, set fixed, tsize=:         SetBurn.             (line 126)
 * Track, _definiton:                     Standards.           (line  13)
-* Transaction end padding, BD-R, -bdr_obs_exempt: NonCdrecord.
+* Transaction end padding, BD-R, --bdr_obs_exempt: NonCdrecord.
                                                               (line  93)
-* Transaction end padding, enforce, -obs_pad: NonCdrecord.    (line  82)
+* Transaction end padding, enforce, --obs_pad: NonCdrecord.   (line  82)
 * Transaction size, set, dvd_obs=:       NonCdrecord.         (line  75)
 * Tray, eject, -eject:                   SetBurn.             (line 214)
 * Verbosity, increase, -v:               Verbose.             (line  16)
@@ -1033,14 +1052,17 @@ File: xorrecord.info,  Node: ConceptIdx,  Prev: CommandIdx,  Up: Top
 * Version, report, -version:             Verbose.             (line   8)
 * Write simulation , control, -dummy:    SetBurn.             (line 106)
 * Write start address, set, write_start_address=: NonCdrecord.
-                                                              (line 145)
+                                                              (line 161)
 * Write type, SAO/DAO, -dao:             SetBurn.             (line 172)
 * Write type, SAO/DAO, -sao:             SetBurn.             (line 168)
 * Write type, TAO, -tao:                 SetBurn.             (line 162)
-* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line 151)
+* Write, buffer syncing, stdio_sync=:    NonCdrecord.         (line 167)
 * Write, drive buffer, -immed:           SetBurn.             (line 208)
 * Write, drive buffer, minbuf=:          SetBurn.             (line 205)
-* Write, drive buffer, modesty_on_drive=: NonCdrecord.        (line  99)
+* Write, drive buffer, modesty_on_drive=: NonCdrecord.        (line 114)
+* Write, explicit OPC, --perform_opc:    NonCdrecord.         (line  99)
+* Write, OPC on DVD-R[W], --perform_opc_growisofs: NonCdrecord.
+                                                              (line 106)
 * xorriso, mkisofs emulation:            Xorriso.             (line   6)
 * xorriso, options:                      Options.             (line   6)
 
@@ -1058,21 +1080,21 @@ Node: Inquire7618
 Node: SetBurn10487
 Node: Verbose21111
 Node: NonCdrecord22661
-Node: Examples31526
-Node: ExDevices32187
-Node: ExMedium32405
-Node: ExBlank32668
-Node: ExFormat32889
-Node: ExDeformat33407
-Node: ExIsoSingle33674
-Node: ExIsoMulti33958
-Node: ExIsoFly35702
-Node: ExAfio36894
-Node: Files37892
-Node: Seealso38448
-Node: Bugreport38811
-Node: Legal39402
-Node: CommandIdx40331
-Node: ConceptIdx44103
+Node: Examples32316
+Node: ExDevices32977
+Node: ExMedium33195
+Node: ExBlank33458
+Node: ExFormat33679
+Node: ExDeformat34197
+Node: ExIsoSingle34464
+Node: ExIsoMulti34748
+Node: ExIsoFly36492
+Node: ExAfio37684
+Node: Files38682
+Node: Seealso39238
+Node: Bugreport39601
+Node: Legal40192
+Node: CommandIdx41121
+Node: ConceptIdx45107
 
 End Tag Table

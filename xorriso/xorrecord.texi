@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRECORD 1 "Version 1.5.7, Apr 24, 2025"
+@c man .TH XORRECORD 1 "Version 1.5.7, Mar 20, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -750,7 +750,7 @@ while a xorrecord burn run is going on.
 @c man .TP
 @item drive_scsi_dev_family=sr|scd|sg|default
 @kindex drive_scsi_dev_family=   Linux device type to be used
-@cindex Drive, Linux device type, drive_scsi_dev_family
+@cindex Drive, Linux device type, drive_scsi_dev_family=
 GNU/Linux specific:
 @*
 By default, xorrecord tries to map Linux drive addresses to /dev/sr* before
@@ -832,7 +832,7 @@ time options.
 @c man .TP
 @item --obs_pad
 @kindex --obs_pad   write transaction end padding
-@cindex Transaction end padding, enforce, --obs_pad
+@cindex Transaction end padding, enforce, @minus{}@minus{}obs_pad
 Pad the data of the last write operation of a DVD-R[W] DAO session, or BD-R
 session, or stdio: pseudo-drive session up to the full size of an output chunk.
 This padding has to be applied automatically to the other DVD and BD media
@@ -848,13 +848,32 @@ This option may also get enabled at compile time of libburn.
 @c man .TP
 @item --bdr_obs_exempt
 @kindex --bdr_obs_exempt   write transaction end padding
-@cindex Transaction end padding, BD-R, --bdr_obs_exempt
+@cindex Transaction end padding, BD-R, @minus{}@minus{}bdr_obs_exempt
 Exempt BD-R media from automatic unconditional transaction end padding,
 provided that this padding is not requested by --obs_pad and that
 no stream_recording is requested.
 @*
 This is a new feature introduced with version 1.5.6. It might become default
 in later versions.
+@c man .TP
+@item --perform_opc
+@kindex --perform_opc   enable explicit OPC
+@cindex Write, explicit OPC, @minus{}@minus{}perform_opc
+Order the drive to perform Optimum Power Calibration (OPC) before writing
+begins. Many drives do their own power calibration even without explicit order.
+@*
+This option may or may not be beneficial. Use it only if you suspect burn
+failures have happened because of poor compatibility between drive and medium.
+@c man .TP
+@item --perform_opc_growisofs
+@kindex --perform_opc_growisofs   enable OPC only on DVD-R[W]
+@cindex Write, OPC on DVD-R[W], @minus{}@minus{}perform_opc_growisofs
+Order the drive to perform Optimum Power Calibration before writing begins,
+but only with DVD-R and unformatted DVD-RW and only if the drive offers no OPC
+table entries. This is what growisofs does by default.
+@*
+This option may or may not be beneficial. Use it only if you suspect burn
+failures have happened because of poor compatibility between drive and medium.
 @c man .TP
 @item modesty_on_drive=parameter[:parameters]
 @kindex -modesty_on_drive   keep drive buffer hungry
@@ -868,9 +887,9 @@ reaches a given low percentage value.
 This can ease the load on operating system and drive controller and thus help
 with achieving better input bandwidth if disk and burner are not on independent
 controllers (like hda and hdb). It may also help with simultaneous burns on
-different burners with Linux kernels like 3.16, if one has reason not to fix
-the problem by drive_scsi_dev_family="sg". On the other hand it increases
-the risk of buffer underflow and thus reduced write speed.
+different burners with Linux kernels between 2.6 and 5.5, if one has reason
+not to fix the problem by drive_scsi_dev_family="sg". On the other hand it
+increases the risk of buffer underflow and thus reduced write speed.
 @*
 Some burners are not suitable because they
 report buffer fill with granularity too coarse in size or time,
@@ -1223,7 +1242,7 @@ Thomas Schmitt <scdbackup@@gmx.net>
 for libburnia-project.org
 @c man .SH COPYRIGHT
 @section Copyright
-Copyright (c) 2011 - 2025 Thomas Schmitt
+Copyright (c) 2011 - 2026 Thomas Schmitt
 @*
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make use

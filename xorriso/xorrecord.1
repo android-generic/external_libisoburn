@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRECORD 1 "Version 1.5.7, Apr 24, 2025"
+.TH XORRECORD 1 "Version 1.5.7, Mar 20, 2026"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -634,6 +634,21 @@ no stream_recording is requested.
 This is a new feature introduced with version 1.5.6. It might become default
 in later versions.
 .TP
+\fB\--perform_opc\fR
+Order the drive to perform Optimum Power Calibration (OPC) before writing
+begins. Many drives do their own power calibration even without explicit order.
+.br
+This option may or may not be beneficial. Use it only if you suspect burn
+failures have happened because of poor compatibility between drive and medium.
+.TP
+\fB\--perform_opc_growisofs\fR
+Order the drive to perform Optimum Power Calibration before writing begins,
+but only with DVD\-R and unformatted DVD\-RW and only if the drive offers no OPC
+table entries. This is what growisofs does by default.
+.br
+This option may or may not be beneficial. Use it only if you suspect burn
+failures have happened because of poor compatibility between drive and medium.
+.TP
 \fBmodesty_on_drive=parameter[:parameters]\fR
 Control whether the drive buffer shall be kept from getting completely filled.
 Parameter "on" (or "1") keeps the program from trying to write to the burner
@@ -644,9 +659,9 @@ reaches a given low percentage value.
 This can ease the load on operating system and drive controller and thus help
 with achieving better input bandwidth if disk and burner are not on independent
 controllers (like hda and hdb). It may also help with simultaneous burns on
-different burners with Linux kernels like 3.16, if one has reason not to fix
-the problem by drive_scsi_dev_family="sg". On the other hand it increases
-the risk of buffer underflow and thus reduced write speed.
+different burners with Linux kernels between 2.6 and 5.5, if one has reason
+not to fix the problem by drive_scsi_dev_family="sg". On the other hand it
+increases the risk of buffer underflow and thus reduced write speed.
 .br
 Some burners are not suitable because they
 report buffer fill with granularity too coarse in size or time,
@@ -902,7 +917,7 @@ Thomas Schmitt <scdbackup@gmx.net>
 .br
 for libburnia\-project.org
 .SH COPYRIGHT
-Copyright (c) 2011 \- 2025 Thomas Schmitt
+Copyright (c) 2011 \- 2026 Thomas Schmitt
 .br
 Permission is granted to distribute this text freely. It shall only be
 modified in sync with the technical properties of xorriso. If you make use
