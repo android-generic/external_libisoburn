@@ -2145,7 +2145,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "  -system_id name",
 "                 Specifies the system id for the System Area. (32 chars)",
 "  -volume_date type timestring",
-"                 Specifies volume timestamps. [\"c\",\"m\",\"x\",\"f\",\"uuid\"]", 
+"                 Specifies volume timestamps. [\"c\",\"m\",\"x\",\"f\",\"uuid\"]",
 "  -copyright_file name",
 "                 Specifies the name of the Copyright File. (37 chars)",
 "  -biblio_file name",
@@ -2315,7 +2315,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Performs -map with each disk_path.",
 "  -update disk_path iso_rr_path",
 "                 Compare both file objects and do what is necessary to make",
-"                 iso_rr_path a matching copy of disk_path.", 
+"                 iso_rr_path a matching copy of disk_path.",
 "  -update_r disk_path iso_rr_path",
 "                 Like -update but affecting all files below directories.",
 "  -update_l disk_prefix iso_rr_prefix disk_path [***]",
@@ -2491,7 +2491,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                   level=0|...|9 , block_size=32k|64k|128k , by_magic=on|off",
 "                   version_2=off|as_needed|on , block_size_v2=32k|...|1024k",
 "                   max_bpt=1k...128g , max_bpt_f=1k...128g , bpt_target=num",
-"                   bpt_free_ratio=-1|[0.0...1.0] , susp_z2=off|on"
+"                   bpt_free_ratio=-1|[0.0...1.0] , susp_z2=off|on",
 "",
 "Write-to-media commands:",
 "  -rollback      Discard the manipulated ISO image and reload it.",
@@ -2621,7 +2621,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "           [:\"sparse=off\"|\"sparse=\"number]",
 "                 By default \"off\" the inverse operation of xorriso from ISO",
 "                 image to disk filesystem is disabled. \"on\" allows xorriso",
-"                 to create, overwrite, delete files in the disk filesystem.", 
+"                 to create, overwrite, delete files in the disk filesystem.",
 "                 \"banned\" is irrevocably \"off\". \"blocked\" can only be",
 "                 revoked by \"unblock\". (\"device_files\" is dangerous.)",
 "  -extract iso_rr_path disk_path",
@@ -2791,7 +2791,7 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "              Log disk paths of files involved in problem events.",
 "  -session_log path",
 "              Set path of a file where a log record gets appended after",
-"              each session. Form: timestamp start_lba size volume-id", 
+"              each session. Form: timestamp start_lba size volume-id",
 "  -scsi_log \"on\"|\"off\"",
 "              Enable or disable logging of SCSI commands to stderr.",
 "  # any text  Is ignored. In dialog mode the input line will be stored in",
@@ -2842,6 +2842,12 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
    
    if(strcmp(tpt,"@ENDE_OF_HELPTEXT_(HOPEFULLY_UNIQUELY_SILLY_TEXT)@")==0)
  break;
+   /* gcc-15 complains about up to 63519 bytes being sprintf'ed here.
+      But 0 errors are reported with
+        valgrind --leak-check=full xorriso/xorriso -help
+      Using snprintf(...,1024,...) does not help.
+      The whole helptext of xorriso 1.5.7 has only 44175 bytes.
+   */
    sprintf(xorriso->result_line,"%s\n",tpt);
    Xorriso_result(xorriso,0);
    if(xorriso->request_to_abort)
