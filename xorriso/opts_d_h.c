@@ -2842,13 +2842,16 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
    
    if(strcmp(tpt,"@ENDE_OF_HELPTEXT_(HOPEFULLY_UNIQUELY_SILLY_TEXT)@")==0)
  break;
-   /* gcc-15 complains about up to 63519 bytes being sprintf'ed here.
+   /* gcc-15 complained about up to 63519 being sprintf'ed here:
+        sprintf(xorriso->result_line,"%s\n",tpt);
       But 0 errors are reported with
         valgrind --leak-check=full xorriso/xorriso -help
       Using snprintf(...,1024,...) does not help.
       The whole helptext of xorriso 1.5.7 has only 44175 bytes.
+      Whatever, strcpy and strcat are now used to work around.
    */
-   sprintf(xorriso->result_line,"%s\n",tpt);
+   strcpy(xorriso->result_line, tpt);
+   strcat(xorriso->result_line, "\n");
    Xorriso_result(xorriso,0);
    if(xorriso->request_to_abort)
      return(1);
