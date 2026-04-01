@@ -201,7 +201,7 @@ libburnia git: libisoburn/frontend/xorriso-tcltk
 You will probably have to give it x-permission after download. Some browsers
 insist in adding &quot;.htm&quot; to the file name.
 <BR>
-Further you need xorriso >= 1.5.6, Tcl, Tk >= 8.4,
+Further you need xorriso >= 1.5.8, Tcl, Tk >= 8.4,
 Tcl/Tk package &quot;BWidget&quot;.
 </P>
 
@@ -507,23 +507,23 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-1.5.6.pl02.tar.gz">xorriso-1.5.6.pl02.tar.gz</A>
-(2780 KiB).
+<DD><A HREF="xorriso-1.5.8.tar.gz">xorriso-1.5.8.tar.gz</A>
+(2925 KiB).
 </DD>
-<DD>(Released 14 Jun 2023)</DD>
-<DD><A HREF="xorriso-1.5.6.pl02.tar.gz.sig">xorriso-1.5.6.pl02.tar.gz.sig</A></DD>
+<DD>(Released 02 Apr 2026)</DD>
+<DD><A HREF="xorriso-1.5.8.tar.gz.sig">xorriso-1.5.8.tar.gz.sig</A></DD>
 <DD>
 (detached GPG signature for verification by either
 <BR>
 <KBD>wget https://ftp.gnu.org/gnu/gnu-keyring.gpg</KBD>
 <BR>
-<KBD>gpg --with-fingerprint --keyring ./gnu-keyring.gpg --verify xorriso-1.5.6.pl02.tar.gz.sig</KBD>
+<KBD>gpg --with-fingerprint --keyring ./gnu-keyring.gpg --verify xorriso-1.5.8.tar.gz.sig</KBD>
 <BR>
 or
 <BR>
 <KBD>gpg --keyserver keyserver.ubuntu.com --recv-keys ABC0A854</KBD>
 <BR>
-<KBD>gpg --with-fingerprint --verify xorriso-1.5.6.pl02.tar.gz.sig</KBD>
+<KBD>gpg --with-fingerprint --verify xorriso-1.5.8.tar.gz.sig</KBD>
 <BR>
 Both should confirm
 <BR>
@@ -538,7 +538,7 @@ Primary key fingerprint: 44BC 9FD0 D688 EB00 7C4D  D029 E9CB DFC0 ABC0 A854
 <DD>
 Also on <A HREF="http://www.gnu.org/prep/ftp.html">
 mirrors of ftp://ftp.gnu.org/gnu/ </A>
-as xorriso/xorriso-1.5.6.pl02.tar.gz
+as xorriso/xorriso-1.5.8.tar.gz
 </DD>
 </DL>
 </DD>
@@ -573,158 +573,7 @@ describes the cdrecord emulation</DD>
 <HR>
 
 <P>
-Bug fixes towards previous stable version xorriso-1.5.4.pl02:
-<UL>
-<LI>
-False -status failure with -boot_image --interval:appended_partition
-</LI>
-<LI>
--no_rc prevented pre-scanning of arguments for stdio output and others.
-</LI>
-<LI>
--not_leaf and -not_paths were not applied to -extract and alike
-</LI>
-<LI>
--report_system_area cmd misperceived -part_like_isohybrid with
--isohybrid-gpt-basdat
-</LI>
-<LI>
--report_system_area cmd misperceived combination of isohybrid and
-appended partition in GPT
-</LI>
-<LI>
--as mkisofs option -part_like_isohybrid did not cause a MBR
-partition table if the partitions are data files in the ISO
-rather than appended
-</LI>
-<LI>
-Split file directories (-split_size) were created with wrong permissions
-<LI>
-libisofs did not mark clones of imported files as imported.
-This could cause that original and clone occupy data storage
-in the newly written session. Thanks to Ivan Shmakov.
-</LI>
-<LI>
-Partition offset was preserved from -indev rather than from -outdev
-</LI>
-<LI>
-libisofs could misrepresent Rock Ridge information if many symbolic links
-or AAIP data were recorded in a directory
-</LI>
-<LI>
-Data files named /boot.catalog or ./boot.cat could be left out of
-the emerging ISO if the boot catalog was set to be hidden
-</LI>
-<LI>
--toc reported wrong track LBA with overwritable media with
-unrecognized content (pseudo-closed)
-</LI>
-<LI>
--find test -has_xattr matched "isofs." attributes in -xattr mode "any"
-</LI>
-<!--
-<LI>- none -</LI>
--->
-</UL>
-</P>
-
-<P>
-Bug fixes towards deprecated version xorriso-1.5.6:
-<UL>
-<LI>
-On non-GNU/Linux systems ssize_t was not defined in libisofs file
-rockridge.h . Report and fix proposal by Rui Chen.
-</LI>
-</UL>
-</P>
-
-<P>
-Enhancements towards previous stable version xorriso-1.5.4.pl02:
-<UL>
-<LI>
-New -boot_image settings gpt_iso_bootable= and gpt_iso_not_ro=
-</LI>
-<LI>
-New -as mkisofs options --gpt-iso-bootable and --gpt-iso-not-ro
-</LI>
-<LI>
-New -as cdrecord option --obs_pad. Automatic no_emul_toc with -as cdrecord.
-</LI>
-<LI>
-New parameters "obs_pad" and "bdr_obs_exempt" for -dvd_obs
-</LI>
-<LI>
-New -as cdrecord option --bdr_obs_exempt
-</LI>
-<LI>
-New command -assess_indev_features
-</LI>
-<LI>
-New -find test -size
-</LI>
-<LI>
-New -compliance rules max_ce_entries=, max_ce_drop=
-</LI>
-<LI>
-Allowed lseekable device files with -cut_out.
-Proof-of-concept by Ivan Shmakov on bugs.debian.org.
-</LI>
-<!--
-<LI>- none -</LI>
--->
-</UL>
-</P>
-
-<HR>
-
-<P>
-<H3>
-Software copies included in GNU xorriso:
-</H3>
-<DL>
-<DT>
-GNU xorriso is feature-wise equivalent to the dynamic compilation of
-<A HREF="http://libburnia-project.org/"> libburnia </A>
-libraries, libjte, and libburnia program xorriso.
-It restricts itself to a technical form where the legal commitments of the
-libburnia project and the legal intentions of
-<A HREF="http://www.fsf.org/"> FSF </A> match completely.
-</DT>
-<DD>&nbsp;</DD>
-<DT>libburn-1.5.6</DT>
-<DD>reads and writes data from and to CD, DVD, BD.</DD>
-<DD>(founded by Derek Foreman and Ben Jansens,
-developed and maintained since August 2006 by
-Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-1.5.6</DT>
-<DD>operates on ISO 9660 filesystem images.</DD>
-<DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
-from team of libburnia-project.org. HFS+ code by Vladimir Serbinenko.)</DD>
-<DT>libisoburn-1.5.6</DT>
-<DD>coordinates libburn and libisofs, emulates multi-session where needed,
-and hosts the original source code of program xorriso.</DD>
-<DD>It provides the complete functionality of xorriso via
-a C language API.</DD>
-<DD>(By Vreixo Formoso and Thomas Schmitt
-from team of libburnia-project.org</DD>
-<DD>The helper script xorriso-dd-target is developed in cooperation with
-Nio Wiklund alias sudodus.)</DD>
-<DT>libjte-2.0.0</DT>
-<DD>produces jigdo and template file together with the emerging ISO image.</DD>
-<DD>(By Free Software Foundation, Steve McIntyre, George Danchev,
-Thomas Schmitt)</DD>
-<DD>&nbsp;</DD>
-<DT>The source code of this software is independent of 
-cdrecord and mkisofs.</DT>
-</DL>
-</P>
-
-<HR>
-
-<P>
-<DL>
-<DT><H3>Development snapshot, version 1.5.7 :</H3></DT>
-<DD>Bug fixes towards stable version 1.5.6:
+Bug fixes towards previous stable version xorriso-1.5.6.pl02:
 <UL>
 <LI>
 On non-GNU/Linux systems ssize_t was not defined in libisofs file
@@ -801,12 +650,14 @@ in the checksum tag of the relocated superblock
 <LI>
 -format mode "without_spare" formatted BD-R and DVD-RAM to default size
 </LI>
-<!-- 
-<LI>- none yet -</LI>
- -->
+<!--
+<LI>- none -</LI>
+-->
 </UL>
-</DD>
-<DD>Enhancements towards stable version 1.5.6:
+</P>
+
+<P>
+Enhancements towards previous stable version xorriso-1.5.6.pl02:
 <UL>
 <LI>
 New -append_partition pseudo partition_number "all" and
@@ -882,6 +733,72 @@ New command -perform_opc
 <LI>
 New -as cdrecord options --perform_opc and --perform_opc_growisofs
 </LI>
+<!--
+<LI>- none -</LI>
+-->
+</UL>
+</P>
+
+<HR>
+
+<P>
+<H3>
+Software copies included in GNU xorriso:
+</H3>
+<DL>
+<DT>
+GNU xorriso is feature-wise equivalent to the dynamic compilation of
+<A HREF="http://libburnia-project.org/"> libburnia </A>
+libraries, libjte, and libburnia program xorriso.
+It restricts itself to a technical form where the legal commitments of the
+libburnia project and the legal intentions of
+<A HREF="http://www.fsf.org/"> FSF </A> match completely.
+</DT>
+<DD>&nbsp;</DD>
+<DT>libburn-1.5.8</DT>
+<DD>reads and writes data from and to CD, DVD, BD.</DD>
+<DD>(founded by Derek Foreman and Ben Jansens,
+developed and maintained since August 2006 by
+Thomas Schmitt from team of libburnia-project.org)</DD>
+<DT>libisofs-1.5.8</DT>
+<DD>operates on ISO 9660 filesystem images.</DD>
+<DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
+from team of libburnia-project.org. HFS+ code by Vladimir Serbinenko.)</DD>
+<DT>libisoburn-1.5.8</DT>
+<DD>coordinates libburn and libisofs, emulates multi-session where needed,
+and hosts the original source code of program xorriso.</DD>
+<DD>It provides the complete functionality of xorriso via
+a C language API.</DD>
+<DD>(By Vreixo Formoso and Thomas Schmitt
+from team of libburnia-project.org</DD>
+<DD>The helper script xorriso-dd-target is developed in cooperation with
+Nio Wiklund alias sudodus.)</DD>
+<DT>libjte-2.0.0</DT>
+<DD>produces jigdo and template file together with the emerging ISO image.</DD>
+<DD>(By Free Software Foundation, Steve McIntyre, George Danchev,
+Thomas Schmitt)</DD>
+<DD>&nbsp;</DD>
+<DT>The source code of this software is independent of 
+cdrecord and mkisofs.</DT>
+</DL>
+</P>
+
+<HR>
+
+<P>
+<DL>
+<DT><H3>Development snapshot, version 1.5.9 :</H3></DT>
+<DD>Bug fixes towards stable version 1.5.8:
+<UL>
+<LI>- none yet -</LI>
+<!-- 
+<LI>- none yet -</LI>
+ -->
+</UL>
+</DD>
+<DD>Enhancements towards stable version 1.5.8:
+<UL>
+<LI>- none yet -</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->
@@ -891,13 +808,13 @@ New -as cdrecord options --perform_opc and --perform_opc_growisofs
 
 
 <DD>&nbsp;</DD>
-<DD><A HREF="README_xorriso_devel">README 1.5.7</A>
-<DD><A HREF="xorriso_help_devel">xorriso-1.5.7 -help</A></DD>
-<DD><A HREF="xorrisofs_help_devel">xorriso-1.5.7 -as mkisofs -help</A></DD>
-<DD><A HREF="xorrecord_help_devel">xorriso-1.5.7 -as cdrecord -help</A></DD>
-<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 1.5.7)</A></DD>
-<DD><A HREF="man_1_xorrisofs_devel.html">man xorrisofs (as of 1.5.7)</A></DD>
-<DD><A HREF="man_1_xorrecord_devel.html">man xorrecord (as of 1.5.7)</A></DD>
+<DD><A HREF="README_xorriso_devel">README 1.5.9</A>
+<DD><A HREF="xorriso_help_devel">xorriso-1.5.9 -help</A></DD>
+<DD><A HREF="xorrisofs_help_devel">xorriso-1.5.9 -as mkisofs -help</A></DD>
+<DD><A HREF="xorrecord_help_devel">xorriso-1.5.9 -as cdrecord -help</A></DD>
+<DD><A HREF="man_1_xorriso_devel.html">man xorriso (as of 1.5.9)</A></DD>
+<DD><A HREF="man_1_xorrisofs_devel.html">man xorrisofs (as of 1.5.9)</A></DD>
+<DD><A HREF="man_1_xorrecord_devel.html">man xorrecord (as of 1.5.9)</A></DD>
 <DD>&nbsp;</DD>
 <DT>If you want to distribute development versions of xorriso, then use
 this tarball which produces static linking between xorriso and the
@@ -907,8 +824,8 @@ libburnia libraries.
 installation see README)
 </DD>
 <DD>
-<A HREF="xorriso-1.5.7.tar.gz">xorriso-1.5.7.tar.gz</A>
-(2890 KiB).
+<A HREF="xorriso-1.5.9.tar.gz">xorriso-1.5.9.tar.gz</A>
+(2925 KiB).
 </DD>
 <DT>A dynamically linked development version of xorriso can be obtained
 from repositories of

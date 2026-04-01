@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Copyright (c) 2019 - 2023
+# Copyright (c) 2019 - 2026
 # Nio Wiklund alias sudodus <nio dot wiklund at gmail dot com>
 # Thomas Schmitt <scdbackup@gmx.net>
 # Provided under GPL version 2 or later.
@@ -15,7 +15,7 @@
 # announces.
 
 xdt_print_version() {
-  echo "xorriso-dd-target , version 1.5.7 , 2023.06.07.200919"
+  echo "xorriso-dd-target , version 1.5.8 , 2026.04.01.100001"
 }
 
 

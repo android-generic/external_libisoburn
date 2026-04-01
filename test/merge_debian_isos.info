@@ -3,7 +3,7 @@ merge_debian_isos.texi.
 
 merge_debian_isos - sh script to merge multiple debian-cd ISO images
 
-   Copyright (C) 2023 Thomas Schmitt
+   Copyright (C) 2022 - 2026 Thomas Schmitt
 
      Permission is granted to distribute this text freely.
 INFO-DIR-SECTION Archiving
@@ -14,7 +14,7 @@ END-INFO-DIR-ENTRY
 
 File: merge_debian_isos.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-merge_debian_isos 1.5.7
+merge_debian_isos 1.5.8
 ***********************
 
 merge_debian_isos - Program to merge multiple debian-cd ISO images
@@ -140,10 +140,10 @@ compile the GNU xorriso tarball from
 https://www.gnu.org/software/xorriso/#download
 You may use it without installing it after compilation and thus without
 disturbing your system's package management.  Assumed that you unpacked
-the xorriso-1.5.6 tarball in your $HOME directory and have successfully
+the xorriso-1.5.8 tarball in your $HOME directory and have successfully
 compiled it, do:
 
-   export XORRISO="$HOME"/xorriso-1.5.6/xorriso/xorriso
+   export XORRISO="$HOME"/xorriso-1.5.8/xorriso/xorriso
 
    merge_debian_isos merged.iso merge_mount/iso \
 debian-11.2.0-amd64-DVD-[12345].iso
@@ -302,7 +302,7 @@ for libburnia-project.org
 8.2 Copyright
 =============
 
-Copyright (c) 2023 Thomas Schmitt
+Copyright (c) 2022 - 2026 Thomas Schmitt
 Permission is granted to distribute this text freely.  It shall only be
 modified in sync with the technical properties of merge_debian_isos.  If
 you make use of the license to derive modified versions of
@@ -339,21 +339,21 @@ File: merge_debian_isos.info,  Node: ConceptIdx,  Next: Top,  Prev: CommandIdx, 
 
 
 Tag Table:
-Node: Top417
-Node: Overview1014
-Node: Options3385
-Node: Examples3775
-Node: ExPlain4200
-Node: ExXorriso4874
-Node: ExOptical5668
-Node: ExDdTarget6452
-Node: ExStdio7975
-Node: Files8887
-Node: Environ9043
-Node: Seealso10108
-Node: Bugreport10257
-Node: Legal10842
-Node: CommandIdx11670
-Node: ConceptIdx11817
+Node: Top424
+Node: Overview1021
+Node: Options3392
+Node: Examples3782
+Node: ExPlain4207
+Node: ExXorriso4881
+Node: ExOptical5675
+Node: ExDdTarget6459
+Node: ExStdio7982
+Node: Files8894
+Node: Environ9050
+Node: Seealso10115
+Node: Bugreport10264
+Node: Legal10849
+Node: CommandIdx11684
+Node: ConceptIdx11831
 
 End Tag Table

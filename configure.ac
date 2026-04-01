@@ -1,4 +1,4 @@
-AC_INIT([libisoburn], [1.5.7], [http://libburnia-project.org])
+AC_INIT([libisoburn], [1.5.8], [http://libburnia-project.org])
 AC_PREREQ([2.50])
 dnl AC_CONFIG_HEADER([config.h])
 
@@ -24,7 +24,7 @@ dnl
 dnl These three are only copies to provide libtool with unused LT_RELEASE
 ISOBURN_MAJOR_VERSION=1
 ISOBURN_MINOR_VERSION=5
-ISOBURN_MICRO_VERSION=7
+ISOBURN_MICRO_VERSION=8
 
 dnl ISOBURN_VERSION=$ISOBURN_MAJOR_VERSION.$ISOBURN_MINOR_VERSION.$ISOBURN_MICRO_VERSION
  
@@ -37,16 +37,16 @@ dnl Libtool versioning
 dnl Generate libisoburn.so.1.x.y
 dnl SONAME will become LT_CURRENT - LT_AGE
 dnl 
-dnl ts C30607
-dnl ### This is the release version 1.5.6 = libisoburn.so.1.113.0
-dnl This is the development version after above stable release
-dnl ### LT_CURRENT++, LT_AGE++ have not happened yet.
-dnl LT_CURRENT++, LT_AGE++ has happened meanwhile.
+dnl ts C60401
+dnl This is the release version 1.5.8 = libisoburn.so.1.115.0
+dnl ### This is the development version after above stable release
+dnl LT_CURRENT++, LT_AGE++ have not happened yet.
+dnl ### LT_CURRENT++, LT_AGE++ has happened meanwhile.
 dnl
-dnl SONAME = 115 - 114 = 1 . Library name = libisoburn.so.1.114.0
+dnl SONAME = 116 - 115 = 1 . Library name = libisoburn.so.1.115.0
 LT_RELEASE=$ISOBURN_MAJOR_VERSION.$ISOBURN_MINOR_VERSION
-LT_CURRENT=115
-LT_AGE=114
+LT_CURRENT=116
+LT_AGE=115
 LT_REVISION=0
 LT_CURRENT_MINUS_AGE=`expr $LT_CURRENT - $LT_AGE`
 
@@ -463,8 +463,8 @@ if test x$enable_pkg_check_modules = xyes; then
 dnl If PKG_CHECK_MODULES is to be used after this if-block,
 dnl then it might be necessary to perform PKG_PROG_PKG_CONFIG before the block.
 
-  LIBBURN_REQUIRED=1.5.7
-  LIBISOFS_REQUIRED=1.5.6
+  LIBBURN_REQUIRED=1.5.8
+  LIBISOFS_REQUIRED=1.5.8
   PKG_CHECK_MODULES(LIBBURN, libburn-1 >= $LIBBURN_REQUIRED)
   PKG_CHECK_MODULES(LIBISOFS, libisofs-1 >= $LIBISOFS_REQUIRED)
   if test x$LIBCDIO_DEF = x; then

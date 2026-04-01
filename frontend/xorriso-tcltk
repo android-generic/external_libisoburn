@@ -1,7 +1,7 @@
 #!/usr/bin/wish 
 #
 # xorriso-tcltk
-# Copyright (C) 2012 - 2023
+# Copyright (C) 2012 - 2026
 # Thomas Schmitt <scdbackup@gmx.net>, libburnia project.
 # Provided under BSD license: Use, modify, and distribute as you like.
 #
@@ -23,7 +23,7 @@
 # And, well, a graphical widget set would be nice.
 
 
-set own_version "1.5.7"
+set own_version "1.5.8"
 
 # Minimum version of xorriso to be used as backend process.
 # Older versions of xorriso do not offer commands -msg_op and -launch_frontend
@@ -4531,7 +4531,7 @@ filesystems on optical media (CD, DVD, BD) or in disk files.
 Dependencies:
   xorriso, Tcl language, Tk GUI toolkit, optionally Tcl/Tk package BWidget
 
-Copyright (C) 2012 - 2016
+Copyright (C) 2012 - 2026
 Thomas Schmitt <scdbackup@gmx.net>, libburnia-project.org
 Provided under BSD license: Use, modify, and distribute as you like."
   }

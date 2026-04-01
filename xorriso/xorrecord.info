@@ -3,7 +3,7 @@ xorrecord.texi.
 
 xorrecord - Emulation of CD/DVD/BD program cdrecord by program xorriso
 
-   Copyright (C) 2011 - 2023 Thomas Schmitt
+   Copyright (C) 2011 - 2026 Thomas Schmitt
 
      Permission is granted to distribute this text freely.
 INFO-DIR-SECTION Archiving
@@ -14,7 +14,7 @@ END-INFO-DIR-ENTRY
 
 File: xorrecord.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrecord 1.5.7
+xorrecord 1.5.8
 ***************
 
 xorrecord - Emulation of CD/DVD/BD program cdrecord by program xorriso

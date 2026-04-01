@@ -64,8 +64,8 @@ usage() {
   echo "directory where to find xorriso-dd-target, which evaluates the" >&2
   echo "suitability of result_iso devices or does the plug-test dialog." >&2
   echo >&2
-  echo "Example using GNU xorriso-1.5.6 instead of /usr/bin/xorriso:" >&2
-  echo "  export XORRISO="'"$HOME"'"/xorriso-1.5.6/xorriso/xorriso" >&2
+  echo "Example using GNU xorriso-1.5.8 instead of /usr/bin/xorriso:" >&2
+  echo "  export XORRISO="'"$HOME"'"/xorriso-1.5.8/xorriso/xorriso" >&2
   echo "  $(basename "$0") merged.iso merge_mount/iso "'\' >&2
   echo "                    debian-11.2.0-amd64-DVD-[12345].iso" >&2
   echo >&2
