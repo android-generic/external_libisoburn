@@ -21935,7 +21935,7 @@ xorriso/xorrecord.info
 xorriso/xorrecord.1
 New -as cdrecord options --perform_opc and --perform_opc_growisofs
 
-22 Mar 2026  []
+22 Mar 2026  [d69e80b]
 ChangeLog
 xorriso/xorriso_eng.html
 xorriso/changelog.txt
@@ -21947,6 +21947,152 @@ Updated change log and web page
 * New command -perform_opc
 * New -as cdrecord options --perform_opc and --perform_opc_growisofs
 
+
+2026.03.29.173150  [cd0b63d]
+xorriso/opts_d_h.c
+In help text: Placed a missing comma, removed trailing blanks,
+wrote a comment about false gcc-15 sprintf overflow warning
+
+2026.03.30.133905  [5331a91]
+xorriso/opts_d_h.c
+Silenced gcc-15 sprintf overflow warning in opts_d_h.c
+
+2026.04.01.100001  [5e3a74e]
+configure.ac
+README
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/opts_p_z.c
+xorriso/emulators.c
+xorriso/xorriso_eng.html
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso-dd-target/xorriso-dd-target
+test/merge_debian_isos
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+xorriso/xorriso-tcltk.texi
+xorriso/xorriso-tcltk.1
+xorriso/xorriso-tcltk.info
+xorriso-dd-target/xorriso-dd-target.texi
+xorriso-dd-target/xorriso-dd-target.1
+xorriso-dd-target/xorriso-dd-target.info
+test/merge_debian_isos.texi
+test/merge_debian_isos.1
+test/merge_debian_isos.info
+Version leap to libisoburn-1.5.8
+
+01 Apr 2026  [0494f62]
+xorriso-dd-target/xorriso-dd-target.sig
+test/merge_debian_isos.sig
+Updated xorriso-dd-target.sig and merge_debian_isos.sig
+
+  []
+ChangeLog
+xorriso/changelog.txt
+Documented changes and release timestamp
+
+----------------------------------- release - xorriso-1.5.8 - 2026.04.01.100001
+* Bug fix: -boot_image and -append_partition were not perceived as image
+           manipulation which makes production of an ISO image worthwhile.
+           Thanks Cameron Seader.
+* Bug fix: -outdev holding an ISO filesystem could get attached wrong start LBA
+* Bug fix: Command -load "volid" did not work with constant search text
+* Bug fix: Command -truncate_overwritable on ISO image without MD5 caused
+           double free of memory
+* Bug fix: -boot_image "any" "replay" failed after the legacy BIOS boot image
+           file was replaced by -map. Thanks Brian C. Lane.
+* Bug fix: -boot_image system_area=/dev/zero preserved system area of
+           loaded ISO
+* Bug fix: Size assessment of ISO images smaller than 32 KiB yielded
+           random values
+* Bug fix: -extract_boot_images reports "No such file or directory" when
+           complaining over an existing target file
+* Bug fix: Reproducibility of ISO images depended on "undefined" qsort(3)
+           behavior with comparer function result 0.
+           Report and fix proposal by Henrik Lindström.
+* Bug fix: ATA and SATA drives on modern Linux refused to perform -rollback
+           with -scsi_dev_family "sg" because libburn registered them as ATA
+           without SCSI adress tuple
+* Bug fix: Symbolic links with xattr could cause unusable ISO filesystems.
+           Thanks Paul von Behren.
+* Bug fix: When reading multiple slashes in symbolic link targets from an ISO
+           they were condensed to a single one if not marked by the
+           SL ROOT-flag. Thanks Jonas 'Sortie' Termansen.
+* Bug fix: Empty symbolic link target components which represent add-on
+           slashes were written with ROOT flag set.
+           Thanks Jonas 'Sortie' Termansen.
+* Bug fix: The last trailing slash in a symbolic link target was not written.
+           Thanks Jonas 'Sortie' Termansen.
+* Bug fix: The .. directory record exposed Rock Ridge properties of its
+           grand grand parent. Caused by commit 4d0063f7 in 2009 which fixed
+           the block address pointer of the .. record.
+* Bug fix: -truncate_overwritable did not properly update positions and size
+           in the checksum tag of the relocated superblock
+* Bug fix: -compliance "default" did not reset "no_emul_toc" and some other
+           rules
+* New bit1 with API call Xorriso_change_is_pending() issues a note if
+  return is 0 and indev and outdev point to different drives
+* New API calls isoburn_toc_disc_get_sectors_v2,
+  isoburn_toc_session_get_sectors_v2, isoburn_toc_track_get_emul_v2
+* New API calls isoburn_read_iso_head_v2(), isoburn_get_mount_params_v2()
+* New API calls isoburn_igopt_get_effective_lba_v2(),
+  isoburn_igopt_get_data_start_v2()
+* New API call isoburn_get_attached_start_lba_v2()
+* New API calls isoburn_attach_start_lba_v2(), isoburn_disc_get_msc1_v2(),
+  isoburn_disc_track_lba_nwa_v2()
+* New API call isoburn_prepare_blind_grow_v2()
+* New info return modes 3 "Creation Time" and 4 "Modification Time"
+  with isoburn_read_iso_head() and isoburn_read_iso_head_v2()
+* New address modes 5 to 9 for isoburn_set_msc1(), isoburn_get_mount_params(),
+  isoburn_get_mount_params_v2()
+* New API call isoburn_drive_release_v2()
+* New flag bit 12 "do not ignore XFS-style project ids" with
+  isoburn_drive_aquire()
+* New isoburn_igopt_set_relaxed() relaxations isoburn_igopt_rrip_tf_y1900,
+  isoburn_igopt_relaxed_vol_atts, isoburn_igopt_relaxed_nonvol_atts,
+  isoburn_igopt_rrip_tf_long
+* New -append_partition pseudo partition_number "all" and
+  pseudo type_code "revoke"
+* New -as mkisofs options -cut_out and -hide_iso_path
+* Improved handling of hidden boot images in -boot_image cmd/as_mkisofs/replay
+* The maximum number of appended GPT partitions was increased from 4 to 8
+* New command -toc_info_type
+* New entities "at_time", "before", "after", "not_after", "not_before" for
+  commands -load, -mount, -mount_cmd, -session_string, -truncate_overwritable
+* New commands -lfa_flags, -lsattr, -lsattrd, -chattr, -chattr_r,
+* New -find test -has_lfa_flags, -has_some_lfa_flags_of,
+  new -find actions lsattrd, chattr
+* New -as mkisofs option --lfa_flags
+* New command and -as mkisofs option -genisoimage_completion
+* New parameter "leave" to command -calm_drive
+* New isoburn_read_opts extension isoburn_ropt_projid
+* New commands -projid, -get_projid, -get_projid_r, -set_projid, -set_projid_r
+* New -find test -has_projid, actions get_projid, set_projid, get_projid_minmax
+* New -find action "show_time"
+* New -as mkisofs option --projid
+* New -boot_image bootspec appended_gpt_with_gaps=
+* New -as mkisofs option -appended_gpt_with_gaps
+* New -compliance rules rrip_tf_long, rrip_tf_short, rrip_tf_year0,
+  rrip_tf_y1900
+* New -as mkisofs options -long-rr-time, -no-long-rr-time, -short-rr-time,
+  -rr-time-y1900
+* New command -volid_for and -as mkisofs option -volid_for. (Closes: #1122201)
+* New -compliance rule relaxed_pvd_atts= and mkisofs option -relaxed_pvd_atts
+* New command -perform_opc
+* New -as cdrecord options --perform_opc and --perform_opc_growisofs
 
 
 >>> Evaluate post/cdrskin/C60206_libisoburn-diff.txt
@@ -21970,7 +22116,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.5.7 - 
+------------------------------------ cycle  - xorriso-1.5.9 - 
 
   []
 ChangeLog
@@ -21978,7 +22124,7 @@ xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
------------------------------------- cycle  - xorriso-1.5.7 - 
+------------------------------------ cycle  - xorriso-1.5.9 - 
 
 
 **********************************************************************
@@ -22022,9 +22168,56 @@ Current pending changes:
 
 
 ---------
+2026:
+New problems reported by /root/xorriso_repack_loop :
 
-2015 - 2022:
+======== /dvdbuffer/debian-10.0-alpha-NETINST-1-genisoimage.iso
+
+>>> no report about first omitted symbolic link (but is done with ISO 1999):
+
+libisofs: WARNING : More symbolic links were omitted from Joliet tree.
+libisofs: WARNING : Number of symbolic links omitted from Joliet tree: 2
+
+---------
+---------
+
+2015 - 2026:
 Known problems reported by /root/xorriso_repack_loop :
+
+------
+
+======== /dvdbuffer/CDPDIII.iso
+libisofs: WARNING : Cannot convert from charset ASCII to UTF-8
+
+------
+
+======== /dvdbuffer/CentOS-6.7-x86_64-LiveCD.iso
+libisofs: WARNING : More than one ISO node has been found for the same boot image.
+
+------
+
+======== /dvdbuffer/Fedora-Server-netinst-ppc64-28-1.1.iso
+xorriso : SORRY : Cannot make proposal to produce APM of loaded image
+
+------
+
+======== /dvdbuffer/FreeBSD-8.4-BETA1-amd64-livefs.iso
+libisofs: WARNING : Invalid TF entry
+libisofs: NOTE :  > Caused by: Wrong or damaged Rock Ridge entry
+
+------
+
+======== /dvdbuffer/ISO-openSUSE-Tumbleweed.x86_64-1.42.3-Build16.1.iso
+libisoburn: WARNING : ISO image size 127536s larger than readable size 127488s
+
+------
+
+======== /dvdbuffer/debian-10.0-powerpc-NETINST-1.iso
+======== /dvdbuffer/debian-6.0.5-powerpc-CD-1.iso
+======== /dvdbuffer/debian-8.0.0-powerpc-netinst.iso
+xorriso : SORRY : Cannot make proposal to produce APM of loaded image
+
+------
 
 === /dvdbuffer/dragora-3.0-x86_64-beta1-live.iso
 - /isolinux/boot.cat : st_mode  :  0000555  <>  0000444
@@ -22046,7 +22239,74 @@ which comes in xorriso_repack_loop from xorrisofs option
 Time differences appear if the original catalog file does not bear the
 same time as the ISO's modification date.
 
+------
+
+======== /dvdbuffer/finnix-121.iso
+xorriso : SORRY : Cannot make proposal to produce APM of loaded image
+
 -----
+
+======== /dvdbuffer/focal-live-server-ppc64el.iso
+...
+libisoburn: WARNING : ISO image size 610150s larger than readable size 610144s
+xorriso : NOTE : Loading ISO image tree from LBA 0
+libburn : SORRY : Read start address 429530328s larger than number of readable blocks 610144
+xorriso : UPDATE :     142 nodes read in 1 seconds
+libisofs: NOTE : Ignored non-empty MBR partition outside of medium capacity
+...
+(There is garbage in bytes 462 to 509.)
+
+-----
+
+======== /dvdbuffer/image_minus_o.iso
+libisofs: SORRY : Damaged RR/SUSP information: Too many CE hops.
+libisofs: SORRY : Can't open dir
+libisofs: NOTE :  > Caused by: Wrong or damaged Rock Ridge entry
+libisofs: FAILURE : Operation canceled
+xorriso : FAILURE : Cannot read ISO image tree
+
+-----
+
+======== /dvdbuffer/iso9660_ce_loop.iso
+======== /dvdbuffer/iso9660_ce_loop2.iso
+libisofs: SORRY : Damaged RR/SUSP information: Too many CE hops.
+libisofs: SORRY : Can't open dir
+libisofs: NOTE :  > Caused by: Wrong or damaged Rock Ridge entry
+libisofs: FAILURE : Operation canceled
+xorriso : FAILURE : Cannot read ISO image tree
+
+xorriso : WARNING : -commit: No image modifications pending
+
+-----
+
+======== /dvdbuffer/libcdio-heapoverflow-get_rock_ridge_filename.iso
+libisoburn: WARNING : ISO image size 26s larger than readable size 25s
+
+libisofs: ERRFILE : /mnt/iso1/a/c.txt
+libisofs: MISHAP : Read error in file /mnt/iso1/a/c.txt.
+libisofs: NOTE :  > Caused by: Read error
+libisofs: MISHAP : Filling with 0
+...
+libburn : SORRY : Read start address 25s larger than number of readable blocks 25
+libisofs: SORRY : Can't open dir /a
+libisofs: NOTE :  > Caused by: Read error occurred with IsoDataSource
+libisofs: FAILURE : Operation canceled
+xorriso : FAILURE : Cannot read ISO image tree
+
+-----
+
+======== /dvdbuffer/libcdio_bug_45017.iso
+xorriso : FAILURE : Path given for file in ISO image is much too long (4097)
+xorriso : aborting : -abort_on 'FAILURE' encountered 'FAILURE'
+
+libburn : SORRY : Read start address 25s larger than number of readable blocks 25
+libisofs: SORRY : Can't open dir /a
+libisofs: NOTE :  > Caused by: Read error occurred with IsoDataSource
+
+
+-----
+
+======== /dvdbuffer/mkisofs-prep-boot.iso
 
 >>> xorriso : SORRY : Cannot make proposal to mark PReP partition by data file: '/CD_GET_V'
 Drive current: -indev '/dvdbuffer/mkisofs-prep-boot.iso'
@@ -22076,8 +22336,17 @@ PReP boot partition: 37  7
 
 -----
 
+======== /dvdbuffer/onie-recovery-x86_64-juniper_qfx5200-r0.iso
+xorriso : SORRY : Cannot make proposal to mark data file as MBR partition without being in GPT : '/boot/efi.img'
+
+-----
+
+======== /dvdbuffer/openSUSE-13.1-NET-x86_64.iso
+======== /dvdbuffer/openSUSE-Leap-15.0-DVD-x86_64.iso
+======== /dvdbuffer/openSUSE-Leap-42.1-NET-x86_64.iso
+======== /dvdbuffer/openSUSE-Tumbleweed-NET-x86_64-Current.iso
 >>> Unusual MBR partition layout. isohybrid plus head transplant.
->>> xorriso : SORRY : Cannot make proposal to mark data file as MBR partition without being in GPT : '/boot/x86_64/efi'
+xorriso : SORRY : Cannot make proposal to mark data file as MBR partition without being in GPT : '/boot/x86_64/efi'
 Drive current: -indev '/dvdbuffer/openSUSE-13.1-NET-x86_64.iso'
 --- Old:
 El Torito catalog  : 20  1
@@ -22133,19 +22402,15 @@ GPT partition flags:   2  0x1000000000000001
 GPT start and size :   2  188  8192
 GPT partition path :   2  /boot/x86_64/efi
 
+
+======== /dvdbuffer/page64k_test_bad_be.iso
+libisofs: ERRFILE : /mnt/iso1/1mb
+libisofs: MISHAP : Read error in file /mnt/iso1/1mb.
+libisofs: NOTE :  > Caused by: Read error
+libisofs: MISHAP : Filling with 0
+
 -----
-
-======== /dvdbuffer/focal-live-server-ppc64el.iso
-...
-libisoburn: WARNING : ISO image size 610150s larger than readable size 610144s
-xorriso : NOTE : Loading ISO image tree from LBA 0
-libburn : SORRY : Read start address 429530328s larger than number of readable blocks 610144
-xorriso : UPDATE :     142 nodes read in 1 seconds
-libisofs: NOTE : Ignored non-empty MBR partition outside of medium capacity
-...
-(There is garbage in bytes 462 to 509.)
-
-
+-----
 -----
 
 >>> /dvdbuffer/debian-7.4.0-amd64-netinst.iso grows by 25 MB

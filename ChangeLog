@@ -58,7 +58,8 @@ git clone git@dev.lovelyhq.com:libburnia/libisoburn.git
 * New flag bit 12 "do not ignore XFS-style project ids" with
   isoburn_drive_aquire()
 * New isoburn_igopt_set_relaxed() relaxations isoburn_igopt_rrip_tf_y1900, 
-  isoburn_igopt_relaxed_vol_atts, isoburn_igopt_relaxed_nonvol_atts
+  isoburn_igopt_relaxed_vol_atts, isoburn_igopt_relaxed_nonvol_atts,
+  isoburn_igopt_rrip_tf_long
 * New -append_partition pseudo partition_number "all" and
   pseudo type_code "revoke"
 * New -as mkisofs options -cut_out and -hide_iso_path
