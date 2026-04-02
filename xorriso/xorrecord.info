@@ -14,7 +14,7 @@ END-INFO-DIR-ENTRY
 
 File: xorrecord.info,  Node: Top,  Next: Overview,  Up: (dir)
 
-xorrecord 1.5.8
+xorrecord 1.5.9
 ***************
 
 xorrecord - Emulation of CD/DVD/BD program cdrecord by program xorriso

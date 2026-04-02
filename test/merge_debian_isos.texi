@@ -1,7 +1,7 @@
 \input texinfo @c -*-texinfo-*-
 @c %**start of header
 @setfilename merge_debian_isos.info
-@settitle merge_debian_isos 1.5.8
+@settitle merge_debian_isos 1.5.9
 @c %**end of header
 @c
 @c man-ignore-lines begin
@@ -48,7 +48,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH MERGE_DEBIAN_ISOS 1 "Version 1.5.8, Apr 01, 2026"
+@c man .TH MERGE_DEBIAN_ISOS 1 "Version 1.5.9, Apr 01, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -74,7 +74,7 @@ Permission is granted to distribute this text freely.
 @end copying
 @c man-ignore-lines end
 @titlepage
-@title Manual of GNU xorriso companion merge_debian_isos 1.5.8
+@title Manual of GNU xorriso companion merge_debian_isos 1.5.9
 @author Thomas Schmitt
 @page
 @vskip 0pt plus 1filll
@@ -83,7 +83,7 @@ Permission is granted to distribute this text freely.
 @contents
 @ifnottex
 @node Top
-@top merge_debian_isos 1.5.8
+@top merge_debian_isos 1.5.9
 @c man-ignore-lines 1
 
 @c man .SH NAME
@@ -244,12 +244,12 @@ GNU xorriso tarball from
 @*
 You may use it without installing it after compilation and thus without
 disturbing your system's package management. Assumed that you unpacked the
-xorriso-1.5.8 tarball in your $HOME directory and have successfully compiled
+xorriso-1.5.9 tarball in your $HOME directory and have successfully compiled
 it, do:
 @*
 @sp 1
 
-export XORRISO="$HOME"/xorriso-1.5.8/xorriso/xorriso
+export XORRISO="$HOME"/xorriso-1.5.9/xorriso/xorriso
 @*
 @sp 1
 
