@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Copyright 2011, 2019 Thomas Schmitt <scdbackup@gmx.net>
+# Copyright 2011, 2026 Thomas Schmitt <scdbackup@gmx.net>
 # Copyright 2011 George Danchev <danchev@spnet.net>
 # Licensed under GNU GPL version 2 or later
 
@@ -15,9 +15,11 @@ not_in_releng_exit() {
 
 print_specific_help() {
 cat << HLP
-Specific options:
-       --md5     use MD5 checksums (default)
-       --sha256  use SHA256 checksums
+Specific options (after separating argument "--"):
+       --md5          use MD5 checksums (default)
+       --sha256       use SHA256 checksums
+       --iso_url URL  use ISO image from given URL instead of
+                      http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/amd64/iso-cd/debian-testing-amd64-netinst.iso"
 Overview:
        Match the resulting ISO image representation
        against the jigdo representation.
@@ -33,6 +35,7 @@ fi
 checksum_type=md5
 # Interpret specific options, they begin after the first --.
 next_is=ignore
+iso_url=
 for i in "$@"
 do
   if test "$next_is" = "ignore"
@@ -41,12 +44,19 @@ do
        then
             next_is=""
        fi
+  elif test "$next_is" = "iso_url"
+  then
+       iso_url="$i"
+       next_is=""
   elif test "$i" = "--md5"
   then
        checksum_type=md5
   elif test "$i" = "--sha256"
   then
        checksum_type=sha256
+  elif test "$i" = "--iso_url"
+  then
+       next_is=iso_url
   else
        echo >&2
        echo "Unknown test specific option: $i" >&2
@@ -78,8 +88,62 @@ RELENG_ISOLINUX_BIN="isolinux/isolinux.bin"
 RELENG_BOOT_CAT="isolinux/boot.cat"
 RELENG_IMG=t1
 RES=""
-REMOTE_URL="http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/i386/iso-cd"
-REMOTE_IMG="debian-testing-i386-netinst.iso"
+if test -n "$iso_url"
+then
+  echo "Will download ISO image from '$iso_url'"
+  REMOTE_URL="$(dirname "$iso_url")"
+  REMOTE_IMG="$(basename "$iso_url")"
+  if echo "${REMOTE_IMG}" | grep 'debian.*amd64.*\.iso' >/dev/null
+  then
+    dummy=dummy
+  else
+    echo
+    echo "WARNING: --iso_url image name is: ${REMOTE_IMG}"
+    echo "This does not indicate a Debian amd64 ISO image."
+    echo
+    echo "Enter the word YES if you really want to go on"
+    read despite
+    if test "$despite" = YES
+    then
+      echo "Warning about --iso_url image name overridden"
+    else
+      echo "Test run aborted"
+      cleanup
+      exit 11
+    fi
+  fi
+
+  if test -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}"
+  then
+    old_remote_url="$(cat "${TMP_DATA_DIR}"/manual_isojigdo_remote_url_dir)"
+    if test "$old_remote_url" = "${REMOTE_URL}"
+    then
+      dummy=dummy
+    else
+      echo
+      echo "NOTE: --iso_url: An image file of the same name is already present"
+      echo "                 but the directory path in its download URL does"
+      echo "                 not match the given one."
+      echo "Found: $old_remote_url"
+      echo "Given: ${REMOTE_URL}"
+      echo
+      echo "Enter the word YES if you really want to re-use the found file."
+      echo "Any other input will cause the image to be downloaded again."
+      read reuse
+      if test "$reuse" = "YES"
+      then
+        dummy=dummy
+      else
+        rm "${TMP_DATA_DIR}"/"${REMOTE_IMG}"
+        echo "Deleted the found image file"
+      fi
+    fi
+
+  fi
+else
+  REMOTE_URL="http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/amd64/iso-cd"
+  REMOTE_IMG="debian-testing-amd64-netinst.iso"
+fi
 
 # check for required items
 if [ "${RELENG_XORRISO}" = "" -o "${RELENG_DIR}" = "" -o "${RELENG_IMG}" = "" ]; then
@@ -119,6 +183,7 @@ if [ -L "${TMP_DATA_DIR}"/"${REMOTE_IMG}" ]; then
  printf "\n${SELF}: Found symbolic link ${TMP_DATA_DIR}"/"${REMOTE_IMG}\n"
  ls -ld ${TMP_DATA_DIR}"/"${REMOTE_IMG}
 elif [ ! -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}" ]; then
+ echo -n >"${TMP_DATA_DIR}"/manual_isojigdo_remote_url_dir
  printf "\n${SELF}: Downloading ${REMOTE_URL}/${REMOTE_IMG}\n"
  if wget -V >/dev/null 2>&1
  then
@@ -140,6 +205,7 @@ elif [ ! -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}" ]; then
  case ${WGET_RET} in
      0)
       echo -e "\n${SELF}: Downloading successfully completed.\n"
+      echo -n "${REMOTE_URL}" >"${TMP_DATA_DIR}"/manual_isojigdo_remote_url_dir
      ;;
      *)
       echo -e "\nFAIL : ${SELF} : wget returned code: $WGET_RET\n"
@@ -164,6 +230,7 @@ fi
 # extract image content
 CMD_EXTRACT="${RELENG_XORRISO} -indev ${TMP_DATA_DIR}/${REMOTE_IMG} \
         -osirrox on:auto_chmod_on \
+        -hardlinks on \
 	-extract / ${IMG_EXTRACT_DIR} \
 "
 
@@ -300,6 +367,7 @@ case ${DIFF_RET} in
 esac
 
 # sort out the cruft
+echo "Size of releng_generated_data:  $(du -s releng_generated_data)"
 cleanup
 
 # warn about downloaded image left behind
