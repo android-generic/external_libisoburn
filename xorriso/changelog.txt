@@ -21999,10 +21999,14 @@ xorriso-dd-target/xorriso-dd-target.sig
 test/merge_debian_isos.sig
 Updated xorriso-dd-target.sig and merge_debian_isos.sig
 
-  []
+01 Apr 2026  [837d4e0]
 ChangeLog
 xorriso/changelog.txt
 Documented changes and release timestamp
+
+02 Apr 2026  [5caccaa]
+ChangeLog
+Corrected headline of ChangeLog
 
 ----------------------------------- release - xorriso-1.5.8 - 2026.04.01.100001
 * Bug fix: -boot_image and -append_partition were not perceived as image
@@ -22093,6 +22097,54 @@ Documented changes and release timestamp
 * New -compliance rule relaxed_pvd_atts= and mkisofs option -relaxed_pvd_atts
 * New command -perform_opc
 * New -as cdrecord options --perform_opc and --perform_opc_growisofs
+
+
+2026.04.01.194818  [a94e78d]
+configure.ac
+libisoburn/libisoburn.h
+xorriso/README_gnu_xorriso
+xorriso/xorriso.h
+xorriso/xorrisoburn.h
+xorriso/xorriso_main.c
+xorriso/make_xorriso_standalone.sh
+xorriso/configure_ac.txt
+frontend/xorriso-tcltk
+xorriso-dd-target/xorriso-dd-target
+xorriso/xorriso_timestamp.h
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi
+xorriso/xorrisofs.1
+xorriso/xorrisofs.info
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+xorriso/xorriso-tcltk.texi
+xorriso/xorriso-tcltk.1
+xorriso/xorriso-tcltk.info
+xorriso-dd-target/xorriso-dd-target.texi
+xorriso-dd-target/xorriso-dd-target.1
+xorriso-dd-target/xorriso-dd-target.info
+test/merge_debian_isos.texi
+test/merge_debian_isos.1
+test/merge_debian_isos.info
+Made number transition to 1.5.9
+
+  []
+ChangeLog
+xorriso/changelog.txt
+Updated change log and web page
+
+  []
+releng/README
+releng/manual_isojigdo
+New option --iso_url in manual_isojigdo, now using daily Debian amd64 as default
+
+>>> Let
+      xorriso -hardlinks "on" -extract /mnt/iso /
+    create hardlink pairs for the firmware files in Debian ISOs which
+    share the same content extents
 
 
 >>> Evaluate post/cdrskin/C60206_libisoburn-diff.txt
