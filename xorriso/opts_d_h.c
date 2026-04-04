@@ -1975,6 +1975,10 @@ int Xorriso_option_hardlinks(struct XorrisO *xorriso, char *mode, int flag)
      xorriso->ino_behavior&= ~32;
    } else if(strcmp(what, "no_lsl_count") == 0) {
      xorriso->ino_behavior|= 32;
+   } else if(strcmp(what, "if_shared_ino") == 0) {
+     xorriso->ino_behavior|= 64;
+   } else if(strcmp(what, "if_shared_content") == 0) {
+     xorriso->ino_behavior&= ~64;
    } else {
      sprintf(xorriso->info_text, "-hardlinks: unknown mode '%s' in '%s'",
              what, mode);
@@ -2082,7 +2086,8 @@ int Xorriso_option_help(struct XorrisO *xorriso, int flag)
 "                 Enable or disable recording and restoring of hard links.",
 "                 Modes are \"on\", \"off\", \"perform_update\",",
 "                 \"without_update\", \"discard_extract\",",
-"                 \"cheap_sorted_extract\", \"normal_extract\"",
+"                 \"cheap_sorted_extract\", \"normal_extract\",",
+"                 \"if_shared_ino\", \"if_shared_content\"",
 "  -acl \"on\"|\"off\"",
 "                 Enable or disable reading and writing of ACLs.",
 "  -xattr \"on\"|\"user\"|\"any\"|\"off\"",

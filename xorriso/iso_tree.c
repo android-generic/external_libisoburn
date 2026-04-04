@@ -2693,13 +2693,29 @@ int Xorriso_search_hardlinks(struct XorrisO *xorriso, IsoNode *node,
    if(ret <= 0)
      return(ret);
  }
- for(i= idx - 1; i >= 0 ; i--)
-   if(Xorriso__findi_sorted_ino_cmp(&(node_array[i]), &np) != 0)
+ for(i= idx - 1; i >= 0 ; i--) {
+   if(xorriso->ino_behavior & (1 << 6)) {
+     /* Accept only if content is shared and iso_node_cmp_ino(,0) == 0 */
+     if(Xorriso__findi_sorted_ino_cmp(&(node_array[i]), &np) != 0)
  break;
+   } else {
+     /* Accept content sharing non-empty data file even with
+        iso_node_cmp_ino(,0) != 0 but with iso_node_cmp_ino(,1)==0
+     */
+     if(Xorriso__search_hl_cmp(&(node_array[i]), &np) != 0)
+ break;
+   }
+ }
  *min_hl= i + 1;
- for(i= idx + 1; i < node_count; i++) 
-   if(Xorriso__findi_sorted_ino_cmp(&(node_array[i]), &np) != 0)
+ for(i= idx + 1; i < node_count; i++) {
+   if(xorriso->ino_behavior & (1 << 6)) {
+     if(Xorriso__findi_sorted_ino_cmp(&(node_array[i]), &np) != 0)
  break;
+   } else {
+     if(Xorriso__search_hl_cmp(&(node_array[i]), &np) != 0)
+ break;
+   }
+ }
  *max_hl= i - 1;
 
  /* Search for *node_idx */

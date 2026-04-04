@@ -149,9 +149,12 @@ struct XorrisO { /* the global context of xorriso */
                       bit3= with update:
                             Do not try to detect hardlink splits and joinings.
                       bit4= with extract:
-                            Do not create or use hln arrays if sort_lba_on
+                            Do not create or use hln arrays if sort_lba_on.
                       bit5= with command -lsl
-                            Do not create hln array for hard link count
+                            Do not create hln array for hard link count.
+                      bit6= with extract:
+                            Demand matching inode numbers additionally to
+                            shared content and identical file attributes 
                     */
 
  int iso_level;

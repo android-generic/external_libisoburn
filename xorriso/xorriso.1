@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.9, Apr 01, 2026"
+.TH XORRISO 1 "Version 1.5.9, Apr 04, 2026"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1007,11 +1007,11 @@ to the produced ISO image, check whether the terminal properly displays
 all intended filenames, especially exotic national characters.
 .TP
 \fB\-hardlinks\fR mode[:mode...]
-Enable or disable loading and recording of hardlink relations.
+Enable or disable recording, loading, and restoring of hardlink relations.
 .br
 In default mode "off", iso_rr files lose their inode numbers at image load
 time. Each iso_rr file object which has no inode number at image generation
-time will get a new unique inode number if \-compliance is set to new_rr.
+time will get a new unique inode number if \-compliance is set to "new_rr".
 .br
 Mode "on" preserves inode numbers from the loaded image if such numbers
 were recorded.
@@ -1034,10 +1034,17 @@ e.g. if you need to apply filters to all updated files.
 Mode "without_update" avoids hardlink processing during update commands.
 Use this if your filesystem situation does not allow \-disk_dev_ino "on".
 .br
-\fBxorriso\fR commands which extract files from an ISO image try to
-hardlink files
-with identical inode number. The normal scope of this operation is from
-image load to image load. One may give up the accumulated hard link addresses
+If \-hardlinks is "on" then \fBxorriso\fR commands which extract files
+from an ISO filesystem create hardlink relations between files which share
+their content in the ISO filesystem and have identical file attributes.
+By default setting \-hardlinks "if_shared_ino" they also need to have identical
+inode numbers. The setting "if_shared_content" enables hardlinking of files
+which have different inode numbers. E.g. because they were recorded with
+\-compliance "old_rr" or because the recorded inode numbers were fabricated
+by a filesystem driver like Linux "mount \-t iso9660".
+.br
+The normal scope of hardlink detection and extraction is from image load
+to image load. One may give up the accumulated hard link addresses
 by \-hardlinks "discard_extract". 
 .br
 A large number of hardlink families may exhaust \-temp_mem_limit

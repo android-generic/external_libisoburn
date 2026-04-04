@@ -16,6 +16,8 @@
 
 int Xorriso__findi_sorted_ino_cmp(const void *p1, const void *p2);
 
+int Xorriso__search_hl_cmp(const void *p1, const void *p2);
+
 int Xorriso__hln_cmp(const void *p1, const void *p2);
 
 int Xorriso__findi_sorted_cmp(const void *p1, const void *p2);

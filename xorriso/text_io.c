@@ -3827,11 +3827,13 @@ int Xorriso_status(struct XorrisO *xorriso, char *filter, FILE *fp, int flag)
  break; case 8: form= "without_update";
  break; default: form= "off";
  }
- sprintf(line,"-hardlinks %s:%s:%s\n", form,
+ sprintf(line,"-hardlinks %s:%s:%s:%s\n", form,
          xorriso->ino_behavior & 32 ?
          "no_lsl_count" : "lsl_count",
          xorriso->ino_behavior & 16 ?
-         "cheap_sorted_extract" : "normal_extract"); 
+         "cheap_sorted_extract" : "normal_extract",
+         xorriso->ino_behavior & 64 ?
+         "if_shared_ino" : "if_shared_content"); 
  if(!(is_default && no_defaults))
    Xorriso_status_result(xorriso,filter,fp,flag&2);
 

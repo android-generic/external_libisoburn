@@ -137,7 +137,7 @@ int Xorriso_new(struct XorrisO ** xorriso,char *progname, int flag)
  m->add_plainly= 0;
  m->split_size= 0;
  strcpy(m->list_delimiter, "--");
- m->ino_behavior= 1 | 2 | 4 | 32;      /* off:no_lsl_count */
+ m->ino_behavior= 1 | 2 | 4 | 32 | 64;     /* off:no_lsl_count:if_shared_ino */
  m->iso_level= 3;
  m->iso_level_is_default= 1;
  m->do_joliet= 0;

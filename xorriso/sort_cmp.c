@@ -47,6 +47,37 @@ int Xorriso__findi_sorted_ino_cmp(const void *p1, const void *p2)
 }
 
 
+/* For use by Xorriso_search_hardlinks() and Xorriso_search_in_hln_array().
+   Accepts non-empty data files as hardlink siblings even if they have
+   differing inode numbers, if they only share their content and have
+   identical attributes.
+   All others match only if the stricter demands of iso_node_cmp_ino(,0)
+   are fulfilled.
+*/
+int Xorriso__search_hl_cmp(const void *p1, const void *p2)
+{
+ int ret, cmp_flag= 0;
+ IsoNode *n1, *n2;
+ off_t s1, s2;
+
+ n1= *((IsoNode **) p1);
+ n2= *((IsoNode **) p2);
+
+ ret= Xorriso__node_lba_cmp(&n1, &n2);
+ if(ret)
+   return (ret > 0 ? 1 : -1);
+ if(iso_node_get_type(n1) == LIBISO_FILE &&
+    iso_node_get_type(n2) == LIBISO_FILE) {
+   s1= iso_file_get_size((IsoFile *) n1);
+   s2= iso_file_get_size((IsoFile *) n2);
+   if(s1 == s2 && s1 > 0)
+     cmp_flag= 1;
+ }
+ ret= iso_node_cmp_ino(n1, n2, cmp_flag);
+ return(ret);
+}
+
+
 /* Not suitable for qsort() but for cross-array comparisons.
    p1 and p2 are actually IsoNode *p1, IsoNode *p2
 */
@@ -136,8 +167,19 @@ int Xorriso_search_in_hln_array(struct XorrisO *xorriso,
 
  if(xorriso->hln_array == NULL || xorriso->hln_count <= 0)
    return(0);
- ret= Xorriso__search_node(xorriso->hln_array, xorriso->hln_count, 
-                           Xorriso__findi_sorted_ino_cmp, node, idx, 0);
+
+ if(xorriso->ino_behavior & (1 << 6)) {
+   /* Accept only if content is shared and iso_node_cmp_ino() == 0 */
+   ret= Xorriso__search_node(xorriso->hln_array, xorriso->hln_count, 
+                             Xorriso__findi_sorted_ino_cmp, node, idx, 0);
+ } else {
+   /* Accept content sharing non-empty data file even with
+      iso_node_cmp_ino() != 0
+   */
+   ret= Xorriso__search_node(xorriso->hln_array, xorriso->hln_count, 
+                             Xorriso__search_hl_cmp, node, idx, 0);
+ }
+
  return ret;
 }
 
