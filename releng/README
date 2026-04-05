@@ -122,29 +122,36 @@ the user or require sysadmin considerations before they are run:
     --priv_cmd pfexec
 
 ./manual_isojigdo -x ../xorriso/xorriso [-- [--md5 | --sha256]
-                                            [--iso_url URL] ]
+                                            [--iso_url URL] [--not_bootable]]
   Exercises the production of a bootable Debian GNU/Linux image and its Jigdo
   files. This test downloads by default a Debian daily image for amd64 of
   about 1 GB, extracts its content and composes a new image. Overall it 
-  needs about 5 GB of disk space in releng/releng_generated_data , for the
-  original ISO, unpacked content, and two generated ISOs.
-  This test will only work for Debian amd64 ISOs and only with GNU xorriso
-  or if libjte was installed already when libisofs was built. Further it needs
-  the program jigit-mkimage. Both are part of package jigit, version >= 1.22,
+  needs about 4 GB of disk space in releng/releng_generated_data: for the
+  original ISO, its unpacked content, and two generated ISOs.
+  Option --iso_url may be used to download a different original ISO.
+  In order to use an ISO from the local filesystem, create under ./releng
+  the directory releng_generated_data, copy the ISO into it, and write a dot
+  (".") into a file in releng_generated_data with the name of the ISO plus
+  the additional suffix ".url_dir".
+  Boot equipment will only be activated in the generated ISOs if the original
+  ISO image file has a name which indicates a Debian amd64 ISO and not
+  option --not_bootable is given.
+  debian-cd currently uses the --md5 format. In future it will use --sha256.
+  The user may face a prompt for input:
+    NOTE: An ISO image file of the same name is already present but the
+          directory path in its download URL does not match the given one.
+    Found: ...
+    Given: ...
+    Enter the word YES if you really want to re-use the found file.
+    Enter the word QUIT if you do not want to go on.
+    Any other input will cause the ISO image to be downloaded again.
+
+  ./manual_isojigdo will only work with GNU xorriso or if libjte was installed
+  already when libisofs was built. Further it needs the program jigit-mkimage.
+  libjte and jigit-mkimage are part of package jigit, version >= 1.22,
   available at:
     http://www.einval.com/~steve/software/JTE/
   Currently jigit builds only in GNU environments.
-  debian-cd currently uses the --md5 format. In future it will use --sha256.
-  If option --iso_url is used, then the user may face two questions:
-    WARNING: --iso_url image name is: ...file.name...
-    This does not indicate a Debian amd64 ISO image.
-    Enter the word YES if you really want to go on
-  and:
-    NOTE: --iso_url: An image file of the same name is already present
-                     but the directory path in its download URL does
-                     not match the given one.
-    Enter the word YES if you really want to re-use the found file.
-    Any other input will cause the image to be downloaded again.
 
 
 Any auto_* script can be run on its own. Some of them demand option -x.

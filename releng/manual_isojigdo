@@ -16,10 +16,12 @@ not_in_releng_exit() {
 print_specific_help() {
 cat << HLP
 Specific options (after separating argument "--"):
-       --md5          use MD5 checksums (default)
-       --sha256       use SHA256 checksums
-       --iso_url URL  use ISO image from given URL instead of
-                      http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/amd64/iso-cd/debian-testing-amd64-netinst.iso"
+       --md5           use MD5 checksums (default)
+       --sha256        use SHA256 checksums
+       --iso_url URL   use ISO image from given URL instead of
+                       http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/amd64/iso-cd/debian-testing-amd64-netinst.iso"
+       --not_bootable  do not make the generated ISOs bootable even if the
+                       original ISO is recognized as Debian amd64 ISO
 Overview:
        Match the resulting ISO image representation
        against the jigdo representation.
@@ -33,9 +35,11 @@ fi
 
 # Set default values for specific option variables.
 checksum_type=md5
+iso_url=
+is_debian_amd64=1
+make_bootable=1
 # Interpret specific options, they begin after the first --.
 next_is=ignore
-iso_url=
 for i in "$@"
 do
   if test "$next_is" = "ignore"
@@ -57,6 +61,9 @@ do
   elif test "$i" = "--iso_url"
   then
        next_is=iso_url
+  elif test "$i" = "--not_bootable"
+  then
+       make_bootable=0
   else
        echo >&2
        echo "Unknown test specific option: $i" >&2
@@ -86,64 +93,9 @@ IMG_EXTRACT_DIR=${GEN_DATA_DIR}/${SELF}_extracted_tree
 RELENG_DIR="${IMG_EXTRACT_DIR}"
 RELENG_ISOLINUX_BIN="isolinux/isolinux.bin"
 RELENG_BOOT_CAT="isolinux/boot.cat"
+RELENG_EFI_IMG="boot/grub/efi.img"
 RELENG_IMG=t1
 RES=""
-if test -n "$iso_url"
-then
-  echo "Will download ISO image from '$iso_url'"
-  REMOTE_URL="$(dirname "$iso_url")"
-  REMOTE_IMG="$(basename "$iso_url")"
-  if echo "${REMOTE_IMG}" | grep 'debian.*amd64.*\.iso' >/dev/null
-  then
-    dummy=dummy
-  else
-    echo
-    echo "WARNING: --iso_url image name is: ${REMOTE_IMG}"
-    echo "This does not indicate a Debian amd64 ISO image."
-    echo
-    echo "Enter the word YES if you really want to go on"
-    read despite
-    if test "$despite" = YES
-    then
-      echo "Warning about --iso_url image name overridden"
-    else
-      echo "Test run aborted"
-      cleanup
-      exit 11
-    fi
-  fi
-
-  if test -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}"
-  then
-    old_remote_url="$(cat "${TMP_DATA_DIR}"/manual_isojigdo_remote_url_dir)"
-    if test "$old_remote_url" = "${REMOTE_URL}"
-    then
-      dummy=dummy
-    else
-      echo
-      echo "NOTE: --iso_url: An image file of the same name is already present"
-      echo "                 but the directory path in its download URL does"
-      echo "                 not match the given one."
-      echo "Found: $old_remote_url"
-      echo "Given: ${REMOTE_URL}"
-      echo
-      echo "Enter the word YES if you really want to re-use the found file."
-      echo "Any other input will cause the image to be downloaded again."
-      read reuse
-      if test "$reuse" = "YES"
-      then
-        dummy=dummy
-      else
-        rm "${TMP_DATA_DIR}"/"${REMOTE_IMG}"
-        echo "Deleted the found image file"
-      fi
-    fi
-
-  fi
-else
-  REMOTE_URL="http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/amd64/iso-cd"
-  REMOTE_IMG="debian-testing-amd64-netinst.iso"
-fi
 
 # check for required items
 if [ "${RELENG_XORRISO}" = "" -o "${RELENG_DIR}" = "" -o "${RELENG_IMG}" = "" ]; then
@@ -151,7 +103,7 @@ if [ "${RELENG_XORRISO}" = "" -o "${RELENG_DIR}" = "" -o "${RELENG_IMG}" = "" ];
  exit 2
 fi
 
-# All must be set at this point
+# Check for prerequisites
 printf "${SELF}: Config items:"
 printf "\n\txorriso_cmd=${RELENG_XORRISO}\n\tIN_dir=${RELENG_DIR}\n\tOUT_image=${RELENG_IMG}.iso"
 printf "\n\tIN_isolinux=${RELENG_ISOLINUX_BIN}\n\tOUT_bootcat=${RELENG_BOOT_CAT}\n"
@@ -178,12 +130,81 @@ case ${RETCODE_VER_JTE} in
        ;;
 esac
 
+# Determine the ISO download URL
+if test -n "$iso_url"
+then
+  echo "Will download ISO image from '$iso_url'"
+  REMOTE_URL="$(dirname "$iso_url")"
+  REMOTE_IMG="$(basename "$iso_url")"
+  REMOTE_URL_DIR_FILE=${REMOTE_IMG}.url_dir
+  if echo "${REMOTE_IMG}" | grep 'debian.*amd64.*\.iso' >/dev/null
+  then
+    dummy=dummy
+  else
+    is_debian_amd64=0
+    make_bootable=0
+    echo
+    echo "NOTE: --iso_url image name is: ${REMOTE_IMG}"
+    echo "      This does not indicate a Debian amd64 ISO image."
+    echo "      No boot equipment will be activated in the generated ISOs."
+    echo
+  fi
+
+else
+  REMOTE_URL="http://cdimage.debian.org/cdimage/daily-builds/daily/arch-latest/amd64/iso-cd"
+  REMOTE_IMG="debian-testing-amd64-netinst.iso"
+  REMOTE_URL_DIR_FILE=${REMOTE_IMG}.url_dir
+fi
+
+if test -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}"
+then
+  if test -r "${TMP_DATA_DIR}/${REMOTE_URL_DIR_FILE}"
+  then
+    old_remote_url="$(cat "${TMP_DATA_DIR}/${REMOTE_URL_DIR_FILE}")"
+  else
+    old_remote_url="file-not-found:${REMOTE_URL_DIR_FILE}"
+  fi
+  if test "$old_remote_url" = "${REMOTE_URL}"
+  then
+    dummy=dummy
+  else
+    echo
+    echo "NOTE: An ISO image file of the same name is already present but the"
+    echo "      directory path in its download URL does not match the given one."
+    echo "Found: $old_remote_url"
+    echo "Given: ${REMOTE_URL}"
+    echo
+    echo "Enter the word YES if you really want to re-use the found file."
+    echo "Enter the word QUIT if you do not want to go on."
+    echo "Any other input will cause the ISO image to be downloaded again."
+    read reuse
+    if test "$reuse" = "YES"
+    then
+      if test -r "${TMP_DATA_DIR}/${REMOTE_URL_DIR_FILE}"
+      then
+        dummy=dummy
+      else
+        # create missing .url_dir file
+        echo -n "${REMOTE_URL}" >"${TMP_DATA_DIR}/${REMOTE_URL_DIR_FILE}"
+      fi
+    elif test "$reuse" = "QUIT"
+    then
+      echo "Test run aborted"
+      cleanup
+      exit 11
+    else
+      rm "${TMP_DATA_DIR}"/"${REMOTE_IMG}"
+      echo "Deleted the found image file"
+    fi
+  fi
+fi
+
 # grab remote ISO image, to decompose
 if [ -L "${TMP_DATA_DIR}"/"${REMOTE_IMG}" ]; then
  printf "\n${SELF}: Found symbolic link ${TMP_DATA_DIR}"/"${REMOTE_IMG}\n"
  ls -ld ${TMP_DATA_DIR}"/"${REMOTE_IMG}
 elif [ ! -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}" ]; then
- echo -n >"${TMP_DATA_DIR}"/manual_isojigdo_remote_url_dir
+ echo -n >"${TMP_DATA_DIR}/${REMOTE_URL_DIR_FILE}"
  printf "\n${SELF}: Downloading ${REMOTE_URL}/${REMOTE_IMG}\n"
  if wget -V >/dev/null 2>&1
  then
@@ -205,7 +226,7 @@ elif [ ! -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}" ]; then
  case ${WGET_RET} in
      0)
       echo -e "\n${SELF}: Downloading successfully completed.\n"
-      echo -n "${REMOTE_URL}" >"${TMP_DATA_DIR}"/manual_isojigdo_remote_url_dir
+      echo -n "${REMOTE_URL}" >"${TMP_DATA_DIR}/${REMOTE_URL_DIR_FILE}"
      ;;
      *)
       echo -e "\nFAIL : ${SELF} : wget returned code: $WGET_RET\n"
@@ -227,11 +248,12 @@ else
  mkdir "${IMG_EXTRACT_DIR}"
 fi
 
-# extract image content
+# extract image content (-hardlinks if_shared_content is new in xorriso-1.5.9
+#                        It hardlinks files which share their non-zero content)
 CMD_EXTRACT="${RELENG_XORRISO} -indev ${TMP_DATA_DIR}/${REMOTE_IMG} \
         -osirrox on:auto_chmod_on \
-        -hardlinks on \
-	-extract / ${IMG_EXTRACT_DIR} \
+        -hardlinks on:if_shared_content \
+        -extract / ${IMG_EXTRACT_DIR} \
 "
 
 # TODO: drop set +e|-e block, catch exit code instead when 
@@ -241,24 +263,11 @@ set +e
 ${CMD_EXTRACT}
 set -e
 
-# grab an MBR
-ISOHYBRID_MBR="${GEN_DATA_DIR}/isohybrid.mbr"
-dd if="${TMP_DATA_DIR}/${REMOTE_IMG}" bs=1K count=32 of="${ISOHYBRID_MBR}"
-
-# create FAT partition
-APPEND_PART="${GEN_DATA_DIR}/fatpart.fat"
-MKFS_MSDOS="/sbin/mkfs.msdos"
-if [ -x "${MKFS_MSDOS}" ]; then
- "${MKFS_MSDOS}" -n Bla -C "${APPEND_PART}" 8192
- APPEND_PART_CMD="-append_partition 2 0x01 ${APPEND_PART}"
-else
- APPEND_PART_CMD=
-
-#  printf "\nFAIL : ${SELF} : Not found: ${MKFS_MSDOS}"
-#  printf "\n${SELF}: Not found: "${MKFS_MSDOS}". Install dosfstools."
-#  printf "\n${SELF}: http://www.daniel-baumann.ch/software/dosfstools/\n"
-#  cleanup
-#  exit 7
+if test "$make_bootable" = 1
+then
+  # grab the original MBR
+  ISOHYBRID_MBR="${GEN_DATA_DIR}/isohybrid.mbr"
+  dd if="${TMP_DATA_DIR}/${REMOTE_IMG}" bs=512 count=1 of="${ISOHYBRID_MBR}"
 fi
 
 # GENERAL section
@@ -268,24 +277,33 @@ CMD="${RELENG_XORRISO} \
  -o ${GEN_DATA_DIR}/${RELENG_IMG}.iso \
  -R \
  -V ISOJIGDO \
- -partition_offset 16 \
  -J -joliet-long \
 "
 
 # BOOT section
-if [ -f "${IMG_EXTRACT_DIR}"/"${RELENG_ISOLINUX_BIN}" -a -f "${ISOHYBRID_MBR}" ]
+if test "$make_bootable" = 1
 then
-CMD="$CMD \
- -b ${RELENG_ISOLINUX_BIN} \
- -c ${RELENG_BOOT_CAT} \
- -no-emul-boot -boot-load-size 4 -boot-info-table \
- -isohybrid-mbr ${ISOHYBRID_MBR} \
- -partition_offset 16 \
+  if [ -f "${IMG_EXTRACT_DIR}"/"${RELENG_ISOLINUX_BIN}" \
+       -a -f "${ISOHYBRID_MBR}" ]
+  then
+    CMD="$CMD \
+     -b ${RELENG_ISOLINUX_BIN} \
+     -c ${RELENG_BOOT_CAT} \
+     -no-emul-boot -boot-load-size 4 -boot-info-table \
+     -isohybrid-mbr ${ISOHYBRID_MBR} \
 "
+    if test -f ${IMG_EXTRACT_DIR}/${RELENG_EFI_IMG}
+    then
+      CMD="$CMD -eltorito-alt-boot \
+ -e ${RELENG_EFI_IMG} \
+ -no-emul-boot \
+ -isohybrid-gpt-basdat \
+ -isohybrid-apm-hfsplus \
+"
+    fi
+  fi
 else
- printf "\n${SELF}: FAIL to compose the boot section.\n"
- cleanup
- exit 8
+  printf "\n${SELF}: Omitting composition of boot equipment.\n\n"
 fi
 if [ -n "${APPEND_PART_CMD}" -a -f "${APPEND_PART}" ]; then
 CMD="$CMD \
@@ -354,6 +372,13 @@ else
  exit 10
 fi
 
+if test "$make_bootable" = 1
+then
+  printf "\nInspecting boot equipment of new ISO:\n"
+  ${RELENG_XORRISO} -indev ${GEN_DATA_DIR}/${RELENG_IMG}.new \
+                    -report_el_torito plain -report_system_area plain
+fi
+
 # trap the exit code of diff and let the Universe explode
 diff ${GEN_DATA_DIR}/${RELENG_IMG}.iso ${GEN_DATA_DIR}/${RELENG_IMG}.new
 DIFF_RET="$?"
@@ -367,22 +392,30 @@ case ${DIFF_RET} in
 esac
 
 # sort out the cruft
-echo "Size of releng_generated_data:  $(du -s releng_generated_data)"
+echo "du -s ${TMP_DATA_DIR} :  $(du -s ${TMP_DATA_DIR})"
 cleanup
 
 # warn about downloaded image left behind
 if [ -f "${TMP_DATA_DIR}"/"${REMOTE_IMG}" ]; then
  printf "${SELF}: Leaving "
  ls -sh "${TMP_DATA_DIR}"/"${REMOTE_IMG}"
+ if test -r "${TMP_DATA_DIR}"/"${REMOTE_URL_DIR_FILE}"
+ then
+   printf "${SELF}: Leaving "
+   ls -sh "${TMP_DATA_DIR}"/"${REMOTE_URL_DIR_FILE}"
+ fi
 fi
 
 # last hints
 if [ -d ${GEN_DATA_DIR} ]; then
  printf "\n${SELF}: HINT: manual checks remained to be done:\n"
- printf " * ${GEN_DATA_DIR}/${RELENG_IMG}.iso boots from USB stick and/or optical media.\n"
- printf " * appended FAT partition is mountable.\n"
- printf " * xorriso -indev ${GEN_DATA_DIR}/${RELENG_IMG}.iso -pvd_info\n"
- printf " * fdisk -lu ${GEN_DATA_DIR}/${RELENG_IMG}.iso\n"
+ if test "$make_bootable" = 1
+ then
+   printf " * ${GEN_DATA_DIR}/${RELENG_IMG}.new boots via Legacy BIOS/CSM\n"
+   printf "   and EFI from USB stick and/or optical media.\n"
+   printf " * fdisk -lu ${GEN_DATA_DIR}/${RELENG_IMG}.new\n"
+ fi
+ printf " * xorriso -indev ${GEN_DATA_DIR}/${RELENG_IMG}.new -pvd_info\n"
 fi
 
 exit 0
