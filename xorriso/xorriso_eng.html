@@ -507,23 +507,23 @@ files or trees to disk:
 <P>
 <DL>
 <DT><H3>Download as source code (see README):</H3></DT>
-<DD><A HREF="xorriso-1.5.8.tar.gz">xorriso-1.5.8.tar.gz</A>
+<DD><A HREF="xorriso-1.5.8.pl01.tar.gz">xorriso-1.5.8.pl01.tar.gz</A>
 (2925 KiB).
 </DD>
-<DD>(Released 02 Apr 2026)</DD>
-<DD><A HREF="xorriso-1.5.8.tar.gz.sig">xorriso-1.5.8.tar.gz.sig</A></DD>
+<DD>(Released 07 Apr 2026)</DD>
+<DD><A HREF="xorriso-1.5.8.pl01.tar.gz.sig">xorriso-1.5.8.pl01.tar.gz.sig</A></DD>
 <DD>
 (detached GPG signature for verification by either
 <BR>
 <KBD>wget https://ftp.gnu.org/gnu/gnu-keyring.gpg</KBD>
 <BR>
-<KBD>gpg --with-fingerprint --keyring ./gnu-keyring.gpg --verify xorriso-1.5.8.tar.gz.sig</KBD>
+<KBD>gpg --with-fingerprint --keyring ./gnu-keyring.gpg --verify xorriso-1.5.8.pl01.tar.gz.sig</KBD>
 <BR>
 or
 <BR>
 <KBD>gpg --keyserver keyserver.ubuntu.com --recv-keys ABC0A854</KBD>
 <BR>
-<KBD>gpg --with-fingerprint --verify xorriso-1.5.8.tar.gz.sig</KBD>
+<KBD>gpg --with-fingerprint --verify xorriso-1.5.8.pl01.tar.gz.sig</KBD>
 <BR>
 Both should confirm
 <BR>
@@ -538,7 +538,7 @@ Primary key fingerprint: 44BC 9FD0 D688 EB00 7C4D  D029 E9CB DFC0 ABC0 A854
 <DD>
 Also on <A HREF="http://www.gnu.org/prep/ftp.html">
 mirrors of ftp://ftp.gnu.org/gnu/ </A>
-as xorriso/xorriso-1.5.8.tar.gz
+as xorriso/xorriso-1.5.8.pl01.tar.gz
 </DD>
 </DL>
 </DD>
@@ -657,6 +657,25 @@ in the checksum tag of the relocated superblock
 </P>
 
 <P>
+Bug fixes towards deprecated version xorriso-1.5.8:
+<UL>
+<LI>
+The meaning of parameters "off" and "on" with command -projid was interchanged,
+which led to SORRY messages when inserting files from Linux filesystems which
+do not support ioctl(FS_IOC_FSGETXATTR) (NFS, ISO 9660, FAT, ...).
+<BR>
+The problem did not appear:
+<BR>
+if no -projid is performed and no -indev is chosen,
+<BR>
+or if -projid is performed before -outdev and no -indev is chosen,
+<BR>
+or if the -as mkisofs emulation is used for the whole xorriso run.
+</LI>
+</UL>
+</P>
+
+<P>
 Enhancements towards previous stable version xorriso-1.5.6.pl02:
 <UL>
 <LI>
@@ -760,7 +779,7 @@ libburnia project and the legal intentions of
 <DD>(founded by Derek Foreman and Ben Jansens,
 developed and maintained since August 2006 by
 Thomas Schmitt from team of libburnia-project.org)</DD>
-<DT>libisofs-1.5.8</DT>
+<DT>libisofs-1.5.8.pl01</DT>
 <DD>operates on ISO 9660 filesystem images.</DD>
 <DD>(By Vreixo Formoso, Mario Danic and Thomas Schmitt
 from team of libburnia-project.org. HFS+ code by Vladimir Serbinenko.)</DD>
@@ -788,7 +807,17 @@ cdrecord and mkisofs.</DT>
 <P>
 <DL>
 <DT><H3>Development snapshot, version 1.5.9 :</H3></DT>
-<DD>Bug fixes towards stable version 1.5.8:
+<DD>Bug fixes towards deprecated version xorriso-1.5.8:
+<UL>
+<LI>
+The meaning of parameters "off" and "on" with command -projid was
+interchanged, which led to SORRY messages when inserting files from
+Linux filesystems which do not support ioctl(FS_IOC_FSGETXATTR)
+(NFS, ISO 9660, FAT, ...).
+</LI>
+</UL>
+</DD>
+<DD>Bug fixes towards stable version 1.5.8.pl01:
 <UL>
 <LI>- none yet -</LI>
 <!-- 
@@ -798,7 +827,9 @@ cdrecord and mkisofs.</DT>
 </DD>
 <DD>Enhancements towards stable version 1.5.8:
 <UL>
-<LI>- none yet -</LI>
+<LI>
+New -hardlinks modes "if_shared_content" and "if_shared_ino"
+</LI>
 <!-- 
 <LI>- none yet -</LI>
  -->

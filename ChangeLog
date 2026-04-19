@@ -1,7 +1,18 @@
 git clone git@dev.lovelyhq.com:libburnia/libburn.git
 (to become libburn-1.6.0 or higher)
 ===============================================================================
-- no novelties yet -
+* New -hardlinks modes "if_shared_content" and "if_shared_ino"
+
+GNU xorriso-1.5.8.pl01.tar.gz  Tue Apr 07 2026
+===============================================================================
+* Bug fix: The meaning of parameters "off" and "on" with command -projid was
+           interchanged, which led to SORRY messages when inserting files from
+           Linux filesystems which do not support ioctl(FS_IOC_FSGETXATTR)
+           (NFS, ISO 9660, FAT, ...).
+           The problem did not appear:
+           if no -projid is performed and no -indev is chosen,
+           or if -projid is performed before -outdev and no -indev is chosen,
+           or if the -as mkisofs emulation is used for the whole xorriso run.
 
 libisoburn-1.5.6.tar.gz  Thu Apr 02 2026
 ===============================================================================

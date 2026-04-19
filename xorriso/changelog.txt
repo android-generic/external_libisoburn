@@ -22098,6 +22098,16 @@ Corrected headline of ChangeLog
 * New command -perform_opc
 * New -as cdrecord options --perform_opc and --perform_opc_growisofs
 
+------------------------------ release - xorriso-1.5.8.pl01 - 2026.04.07.150001
+* Bug fix: The meaning of parameters "off" and "on" with command -projid was
+           interchanged, which led to SORRY messages when inserting files from
+           Linux filesystems which do not support ioctl(FS_IOC_FSGETXATTR)
+           (NFS, ISO 9660, FAT, ...).
+           The problem did not appear:
+           if no -projid is performed and no -indev is chosen,
+           or if -projid is performed before -outdev and no -indev is chosen,
+           or if the -as mkisofs emulation is used for the whole xorriso run.
+
 
 2026.04.01.194818  [a94e78d]
 configure.ac
@@ -22131,20 +22141,63 @@ test/merge_debian_isos.1
 test/merge_debian_isos.info
 Made number transition to 1.5.9
 
-  []
+03 Apr  [3455716]
 ChangeLog
+xorriso/changelog.txt
+Updated change log
+
+03 Apr 2026  [ba6991c]
+releng/README
+releng/manual_isojigdo
+New option --iso_url in manual_isojigdo, now using daily Debian amd64 ISO
+as default
+
+2026.04.04.203326  [9da63f4]
+libisoburn/libisoburn.h
+Demanding libisofs-1.5.9
+
+2026.04.04.205843  [164a8ef]
+xorriso/xorriso_private.h
+xorriso/base_obj.c
+xorriso/opts_d_h.c
+xorriso/text_io.c
+xorriso/iso_tree.c
+xorriso/sort_cmp.h
+xorriso/sort_cmp.c
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+New -hardlinks modes "if_shared_content" and "if_shared_ino"
+
+05 Apr 2026  [2605a25]
+releng/README
+releng/manual_isojigdo
+Creating EFI boot equipment when testing with EFI capable Debian amd64 ISO
+
+19 Apr 2026  [f33c416]
+xorriso/xorriso.texi 
+xorriso/xorriso.1 
+xorriso/xorriso.info 
+xorriso/xorrisofs.texi 
+xorriso/xorrisofs.1 
+xorriso/xorrisofs.info 
+xorriso/xorrecord.texi
+xorriso/xorrecord.1
+xorriso/xorrecord.info
+Removed the germanism "eventual" from man pages
+
+19 Apr 2026  []
+ChangeLog
+xorriso/xorriso_eng.html
 xorriso/changelog.txt
 Updated change log and web page
 
-  []
-releng/README
-releng/manual_isojigdo
-New option --iso_url in manual_isojigdo, now using daily Debian amd64 as default
+------------------------------------ cycle  - xorriso-1.5.9 - 2026.04.19.121800
+* New -hardlinks modes "if_shared_content" and "if_shared_ino"
 
->>> Let
-      xorriso -hardlinks "on" -extract /mnt/iso /
-    create hardlink pairs for the firmware files in Debian ISOs which
-    share the same content extents
+
+>>> Explore whether the boot preparation in releng/manual_isojigdo can be
+    extended to other Debian arches beyond "amd64"
 
 
 >>> Evaluate post/cdrskin/C60206_libisoburn-diff.txt
@@ -22169,6 +22222,8 @@ xorriso/changelog.txt
 Updated change log and web page
 
 ------------------------------------ cycle  - xorriso-1.5.9 - 
+* New -hardlinks modes "if_shared_content" and "if_shared_ino"
+
 
   []
 ChangeLog
