@@ -1031,7 +1031,7 @@ the System Area.
      entry of the El Torito boot catalog.  It will be marked as suitable
      for EFI.
      Option -e should be followed by option -no-emul-boot and no other
-     El Torito options before an eventual -eltorito-alt-boot.
+     El Torito options before possibly -eltorito-alt-boot.
 --efi-boot iso_rr_path
      Perform -eltorito-alt-boot, option -e with the given iso_rr_path,
      -no-emul-boot, and again -eltorito-alt-boot.  This gesture is used
@@ -1767,7 +1767,7 @@ to arbitrary paths in the ISO image.
    /datafile
 /dir
 
-   Eventually needed parent directories in the image will be created
+   Any needed parent directories in the image will be created
 automatically:
 
    /datafiles/file1=/home/me/datafile
@@ -2739,25 +2739,25 @@ Node: SetExtras23873
 Node: SetHide37429
 Node: ImageId39428
 Node: Bootable46511
-Node: SystemArea52944
-Node: Charset74255
-Node: Jigdo75280
-Node: Miscellaneous80250
-Node: Reproducible82850
-Node: Examples85356
-Node: ExSimple85850
-Node: ExGraft86333
-Node: ExMkisofs87633
-Node: ExGrowisofs89441
-Node: ExIncBackup90631
-Node: ExIncBckAcc93807
-Node: ExBootable95512
-Node: Files99694
-Node: Environ100789
-Node: Seealso101207
-Node: Bugreport101908
-Node: Legal102501
-Node: CommandIdx103398
-Node: ConceptIdx121414
+Node: SystemArea52941
+Node: Charset74252
+Node: Jigdo75277
+Node: Miscellaneous80247
+Node: Reproducible82847
+Node: Examples85353
+Node: ExSimple85847
+Node: ExGraft86330
+Node: ExMkisofs87623
+Node: ExGrowisofs89431
+Node: ExIncBackup90621
+Node: ExIncBckAcc93797
+Node: ExBootable95502
+Node: Files99684
+Node: Environ100779
+Node: Seealso101197
+Node: Bugreport101898
+Node: Legal102491
+Node: CommandIdx103388
+Node: ConceptIdx121404
 
 End Tag Table

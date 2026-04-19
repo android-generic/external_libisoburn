@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISO 1 "Version 1.5.9, Apr 04, 2026"
+@c man .TH XORRISO 1 "Version 1.5.9, Apr 15, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -2187,11 +2187,11 @@ Less general than above occasions:
 @strong{pattern} is mount and link hopping, but only during -disk_pattern
 expansion.
 @*
-@strong{param} is link hopping for parameter words (after eventual pattern
+@strong{param} is link hopping for parameter words (after possible pattern
 expansion).
 If enabled then -ls*x will show the link targets rather than the links
 themselves. -du*x, -findx, and -add will process the link targets but not
-follow links in an eventual directory tree below the targets (unless "link"
+follow links in a directory tree below the targets (unless "link"
 is enabled). -cut_out will process link targets.
 @*
 Occasions can be combined in a colon separated list. All occasions
@@ -2387,7 +2387,7 @@ number or the name of a user known to the operating system.
 @item -chown_r uid iso_rr_path [***]
 @kindex -chown_r   sets ownership in ISO image
 @cindex Ownership, in ISO image, -chown_r
-Like -chown but affecting all files below eventual directories.
+Like -chown but affecting all files below directories.
 @c man .TP
 @item -chgrp gid iso_rr_path [***]
 @kindex -chgrp   sets group in ISO image
@@ -2398,7 +2398,7 @@ decimal number or the name of a group known to the operating system.
 @item -chgrp_r gid iso_rr_path [***]
 @kindex -chgrp_r   sets group in ISO image
 @cindex Group, in ISO image, -chgrp_r
-Like -chgrp but affecting all files below eventual directories.
+Like -chgrp but affecting all files below directories.
 @c man .TP
 @item -chmod mode iso_rr_path [***]
 @kindex -chmod   sets permissions in ISO image
@@ -2424,7 +2424,7 @@ For octal numbers see man 2 stat.
 @item -chmod_r mode iso_rr_path [***]
 @kindex -chmod_r   sets permissions in ISO image
 @cindex Permissions, in ISO image, -chmod_r
-Like -chmod but affecting all files below eventual directories.
+Like -chmod but affecting all files below directories.
 @c man .TP
 @item -setfacl acl_text iso_rr_path [***]
 @kindex -setfacl   sets ACL in ISO image
@@ -2646,7 +2646,7 @@ value.
 @item -alter_date_r type timestring iso_rr_path [***]
 @kindex -alter_date_r   sets timestamps in ISO image
 @cindex Timestamps, set in ISO image, -alter_date_r
-Like -alter_date but affecting all files below eventual directories.
+Like -alter_date but affecting all files below directories.
 @c man .TP
 @item -hide hide_state iso_rr_path [***]
 @kindex -hide   excludes file names from directory trees
@@ -3016,7 +3016,7 @@ removes the found iso_rr_path if it was visited by one or more previous actions
 the update actions is removed in any case.
 @*
 @item clear_merge
-removes an eventual marking from action "update_merge".
+removes a marking from action "update_merge".
 @*
 @item report_damage
 classifies files whether they hit a data block that is
@@ -3343,7 +3343,7 @@ explicitly execute -changes_pending "yes".
 @item -set_filter_r name iso_rr_path [***]
 @kindex -set_filter_r   applies filter to file tree
 @cindex Filter, apply to file tree, -set_filter_r
-Like -set_filter but affecting all data files below eventual directories.
+Like -set_filter but affecting all data files below directories.
 @end table
 @c man .TP
 @c man .B Writing the result, drive control:
@@ -3554,7 +3554,7 @@ speed as possible.
 At the end of the list, "Write speed L" and "Write speed H"
 are the best guesses for lower and upper write speed limit.
 "Write speed l" and "Write speed h" may appear only with CD
-and eventually override the list of other speed offers.
+and override the list of other speed offers.
 @*
 Only if the drive reports contradicting speed information there will appear
 "Write speed 0", which tells the outcome of speed selection by command
@@ -5614,7 +5614,7 @@ before blanking or formatting media,
 @*
 before ending the program.
 @*
-With setting "tree" the reassuring prompt will appear for an eventual
+With setting "tree" the reassuring prompt will appear for a
 directory only once and not for each file in its whole subtree.
 @*
 Setting "off" silently kills any kind of image file object and performs
@@ -6040,7 +6040,7 @@ the ISO image while command -acl was set to "on".
 @item -getfacl_r iso_rr_pattern [***]
 @kindex -getfacl_r   shows ACL in ISO image
 @cindex ACL, show in ISO image, -getfacl_r
-Like -gefacl but listing recursively the whole file trees underneath eventual
+Like -gefacl but listing recursively the whole file trees underneath
 directories.
 @c man .TP
 @item -getfattr iso_rr_pattern [***]
@@ -6226,8 +6226,8 @@ project id numbers among the files which were matched by the find tests.
 @item -compare disk_path iso_rr_path
 @kindex -compare   reports ISO/disk differences
 @cindex Verify, compare ISO and disk file, -compare
-Compare attributes and eventual data file content of a fileobject in the
-local filesystem with a file object in the ISO image. The iso_rr_path may
+Compare attributes and in case of a data file the content of a fileobject in
+the local filesystem with a file object in the ISO image. The iso_rr_path may
 well point to an image file object which is not yet committed, i.e. of which
 the data content still resides in the local filesystem. Such data content is
 prone to externally caused changes.

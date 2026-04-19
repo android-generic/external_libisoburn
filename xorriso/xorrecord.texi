@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRECORD 1 "Version 1.5.9, Apr 01, 2026"
+@c man .TH XORRECORD 1 "Version 1.5.9, Apr 19, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -491,7 +491,7 @@ This option cannot be applied to DVD-R DL or to DVD-RW which were blanked
 by mode "deformat_quickest". Option --multi_if_possible
 may automatically recognize and handle this situation.
 @*
-In order to have all filesystem content accessible, the eventual ISO-9660
+In order to have all content of an ISO 9660 filesystem accessible, the
 filesystem of a follow-up
 session needs to be prepared in a special way by the filesystem formatter
 program. mkisofs, genisoimage, and xorrisofs expect particular info about
@@ -499,7 +499,7 @@ the situation which can be retrieved by @command{xorrecord} option -msinfo.
 @*
 With overwritable DVD or BD media, -multi cannot mark the end of the session.
 So when adding a new session, this end has to be determined from the payload.
-Currently only ISO-9660 filesystems can be used that way. See option
+Currently only ISO 9660 filesystems can be used that way. See option
 @strong{--grow_overwriteable_iso}.
 @c man .TP
 @item -dummy
@@ -790,8 +790,8 @@ This option implies option -isosize and therefore demands that the track
 source is a ISO 9660 filesystem image.
 @*
 With overwritable media and no option blank=fast|all present it expands an
-eventual ISO 9660 filesystem on media. It is assumed that this image's inner
-size description points to the end of the valuable data.
+ISO 9660 filesystem on media. It is assumed that this filesystem's inner
+size description tells the end of the valuable data.
 Overwritable media with a recognizable ISO 9660 size will be regarded as
 appendable rather than as blank. I.e. options -msinfo and -toc will work.
 -toc will always show a single session with its size increasing with

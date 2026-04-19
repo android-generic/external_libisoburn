@@ -336,14 +336,14 @@ blank=mode
      This option cannot be applied to DVD-R DL or to DVD-RW which were
      blanked by mode "deformat_quickest".  Option -multi_if_possible may
      automatically recognize and handle this situation.
-     In order to have all filesystem content accessible, the eventual
-     ISO-9660 filesystem of a follow-up session needs to be prepared in
-     a special way by the filesystem formatter program.  mkisofs,
+     In order to have all content of an ISO 9660 filesystem accessible,
+     the filesystem of a follow-up session needs to be prepared in a
+     special way by the filesystem formatter program.  mkisofs,
      genisoimage, and xorrisofs expect particular info about the
      situation which can be retrieved by 'xorrecord' option -msinfo.
      With overwritable DVD or BD media, -multi cannot mark the end of
      the session.  So when adding a new session, this end has to be
-     determined from the payload.  Currently only ISO-9660 filesystems
+     determined from the payload.  Currently only ISO 9660 filesystems
      can be used that way.  See option *-grow_overwriteable_iso*.
 -dummy
      Try to perform the drive operations without actually affecting the
@@ -541,12 +541,12 @@ drive_scsi_dev_family=sr|scd|sg|default
      option implies option -isosize and therefore demands that the track
      source is a ISO 9660 filesystem image.
      With overwritable media and no option blank=fast|all present it
-     expands an eventual ISO 9660 filesystem on media.  It is assumed
-     that this image's inner size description points to the end of the
-     valuable data.  Overwritable media with a recognizable ISO 9660
-     size will be regarded as appendable rather than as blank.  I.e.
-     options -msinfo and -toc will work.  -toc will always show a single
-     session with its size increasing with every added ISO 9660 image.
+     expands an ISO 9660 filesystem on media.  It is assumed that this
+     filesystem's inner size description tells the end of the valuable
+     data.  Overwritable media with a recognizable ISO 9660 size will be
+     regarded as appendable rather than as blank.  I.e.  options -msinfo
+     and -toc will work.  -toc will always show a single session with
+     its size increasing with every added ISO 9660 image.
 --multi_if_possible
      Apply option -multi if the medium is suitable.  Not suitable are
      DVD-R DL and DVD-RW, which were blanked with mode
@@ -1078,23 +1078,23 @@ Node: Options5885
 Node: DriveAddr6253
 Node: Inquire7618
 Node: SetBurn10487
-Node: Verbose21111
-Node: NonCdrecord22661
-Node: Examples32316
-Node: ExDevices32977
-Node: ExMedium33195
-Node: ExBlank33458
-Node: ExFormat33679
-Node: ExDeformat34197
-Node: ExIsoSingle34464
-Node: ExIsoMulti34748
-Node: ExIsoFly36492
-Node: ExAfio37684
-Node: Files38682
-Node: Seealso39238
-Node: Bugreport39601
-Node: Legal40192
-Node: CommandIdx41121
-Node: ConceptIdx45107
+Node: Verbose21108
+Node: NonCdrecord22658
+Node: Examples32306
+Node: ExDevices32967
+Node: ExMedium33185
+Node: ExBlank33448
+Node: ExFormat33669
+Node: ExDeformat34187
+Node: ExIsoSingle34454
+Node: ExIsoMulti34738
+Node: ExIsoFly36482
+Node: ExAfio37674
+Node: Files38672
+Node: Seealso39228
+Node: Bugreport39591
+Node: Legal40182
+Node: CommandIdx41111
+Node: ConceptIdx45097
 
 End Tag Table

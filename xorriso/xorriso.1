@@ -9,7 +9,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH XORRISO 1 "Version 1.5.9, Apr 04, 2026"
+.TH XORRISO 1 "Version 1.5.9, Apr 15, 2026"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -1039,9 +1039,8 @@ from an ISO filesystem create hardlink relations between files which share
 their content in the ISO filesystem and have identical file attributes.
 By default setting \-hardlinks "if_shared_ino" they also need to have identical
 inode numbers. The setting "if_shared_content" enables hardlinking of files
-which have different inode numbers. E.g. because they were recorded with
-\-compliance "old_rr" or because the recorded inode numbers were fabricated
-by a filesystem driver like Linux "mount \-t iso9660".
+which have different inode numbers, e.g. because they were recorded with
+\-compliance "old_rr".
 .br
 The normal scope of hardlink detection and extraction is from image load
 to image load. One may give up the accumulated hard link addresses
@@ -1841,11 +1840,11 @@ Less general than above occasions:
 \fBpattern\fR is mount and link hopping, but only during \-disk_pattern
 expansion.
 .br
-\fBparam\fR is link hopping for parameter words (after eventual pattern
+\fBparam\fR is link hopping for parameter words (after possible pattern
 expansion).
 If enabled then \-ls*x will show the link targets rather than the links
 themselves. \-du*x, \-findx, and \-add will process the link targets but not
-follow links in an eventual directory tree below the targets (unless "link"
+follow links in a directory tree below the targets (unless "link"
 is enabled). \-cut_out will process link targets.
 .br
 Occasions can be combined in a colon separated list. All occasions
@@ -2011,14 +2010,14 @@ Set ownership of file objects in the ISO image. uid may either be a decimal
 number or the name of a user known to the operating system.
 .TP
 \fB\-chown_r\fR uid iso_rr_path [***]
-Like \-chown but affecting all files below eventual directories.
+Like \-chown but affecting all files below directories.
 .TP
 \fB\-chgrp\fR gid iso_rr_path [***]
 Set group attribute of file objects in the ISO image. gid  may either be a
 decimal number or the name of a group known to the operating system.
 .TP
 \fB\-chgrp_r\fR gid iso_rr_path [***]
-Like \-chgrp but affecting all files below eventual directories.
+Like \-chgrp but affecting all files below directories.
 .TP
 \fB\-chmod\fR mode iso_rr_path [***]
 Equivalent to shell command chmod in the ISO image.
@@ -2040,7 +2039,7 @@ r=read, w=write, x=execute|inspect, s=setuid|setgid, t=sticky bit
 For octal numbers see man 2 stat.
 .TP
 \fB\-chmod_r\fR mode iso_rr_path [***]
-Like \-chmod but affecting all files below eventual directories.
+Like \-chmod but affecting all files below directories.
 .TP
 \fB\-setfacl\fR acl_text iso_rr_path [***]
 Attach the given ACL to the given iso_rr_paths. If the files already have
@@ -2238,7 +2237,7 @@ timestamps at \-commit time. Command \-volume_date "uuid" can set this time
 value.
 .TP
 \fB\-alter_date_r\fR type timestring iso_rr_path [***]
-Like \-alter_date but affecting all files below eventual directories.
+Like \-alter_date but affecting all files below directories.
 .TP
 \fB\-hide\fR hide_state iso_rr_path [***]
 Prevent the names of the given files from showing up in the directory trees
@@ -2578,7 +2577,7 @@ removes the found iso_rr_path if it was visited by one or more previous actions
 the update actions is removed in any case.
 .br
 \fBclear_merge\fR
-removes an eventual marking from action "update_merge".
+removes a marking from action "update_merge".
 .br
 \fBreport_damage\fR
 classifies files whether they hit a data block that is
@@ -2887,7 +2886,7 @@ If the filter manipulations shall be the only changes in a write run, then
 explicitly execute \-changes_pending "yes".
 .TP
 \fB\-set_filter_r\fR name iso_rr_path [***]
-Like \-set_filter but affecting all data files below eventual directories.
+Like \-set_filter but affecting all data files below directories.
 .TP
 .B Writing the result, drive control:
 .PP
@@ -3075,7 +3074,7 @@ speed as possible.
 At the end of the list, "Write speed L" and "Write speed H"
 are the best guesses for lower and upper write speed limit.
 "Write speed l" and "Write speed h" may appear only with CD
-and eventually override the list of other speed offers.
+and override the list of other speed offers.
 .br
 Only if the drive reports contradicting speed information there will appear
 "Write speed 0", which tells the outcome of speed selection by command
@@ -4960,7 +4959,7 @@ before blanking or formatting media,
 .br
 before ending the program.
 .br
-With setting "tree" the reassuring prompt will appear for an eventual
+With setting "tree" the reassuring prompt will appear for a
 directory only once and not for each file in its whole subtree.
 .br
 Setting "off" silently kills any kind of image file object and performs
@@ -5322,7 +5321,7 @@ from the \-chmod settings. A file may have a real ACL if it was introduced into
 the ISO image while command \-acl was set to "on".
 .TP
 \fB\-getfacl_r\fR iso_rr_pattern [***]
-Like \-gefacl but listing recursively the whole file trees underneath eventual
+Like \-gefacl but listing recursively the whole file trees underneath
 directories.
 .TP
 \fB\-getfattr\fR iso_rr_pattern [***]
@@ -5481,8 +5480,8 @@ prints at the end of the \-findx run the minimal and the maximal XFS\-style
 project id numbers among the files which were matched by the find tests.
 .TP
 \fB\-compare\fR disk_path iso_rr_path
-Compare attributes and eventual data file content of a fileobject in the
-local filesystem with a file object in the ISO image. The iso_rr_path may
+Compare attributes and in case of a data file the content of a fileobject in
+the local filesystem with a file object in the ISO image. The iso_rr_path may
 well point to an image file object which is not yet committed, i.e. of which
 the data content still resides in the local filesystem. Such data content is
 prone to externally caused changes.
