@@ -1,0 +1,29 @@
+cc_binary_host {
+    name: "xorriso",
+
+    srcs: [
+        "xorriso/*.c",
+        "libisoburn/*.c",
+    ],
+    
+    exclude_srcs: [
+        "xorriso/make_xorriso_*.c",
+        "xorriso/unite_html_b_line.c",
+    ],
+
+    cflags: [
+        "-include android_host_config.h",
+        "-Wno-error",
+    ],
+    
+    static_libs: [
+        "libburn",
+        "libisofs",
+    ],
+    
+    shared_libs: [
+        "libz",
+    ],
+    
+    local_include_dirs: ["."],
+}
