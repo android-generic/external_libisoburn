@@ -50,7 +50,7 @@
 @c man .\" First parameter, NAME, should be all caps
 @c man .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 @c man .\" other parameters are allowed: see man(7), man(1)
-@c man .TH XORRISOFS 1 "Version 1.5.9, Apr 01, 2026"
+@c man .TH XORRISOFS 1 "Version 1.5.9, Apr 15, 2026"
 @c man .\" Please adjust this date whenever revising the manpage.
 @c man .\"
 @c man .\" Some roff macros, for reference:
@@ -1549,7 +1549,7 @@ Specify the boot image file which shall be mentioned in the current
 entry of the El Torito boot catalog. It will be marked as suitable for EFI.
 @*
 Option -e should be followed by option -no-emul-boot and no other El Torito
-options before an eventual -eltorito-alt-boot.
+options before possibly -eltorito-alt-boot.
 @c man .TP
 @item @minus{}@minus{}efi-boot iso_rr_path
 @kindex @minus{}@minus{}efi-boot   El Torito EFI boot image
@@ -2615,7 +2615,7 @@ yields in the ISO image root directory:
   /dir
 @*
 @sp 1
-Eventually needed parent directories in
+Any needed parent directories in
 the image will be created automatically:
 @*
 @sp 1
